@@ -100,7 +100,7 @@ fn xcodebuild_export_ipa(
     Ok(())
 }
 
-// [spec:kbdgen:req:ios.build-chain+3]
+// [spec:kbdgen:req:ios.build-chain+4]
 #[async_trait(?Send)]
 impl BuildStep for BuildXcarchive {
     async fn build(&self, bundle: &KbdgenBundle, output_path: &Path) -> Result<()> {
@@ -194,7 +194,7 @@ async fn load_provisioning_profile(
     plist::from_bytes(&output.stdout).with_context(|| format!("parse {profile}"))
 }
 
-// [spec:kbdgen:req:ios.build-chain+3]
+// [spec:kbdgen:req:ios.build-chain+4]
 async fn embed_profiles(
     bundle: &KbdgenBundle,
     target: &iOS,
@@ -232,7 +232,7 @@ async fn embed_profiles(
     plist::to_file_xml(&opts_path, &plist).with_context(|| format!("write {}", opts_path.display()))
 }
 
-// [spec:kbdgen:req:ios.build-chain+3]
+// [spec:kbdgen:req:ios.build-chain+4]
 #[async_trait(?Send)]
 impl BuildStep for FastlaneProvisioning {
     async fn build(&self, bundle: &KbdgenBundle, output_path: &Path) -> Result<()> {
@@ -260,53 +260,199 @@ impl BuildStep for FastlaneProvisioning {
         );
         tracing::debug!("Package ids: {}", ids.join(", "));
 
-        let api_key_arg = format!("--api_key_path={api_key_path}");
-        let owned = |args: &[&str]| args.iter().map(|arg| arg.to_string()).collect::<Vec<_>>();
-        let match_runs = ids.iter().map(|id| {
-            owned(&[
-                "match",
-                "appstore",
-                &format!("--app_identifier={id}"),
-                &api_key_arg,
-            ])
-        });
-        let sigh_runs = ids.iter().map(|id| {
-            owned(&[
-                "sigh",
-                "-a",
-                id,
-                "-b",
-                team_id,
-                "-z",
-                "-q",
-                &format!("{id}.mobileprovision"),
-                &api_key_arg,
-            ])
-        });
-        let runs: Vec<Vec<String>> = match_runs.chain(sigh_runs).collect();
-
-        let jobs = Arc::new(Semaphore::new(FASTLANE_JOBS));
-        let tasks: Vec<_> = runs
-            .into_iter()
-            .map(|args| {
-                let jobs = jobs.clone();
-                let repository_path = repository_path.clone();
-                let env = env.clone();
-                tokio::spawn(async move {
-                    let _job = jobs
-                        .acquire_owned()
-                        .await
-                        .expect("the semaphore is never closed");
-                    let args: Vec<&str> = args.iter().map(String::as_str).collect();
-                    fastlane(&repository_path, &env, &args).await
-                })
-            })
-            .collect();
-        for task in tasks {
-            task.await.context("a fastlane task panicked")??;
-        }
+        download_profiles(&repository_path, &env, &ids, team_id, api_key_path).await?;
 
         tracing::info!("Downloaded all signing certificates and provisioning profiles");
         embed_profiles(bundle, target, team_id, &repository_path).await
+    }
+}
+
+// [spec:kbdgen:req:ios.build-chain+4]
+async fn download_profiles(
+    repository_path: &Path,
+    env: &HashMap<&'static str, String>,
+    ids: &[String],
+    team_id: &str,
+    api_key_path: &str,
+) -> Result<()> {
+    let api_key_arg = format!("--api_key_path={api_key_path}");
+    fastlane(
+        repository_path,
+        env,
+        &[
+            "match",
+            "appstore",
+            &format!("--app_identifier={}", ids.join(",")),
+            &api_key_arg,
+        ],
+    )
+    .await?;
+
+    let runs = ids.iter().map(|id| {
+        [
+            "sigh",
+            "-a",
+            id,
+            "-b",
+            team_id,
+            "-z",
+            "-q",
+            &format!("{id}.mobileprovision"),
+            &api_key_arg,
+        ]
+        .into_iter()
+        .map(str::to_owned)
+        .collect::<Vec<_>>()
+    });
+
+    let jobs = Arc::new(Semaphore::new(FASTLANE_JOBS));
+    let tasks: Vec<_> = runs
+        .map(|args| {
+            let jobs = jobs.clone();
+            let repository_path = repository_path.to_path_buf();
+            let env = env.clone();
+            tokio::spawn(async move {
+                let _job = jobs
+                    .acquire_owned()
+                    .await
+                    .expect("the semaphore is never closed");
+                let args: Vec<&str> = args.iter().map(String::as_str).collect();
+                fastlane(&repository_path, &env, &args).await
+            })
+        })
+        .collect();
+    for task in tasks {
+        task.await.context("a fastlane task panicked")??;
+    }
+
+    Ok(())
+}
+
+#[cfg(all(test, unix))]
+mod tests {
+    use std::{fs, os::unix::fs::PermissionsExt};
+
+    use super::*;
+
+    fn fake_fastlane() -> (tempfile::TempDir, HashMap<&'static str, String>) {
+        let dir = tempfile::Builder::new()
+            .prefix("kbdgen signing ")
+            .tempdir()
+            .unwrap();
+        let executable = dir.path().join("fastlane");
+        fs::write(
+            &executable,
+            r#"#!/bin/sh
+case "$1" in
+  match)
+    printf 'match\n' >> match-runs
+    printf '%s\n' "$@" > match.args
+    if [ "${FAIL_MATCH:-}" = 1 ]; then
+      printf 'fatal: repository connection reset\n'
+      printf '[!] Error cloning certificates repo\n' >&2
+      exit 1
+    fi
+    : > match.complete
+    ;;
+  sigh)
+    [ -f match.complete ] || exit 9
+    printf '%s\n' "$@" > "$3.args"
+    if [ "${FAIL_SIGH:-}" = 1 ]; then
+      printf 'profile download failed\n' >&2
+      exit 1
+    fi
+    ;;
+  *) exit 10 ;;
+esac
+"#,
+        )
+        .unwrap();
+        fs::set_permissions(executable, fs::Permissions::from_mode(0o755)).unwrap();
+        let env = HashMap::from([("PATH", dir.path().to_str().unwrap().to_owned())]);
+        (dir, env)
+    }
+
+    // [spec:kbdgen:req:ios.build-chain+4/test]
+    #[tokio::test]
+    async fn match_fetches_all_ids_once_before_profile_downloads() {
+        let (dir, env) = fake_fastlane();
+        let ids: Vec<_> = (0..41)
+            .map(|i| format!("com.example.keyboard{i}"))
+            .collect();
+        download_profiles(dir.path(), &env, &ids, "TEAM", "key with spaces.json")
+            .await
+            .unwrap();
+
+        assert_eq!(
+            fs::read_to_string(dir.path().join("match-runs")).unwrap(),
+            "match\n"
+        );
+        assert_eq!(
+            fs::read_to_string(dir.path().join("match.args")).unwrap(),
+            format!(
+                "match\nappstore\n--app_identifier={}\n--api_key_path=key with spaces.json\n",
+                ids.join(",")
+            )
+        );
+        for id in ids {
+            assert_eq!(
+                fs::read_to_string(dir.path().join(format!("{id}.args"))).unwrap(),
+                format!(
+                    "sigh\n-a\n{id}\n-b\nTEAM\n-z\n-q\n{id}.mobileprovision\n--api_key_path=key with spaces.json\n"
+                )
+            );
+        }
+    }
+
+    // [spec:kbdgen:req:ios.build-chain+4/test]
+    #[tokio::test]
+    async fn failed_match_reports_both_streams_and_starts_no_profile_downloads() {
+        let (dir, mut env) = fake_fastlane();
+        env.insert("FAIL_MATCH", "1".into());
+        let ids = vec![
+            "com.example.keyboard".into(),
+            "com.example.keyboard.se".into(),
+        ];
+        let error = download_profiles(dir.path(), &env, &ids, "TEAM", "key.json")
+            .await
+            .unwrap_err()
+            .to_string();
+        assert!(error.contains("fastlane match appstore"), "{error}");
+        assert!(
+            error.contains("stdout:\nfatal: repository connection reset"),
+            "{error}"
+        );
+        assert!(
+            error.contains("stderr:\n[!] Error cloning certificates repo"),
+            "{error}"
+        );
+        for id in ids {
+            assert!(!dir.path().join(format!("{id}.args")).exists());
+        }
+    }
+
+    // [spec:kbdgen:req:ios.build-chain+4/test]
+    #[tokio::test]
+    async fn failed_profile_download_fails_provisioning() {
+        let (dir, mut env) = fake_fastlane();
+        env.insert("FAIL_SIGH", "1".into());
+        let error = download_profiles(
+            dir.path(),
+            &env,
+            &["com.example.keyboard".into()],
+            "TEAM",
+            "key.json",
+        )
+        .await
+        .unwrap_err()
+        .to_string();
+        assert!(
+            error.contains("fastlane sigh -a com.example.keyboard"),
+            "{error}"
+        );
+        assert!(
+            error.contains("stderr:\nprofile download failed"),
+            "{error}"
+        );
     }
 }

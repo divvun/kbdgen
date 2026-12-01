@@ -936,7 +936,7 @@ mod tests {
 
         assert!(
             error.starts_with(&format!(
-                "`plutil -convert json {}` failed with exit status: 1: ",
+                "`plutil -convert json {}` failed with exit status: 1\n",
                 path.display()
             )),
             "{error}"

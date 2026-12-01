@@ -88,7 +88,7 @@ pub struct IosBuild {
 
 #[async_trait(?Send)]
 impl BuildSteps for IosBuild {
-    // [spec:kbdgen:req:ios.build-chain+3]
+    // [spec:kbdgen:req:ios.build-chain+4]
     fn new(bundle: KbdgenBundle, output_path: PathBuf) -> Self {
         let steps: Vec<Box<dyn BuildStep>> = vec![
             Box::new(CloneGiellaKbd),
@@ -127,23 +127,25 @@ pub(crate) fn ios_target(bundle: &KbdgenBundle) -> Result<&iOS> {
         .context("the bundle has no iOS target (targets/ios.yaml)")
 }
 
-/// Fails unless the command behind `output` succeeded, quoting the end of its stderr, or of its
-/// stdout when stderr is empty, as fastlane reports its errors there.
+/// Fastlane puts subprocess diagnostics on stdout and its final error on stderr.
+/// Keep the tail of each stream so the final error cannot hide the underlying failure.
 pub(crate) fn ensure_success(command: &str, output: &Output) -> Result<()> {
     const TAIL_LINES: usize = 20;
 
     if output.status.success() {
         return Ok(());
     }
-    let stderr = String::from_utf8_lossy(&output.stderr);
-    let report = if stderr.trim().is_empty() {
-        String::from_utf8_lossy(&output.stdout)
-    } else {
-        stderr
-    };
-    let lines: Vec<&str> = report.trim().lines().collect();
-    let tail = lines[lines.len().saturating_sub(TAIL_LINES)..].join("\n");
-    bail!("`{command}` failed with {}: {tail}", output.status)
+    let mut report = format!("`{command}` failed with {}", output.status);
+    for (name, bytes) in [("stdout", &output.stdout), ("stderr", &output.stderr)] {
+        let text = String::from_utf8_lossy(bytes);
+        if text.trim().is_empty() {
+            continue;
+        }
+        let lines: Vec<&str> = text.trim().lines().collect();
+        let tail = lines[lines.len().saturating_sub(TAIL_LINES)..].join("\n");
+        report.push_str(&format!("\n{name}:\n{tail}"));
+    }
+    bail!("{report}")
 }
 
 /// The last segment of a package id, which names its keyboard's folder and Xcode target.
@@ -198,7 +200,7 @@ impl IosProjectExt for KbdgenBundle {
     }
 }
 
-// [spec:kbdgen:req:ios.build-chain.init+1]
+// [spec:kbdgen:req:ios.build-chain.init+2]
 pub async fn init(bundle: KbdgenBundle, path: &Path) -> Result<()> {
     let target = ios_target(&bundle)?;
     let app_name = &bundle
@@ -482,7 +484,7 @@ mod tests {
         );
     }
 
-    // [spec:kbdgen:req:ios.build-chain.init+1/test]
+    // [spec:kbdgen:req:ios.build-chain.init+2/test]
     #[tokio::test]
     async fn init_needs_an_ios_target_and_an_english_app_name() {
         let output = tempfile::tempdir().unwrap();
@@ -503,8 +505,8 @@ mod tests {
         );
     }
 
-    // [spec:kbdgen:req:ios.build-chain+3/test]
-    // [spec:kbdgen:req:ios.build-chain.init+1/test]
+    // [spec:kbdgen:req:ios.build-chain+4/test]
+    // [spec:kbdgen:req:ios.build-chain.init+2/test]
     #[cfg(unix)]
     #[test]
     fn failed_commands_report_the_tail_of_their_output() {
@@ -515,21 +517,47 @@ mod tests {
             stdout: stdout.as_bytes().to_vec(),
             stderr: stderr.as_bytes().to_vec(),
         };
-        let stderr: String = (1..=25).map(|line| format!("line {line}\n")).collect();
-        let tail: Vec<String> = (6..=25).map(|line| format!("line {line}")).collect();
+        let long_output = |name| {
+            (1..=25)
+                .map(|line| format!("{name} {line}\n"))
+                .collect::<String>()
+        };
+        let tail = |name| {
+            (6..=25)
+                .map(|line| format!("{name} {line}"))
+                .collect::<Vec<_>>()
+                .join("\n")
+        };
 
         assert!(ensure_success("tool", &output(0, "", "warning")).is_ok());
         assert_eq!(
-            ensure_success("tool run", &output(1, "ignored", &stderr))
-                .unwrap_err()
-                .to_string(),
-            format!("`tool run` failed with exit status: 1: {}", tail.join("\n"))
+            ensure_success(
+                "tool run",
+                &output(1, &long_output("out"), &long_output("err"))
+            )
+            .unwrap_err()
+            .to_string(),
+            format!(
+                "`tool run` failed with exit status: 1\nstdout:\n{}\nstderr:\n{}",
+                tail("out"),
+                tail("err")
+            )
         );
-        assert_eq!(
-            ensure_success("fastlane sigh", &output(1, "[!] no profile\n", "  \n"))
-                .unwrap_err()
-                .to_string(),
-            "`fastlane sigh` failed with exit status: 1: [!] no profile"
-        );
+        for (stdout, stderr, expected) in [
+            ("[!] no profile\n", "  \n", "\nstdout:\n[!] no profile"),
+            (
+                "  \n",
+                "permission denied\n",
+                "\nstderr:\npermission denied",
+            ),
+            ("", "", ""),
+        ] {
+            assert_eq!(
+                ensure_success("fastlane sigh", &output(1, stdout, stderr))
+                    .unwrap_err()
+                    .to_string(),
+                format!("`fastlane sigh` failed with exit status: 1{expected}")
+            );
+        }
     }
 }

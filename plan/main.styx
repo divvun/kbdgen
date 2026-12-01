@@ -1113,6 +1113,36 @@ children (
                             }
                         )
                     }
+
+                    {
+                        id targets.ios.provisioning
+                        title "Fetch signing assets in one Match call and preserve subprocess diagnostics"
+                        kind @fix
+                        deps (targets.ios.toolchain)
+                        sealed true
+                        log (
+                            {
+                                at 2026-12-01T16:04:26.281225Z
+                                author "brendan@necessary.nu"
+                                kind @status
+                                text "Todo → Doing (nplan start)"
+                            }
+
+                            {
+                                at 2026-12-01T16:08:40.02605Z
+                                author "brendan@necessary.nu"
+                                kind @note
+                                text "Build 191 failed during a repeated Match clone after the initial signing setup succeeded. kbdgen now runs Match once for all bundle IDs, waits for success before starting Sigh, and reports separate stdout and stderr tails on failure. Fake Fastlane tests cover 41 IDs, Match failure without profile downloads, and Sigh failure. All 23 iOS tests and all 846 workspace tests passed (4 skipped); formatting and Clippy passed. The original Git failure remains unknown until CI runs with the improved diagnostics."
+                            }
+
+                            {
+                                at 2026-12-01T16:08:40.0828Z
+                                author "brendan@necessary.nu"
+                                kind @status
+                                text "Doing → Done (nplan complete)"
+                            }
+                        )
+                    }
                 )
             }
 

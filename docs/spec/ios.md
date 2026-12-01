@@ -78,7 +78,7 @@ signing material with fastlane, and archives the app with `xcodebuild`.
 
 ## Build chain
 
-> [spec:kbdgen:req:ios.build-chain+3]
+> [spec:kbdgen:req:ios.build-chain+4]
 > `ios build` MUST run, per `[spec:kbdgen:sem:pipeline.steps]`: `git clone
 > https://github.com/divvun/giellakbd-ios.git repo` in `<out>`;
 > `ios.keyboard-json`; Xcode generation (`xcode.targets`); provisioning;
@@ -89,21 +89,24 @@ signing material with fastlane, and archives the app with `xcodebuild`.
 > followed by `xcodebuild -exportArchive` to `<out>/ipa` with
 > `repo/opts.plist`. A command that cannot be started or exits non-zero MUST
 > fail the step with an error naming it: `git`, `fastlane` and `security`
-> run captured, and the error quotes the tail of their stderr (of stdout
-> when stderr is empty); `pod`, `xcodebuild` and `xcbeautify` stream their
-> output to kbdgen's stderr, never its stdout, and the error points to it. Provisioning requires `teamId` and
+> run captured, and the error quotes separately labelled tails of both
+> stdout and stderr, omitting empty streams; `pod`, `xcodebuild` and
+> `xcbeautify` stream their output to kbdgen's stderr, never its stdout, and
+> the error points to it. Provisioning requires `teamId` and
 > `appStoreKeyJson`, and archiving `teamId` and `codeSignId`; a missing one
-> is an error. Provisioning spawns, for every id of `ios.pkg-ids.all`, both
-> `fastlane match appstore` and `fastlane sigh` (writing
-> `<id>.mobileprovision`) as independent concurrent tasks (at most 12
-> running), awaits them in that order and fails with the first failure.
+> is an error. Provisioning first runs one `fastlane match appstore` with
+> every id of `ios.pkg-ids.all` in a comma-separated `--app_identifier`.
+> Only after Match succeeds does it run `fastlane sigh` for every id,
+> writing `<id>.mobileprovision`, with at most 12 running concurrently.
+> The profile tasks are awaited in id order, failing with the first failure;
+> a failed Match run starts no profile downloads.
 > Each profile, decoded by `security cms -D -i <id>.mobileprovision`, then
 > sets its UUID and name as `PROVISIONING_PROFILE`/
 > `PROVISIONING_PROFILE_SPECIFIER` on target `HostingApp` (base id) or the
 > id's last segment, and `repo/opts.plist` records `{teamID, method:
 > app-store, provisioningProfiles: {id: UUID}}`.
 
-> [spec:kbdgen:req:ios.build-chain.init+1]
+> [spec:kbdgen:req:ios.build-chain.init+2]
 > `ios init` MUST run in `<out>`, with the target's fastlane environment:
 > `fastlane produce -a <packageId> --app_name <name>` (name = project
 > `locales.en.name`), then `fastlane produce group -g group.<packageId> -n
@@ -113,10 +116,10 @@ signing material with fastlane, and archives the app with `xcodebuild`.
 > --app-group` and `fastlane produce associate_group -a <id>
 > group.<packageId>`. It MUST fail with an error when the bundle has no iOS
 > target or no `en` locale, or when a fastlane run cannot be started or
-> exits non-zero; such an error names the command and quotes the tail of
-> its stderr (of stdout when stderr is empty). A failed run ends its id's
-> sequence, and the per-id tasks are awaited in id order, failing with the
-> first failure.
+> exits non-zero; such an error names the command and quotes separately
+> labelled tails of both stdout and stderr, omitting empty streams.
+> A failed run ends its id's sequence, and the per-id tasks are awaited in
+> id order, failing with the first failure.
 
 ## Xcode project generation
 
