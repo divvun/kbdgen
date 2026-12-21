@@ -312,8 +312,8 @@ pub fn targets(kb: &Keyboard, entries: &[kbd_ldml::Target], warnings: &mut Vec<S
     let known: [(&str, &[&str]); 4] = [
         ("windows", &["locale", "id"]),
         ("chromeOS", &["locale", "xkbLayout"]),
-        ("iOS", &["proofingPackage"]),
-        ("android", &["proofingPackage"]),
+        ("iOS", &["proofingPackage", "proofingTag"]),
+        ("android", &["proofingPackage", "proofingTag"]),
     ];
     let mut hosts: Vec<(&str, Map<String, Value>)> = Vec::new();
     let slot = |host: &'static str, hosts: &mut Vec<(&str, Map<String, Value>)>| -> usize {

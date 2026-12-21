@@ -139,7 +139,8 @@ the app receives the six characters `+\u00AD+` instead.
 ==== Spelling and contact email
 
 `iOS.config.proofingPackage` names the proofing package the app installs with
-Pahkat and spells with (<<layouts-proofing>>). kbdgen writes it to the
+Pahkat and spells with, and `proofingTag` a variant in it
+(<<layouts-proofing>>). kbdgen writes the package to the
 keyboard's `Info.plist` as `DivvunProofingPackage`, with the path of the
 bundle in it as `DivvunProofingPath`:
 

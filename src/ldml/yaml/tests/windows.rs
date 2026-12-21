@@ -136,7 +136,7 @@ fn native_layers_take_ordinary_tokens() {
     assert!(err.contains("overlaps"), "{err}");
 }
 
-// [spec:kbdgen:def:ldml.yaml.targets+1/test]
+// [spec:kbdgen:def:ldml.yaml.targets+2/test]
 #[test]
 fn targets_reach_the_kbdgen_namespace() {
     let yaml = sme(&format!(
@@ -170,9 +170,10 @@ fn targets_reach_the_kbdgen_namespace() {
     );
 }
 
-// [spec:kbdgen:def:layout.proofing/test]
-// [spec:kbdgen:req:layout.proofing.speller-keys/test]
-// [spec:kbdgen:def:ldml.yaml.targets+1/test]
+// [spec:kbdgen:def:layout.proofing+1/test]
+// [spec:kbdgen:req:layout.proofing.tag/test]
+// [spec:kbdgen:req:layout.proofing.speller-keys+1/test]
+// [spec:kbdgen:def:ldml.yaml.targets+2/test]
 #[test]
 fn touch_targets_take_only_a_proofing_package() -> anyhow::Result<()> {
     fn errors() -> Vec<String> {
@@ -181,6 +182,8 @@ fn touch_targets_take_only_a_proofing_package() -> anyhow::Result<()> {
             "android: {spellerPath: x}",
             "iOS: {proofingPackage: se}",
             "android: {proofingPackage: se}",
+            "iOS: {proofingPackage: main/proofing-crk, proofingTag: ../crk}",
+            "android: {proofingTag: crk-Cans}",
             "windows: {spellerPath: x}",
         ]
         .map(|target| error(&sme(&format!("targets: {{{target}}}\n"))))
@@ -192,6 +195,8 @@ fn touch_targets_take_only_a_proofing_package() -> anyhow::Result<()> {
             "targets.android.spellerPath: write `proofingPackage: main/proofing-<tag>` in place of",
             "targets.iOS.proofingPackage: \"se\" is not a proofing package",
             "targets.android.proofingPackage: \"se\" is not a proofing package",
+            "targets.iOS.proofingTag: \"../crk\" is not the tag of a proofing bundle",
+            "targets.android.proofingTag: proofingTag needs a proofingPackage",
             "targets.windows.spellerPath: unknown field spellerPath",
         ];
         anyhow::ensure!(errors.len() == expected.len(), "{errors:#?}");

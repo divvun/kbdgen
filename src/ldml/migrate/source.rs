@@ -416,7 +416,7 @@ fn touch(platform: Touch, value: &Value, defects: &mut Defects) -> Result<TouchS
         match *name {
             "deadKeys" => section.dead_keys = dead_lists(v, &at)?,
             "config" => {
-                section.config = config(v, &at, &["proofingPackage"], defects)?;
+                section.config = config(v, &at, &["proofingPackage", "proofingTag"], defects)?;
             }
             _ => {}
         }
@@ -476,7 +476,7 @@ pub fn read(value: &Value, defects: &mut Defects) -> Result<Option<Source3>, Rea
         );
         return Ok(None);
     }
-    // [spec:kbdgen:req:layout.proofing.speller-keys]
+    // [spec:kbdgen:req:layout.proofing.speller-keys+1]
     if let Some(key) = speller_key(value) {
         return Err(format!("{key}: {SPELLER_KEY_FIX}"));
     }

@@ -844,8 +844,9 @@ their English name.
 |The input method's language (default `en-US`) and the XKB layout ChromeOS
 pairs it with (default `us`).
 
-|`iOS`, `android`: `proofingPackage`
-|The proofing package the keyboard spells with; see <<layouts-proofing>>.
+|`iOS`, `android`: `proofingPackage`, `proofingTag`
+|The proofing package the keyboard spells with, and the variant in it; see
+<<layouts-proofing>>.
 |===
 
 [[layouts-proofing]]
@@ -860,17 +861,37 @@ the app both. Without a `proofingPackage` the keyboard has no spelling.
 language's `lang-*` repository: its two-letter code if it has one, else its
 three-letter code. `lang-sme` gives `main/proofing-se`, `lang-smj` gives
 `main/proofing-smj`, which the layouts `smj-NO` and `smj-SE` share, and
-`lang-crk` gives `main/proofing-crk`. kbdgen checks the form of the name, not
-that the package exists.
+`lang-crk` gives `main/proofing-crk`.
+
+A language with several spellers has them all in its one package.
+`main/proofing-crk` holds `crk.drb` for Plains Cree in Latin letters,
+`crk-Cans.drb` for syllabics and `crk-x-macron.drb` for Latin letters with
+macrons. Without more, a keyboard uses the bundle named as the package,
+`crk.drb`. `proofingTag` picks another, by its file name without `.drb`:
+
+[source,yaml]
+----
+iOS:
+  config:
+    proofingPackage: main/proofing-crk
+    proofingTag: crk-Cans
+----
+
+The keyboard then spells with `share/divvun/proofing/crk-Cans.drb`.
+`proofingTag` needs a `proofingPackage` and must be a language tag, written
+exactly as in the file name. kbdgen checks the form of both names, not that
+the package exists or holds the bundle.
 
 Older layouts name a speller with `spellerPackageKey` and `spellerPath`
 instead. kbdgen refuses to load them, for every target:
 
 ....
-Error: …/layouts/se.yaml: iOS.config.spellerPackageKey: write `proofingPackage: main/proofing-<tag>` in place of spellerPackageKey and spellerPath, with the tag of the language's proofing package, such as main/proofing-se for North Sámi
+Error: …/layouts/se.yaml: iOS.config.spellerPackageKey: write `proofingPackage: main/proofing-<tag>` in place of spellerPackageKey and spellerPath, with the tag of the language's proofing package, such as main/proofing-se for North Sámi, and add `proofingTag` for a variant in it, such as crk-Cans
 ....
 
-Replace the two lines with one, in both `iOS` and `android`. When the file is
+Replace the two lines with `proofingPackage`, and `proofingTag` if the old
+`spellerPath` named a variant (`crk-Cans.bhfst`), in both `iOS` and
+`android`. When the file is
 one that `kbdgen fetch` copied from another bundle, change it there, then
 delete the copy before fetching again: `kbdgen fetch` loads the bundle first,
 so an old copy stops it.

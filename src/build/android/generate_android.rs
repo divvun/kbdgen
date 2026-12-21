@@ -14,7 +14,8 @@ use qname::{QName, qname};
 use serde::Serialize;
 use xmlem::{Document, Element, NewElement, Selector};
 
-use crate::bundle::layout::{AndroidConfig, Transform};
+use crate::bundle::layout::Transform;
+use crate::bundle::layout::proofing::MobileConfig;
 use crate::bundle::project::LocaleProjectDescription;
 use crate::bundle::target;
 use crate::{
@@ -41,7 +42,7 @@ const SHIFT_ROWKEYS_TAG: &str = "case";
 
 const LONGPRESS_JOIN_CHARACTER: &str = ",";
 
-// [spec:kbdgen:req:android.transforms+2]
+// [spec:kbdgen:req:android.transforms+3]
 #[derive(Debug, Default, Serialize)]
 pub struct AndroidLayout {
     pub transforms: IndexMap<String, IndexMap<String, String>>,
@@ -274,17 +275,17 @@ impl BuildStep for GenerateAndroid {
 }
 
 /// The `assets/layouts/{tag}.json` content.
-// [spec:kbdgen:req:android.transforms+2]
+// [spec:kbdgen:req:android.transforms+3]
 fn assets_layout(
-    config: Option<&AndroidConfig>,
+    config: Option<&MobileConfig>,
     transforms: IndexMap<String, IndexMap<String, String>>,
 ) -> AndroidLayout {
-    let package = config.and_then(|config| config.proofing_package.as_ref());
+    let proofing = config.and_then(|config| config.proofing.as_ref());
     AndroidLayout {
         transforms,
-        proofing: package.map(|package| AndroidProofing {
-            package: package.id(),
-            path: package.bundle_path(),
+        proofing: proofing.map(|proofing| AndroidProofing {
+            package: proofing.package_id(),
+            path: proofing.bundle_path(),
         }),
     }
 }
@@ -305,7 +306,7 @@ fn values_locales(resources_path: &Path) -> Result<HashSet<String>> {
 }
 
 /// `{dead key: {next key: output}}` for a layout's transforms.
-// [spec:kbdgen:req:android.transforms+2]
+// [spec:kbdgen:req:android.transforms+3]
 // [spec:kbdgen:req:layout.transforms.dead-key-entries+1]
 fn flatten_transforms(
     language_tag: &LanguageTag,
@@ -1220,34 +1221,39 @@ mod tests {
         );
     }
 
-    // [spec:kbdgen:req:android.transforms+2/test]
+    // [spec:kbdgen:req:android.transforms+3/test]
     #[test]
     fn assets_layout_keeps_transforms_without_a_package() -> Result<()> {
         struct Written {
             with_package: serde_json::Value,
+            with_a_variant: serde_json::Value,
             with_an_empty_config: serde_json::Value,
             without_a_config: serde_json::Value,
         }
         fn write() -> Written {
-            let json_of = |config: Option<&AndroidConfig>| {
+            let json_of = |config: Option<serde_json::Value>| {
+                let config: Option<MobileConfig> =
+                    config.map(|config| serde_json::from_value(config).unwrap());
                 let transforms = IndexMap::from([(
                     "´".to_owned(),
                     IndexMap::from([("a".to_owned(), "á".to_owned())]),
                 )]);
-                serde_json::to_value(assets_layout(config, transforms)).unwrap()
-            };
-            let se = AndroidConfig {
-                proofing_package: Some("main/proofing-se".to_owned().try_into().unwrap()),
+                serde_json::to_value(assets_layout(config.as_ref(), transforms)).unwrap()
             };
             Written {
-                with_package: json_of(Some(&se)),
-                with_an_empty_config: json_of(Some(&AndroidConfig::default())),
+                with_package: json_of(Some(json!({"proofingPackage": "main/proofing-se"}))),
+                with_a_variant: json_of(Some(json!({
+                    "proofingPackage": "main/proofing-crk",
+                    "proofingTag": "crk-Cans",
+                }))),
+                with_an_empty_config: json_of(Some(json!({}))),
                 without_a_config: json_of(None),
             }
         }
         fn check(
             Written {
                 with_package,
+                with_a_variant,
                 with_an_empty_config,
                 without_a_config,
             }: Written,
@@ -1260,6 +1266,14 @@ mod tests {
                 },
             });
             anyhow::ensure!(with_package == package, "{with_package}");
+            let variant = json!({
+                "transforms": {"´": {"a": "á"}},
+                "proofing": {
+                    "package": "main/proofing-crk",
+                    "path": "share/divvun/proofing/crk-Cans.drb",
+                },
+            });
+            anyhow::ensure!(with_a_variant == variant, "{with_a_variant}");
             let no_package = json!({"transforms": {"´": {"a": "á"}}, "proofing": null});
             anyhow::ensure!(with_an_empty_config == no_package, "{with_an_empty_config}");
             anyhow::ensure!(without_a_config == no_package, "{without_a_config}");

@@ -41,7 +41,7 @@ pub struct KeyboardInfoPlistExtension {
     pub ns_extension_principal_class: String,
 }
 
-// [spec:kbdgen:req:xcode.targets.keyboard-plist+3]
+// [spec:kbdgen:req:xcode.targets.keyboard-plist+4]
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct KeyboardInfoPlist {
     #[serde(rename = "DivvunProofingPackage")]

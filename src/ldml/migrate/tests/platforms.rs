@@ -123,7 +123,8 @@ fn macos_space_entries_become_variant_space() {
 
 const IOS: &str = r#"iOS:
   config:
-    proofingPackage: main/proofing-se
+    proofingPackage: main/proofing-crk
+    proofingTag: crk-Cans
   primary:
     layers:
       default: |
@@ -174,7 +175,11 @@ fn ios_platforms_become_sizes_with_south_flicks() {
     assert_eq!(tablet["symbols-1"].as_str(), Some("1 2 3\n"));
     assert_eq!(
         v["targets"]["iOS"]["proofingPackage"].as_str(),
-        Some("main/proofing-se")
+        Some("main/proofing-crk")
+    );
+    assert_eq!(
+        v["targets"]["iOS"]["proofingTag"].as_str(),
+        Some("crk-Cans")
     );
 }
 
@@ -321,7 +326,7 @@ fn dead_keys_follow_each_platform_rule() {
     assert_eq!(touch["tablet"]["layers"]["base"].as_str(), Some("\\d{´}\n"));
 }
 
-// [spec:kbdgen:sem:ldml.migrate.fields+2/test]
+// [spec:kbdgen:sem:ldml.migrate.fields+3/test]
 #[test]
 fn fields_carry_over_with_escapes_decoded() {
     let m = migrate(&format!(
@@ -343,7 +348,7 @@ fn fields_carry_over_with_escapes_decoded() {
     assert!(v.get("impliedLayers").is_none() && v.get("normalization").is_none());
 }
 
-// [spec:kbdgen:sem:ldml.migrate.fields+2/test]
+// [spec:kbdgen:sem:ldml.migrate.fields+3/test]
 #[test]
 fn windows_keyboard_options_v3_never_read_are_dropped() {
     let m = migrate(&format!(
@@ -369,12 +374,15 @@ fn windows_keyboard_options_v3_never_read_are_dropped() {
     );
 }
 
-// [spec:kbdgen:req:layout.proofing.speller-keys/test]
-// [spec:kbdgen:sem:ldml.migrate.fields+2/test]
+// [spec:kbdgen:req:layout.proofing.speller-keys+1/test]
+// [spec:kbdgen:sem:ldml.migrate.fields+3/test]
 #[test]
 fn speller_keys_stop_the_migration() -> anyhow::Result<()> {
     fn migration_error() -> Option<String> {
-        let yaml = IOS.replace("proofingPackage: main/proofing-se", "spellerPath: se.bhfst");
+        let yaml = IOS.replace(
+            "proofingPackage: main/proofing-crk",
+            "spellerPath: crk.bhfst",
+        );
         migrate_text(
             Path::new("layouts/se.yaml"),
             "se",
@@ -396,7 +404,7 @@ fn speller_keys_stop_the_migration() -> anyhow::Result<()> {
     check(migration_error())
 }
 
-// [spec:kbdgen:sem:ldml.migrate.fields+2/test]
+// [spec:kbdgen:sem:ldml.migrate.fields+3/test]
 #[test]
 fn null_config_is_omitted_silently() {
     let m = migrate(&format!(
@@ -411,7 +419,7 @@ fn null_config_is_omitted_silently() {
     );
 }
 
-// [spec:kbdgen:sem:ldml.migrate.fields+2/test]
+// [spec:kbdgen:sem:ldml.migrate.fields+3/test]
 #[test]
 fn no_key_tokens_stay_no_key() {
     let keys = KEYS.replacen("§", "\\u{0}", 1);

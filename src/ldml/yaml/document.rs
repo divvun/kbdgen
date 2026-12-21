@@ -472,7 +472,7 @@ fn transforms(doc: &mut Document, root: Element, parts: &Parts) {
     }
 }
 
-// [spec:kbdgen:def:ldml.yaml.targets+1]
+// [spec:kbdgen:def:ldml.yaml.targets+2]
 fn keyboard_special(doc: &mut Document, root: Element, parts: &Parts) {
     let layout = parts.layout;
     let special = add(doc, root, "special", &[]);
@@ -565,7 +565,7 @@ fn compose_elements(doc: &mut Document, parent: Element, compose: &[kbd_ldml::Co
     }
 }
 
-// [spec:kbdgen:def:ldml.yaml.targets+1]
+// [spec:kbdgen:def:ldml.yaml.targets+2]
 /// The layout-level kbdgen data every document of the layout shares.
 pub fn layout_data(parts: &Parts) -> LayoutData {
     let layout = parts.layout;

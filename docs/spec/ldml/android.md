@@ -146,9 +146,10 @@ template for an adapter; the AOSP LatinIME `KeySpecParser` and
 > the same dead identity are fatal, as in `ldml.kbdl.values`. Dead keys no
 > android cell reaches are absent; v3 wrote every top-level transform.
 
-> [spec:kbdgen:req:ldml.android.proofing]
-> `targets.android.proofingPackage` MUST give the input's proofing package
-> and its bundle path (`layout.proofing`); without it, `proofing` is `null`.
+> [spec:kbdgen:req:ldml.android.proofing+1]
+> `targets.android` MUST give the input's proofing package and the path of
+> the bundle it picks (`layout.proofing`); without a `proofingPackage`,
+> `proofing` is `null`.
 
 ## Reporting
 

@@ -274,7 +274,8 @@ deeper transform, in any layout of the bundle, stops the build (see
 
 ==== Spelling
 `android.config.proofingPackage` names the proofing package the app installs
-with Pahkat and spells with (<<layouts-proofing>>). kbdgen writes the package
+with Pahkat and spells with, and `proofingTag` a variant in it
+(<<layouts-proofing>>). kbdgen writes the package
 and the path of the bundle in it to `assets/layouts/<tag>.json` as
 `proofing`, shown above. `proofing` is `null` in a layout without a
 `proofingPackage`, whose keyboard has no spelling.
@@ -402,6 +403,12 @@ Errors, which stop the build:
 
 |`+android.config.proofingPackage: "<value>" is not a proofing package; …+`
 |Write `main/proofing-<tag>`.
+
+|`+android.config.proofingTag: "<value>" is not the tag of a proofing bundle; …+`
+|Write the bundle's name without `.drb`, such as `crk-Cans`.
+
+|`android.config: proofingTag needs a proofingPackage: …`
+|Add the `proofingPackage` that holds the variant.
 
 |`<tag>: android.<platform>.layers.<layer>, line <n>: the longpress entry for <key> is empty`
 |Give the key at least one long-press key, or remove its entry.

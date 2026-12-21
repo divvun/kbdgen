@@ -1,6 +1,6 @@
 schema_version 8
 
-last_sync_at 2026-12-21T22:20:30.667631Z
+last_sync_at 2026-12-21T23:24:17.585148Z
 
 rule_versions (
     {id kbdgen:def:android.layout-xml, version 0}
@@ -25,7 +25,7 @@ rule_versions (
     {id kbdgen:def:keylayout.document.name, version 0}
     {id kbdgen:def:keylayout.keymaps.iso-codes, version 0}
     {id kbdgen:def:keys.iso-order, version 1}
-    {id kbdgen:def:layout.proofing, version 0}
+    {id kbdgen:def:layout.proofing, version 1}
     {id kbdgen:def:layout.schema, version 1}
     {id kbdgen:def:layout.transforms, version 1}
     {id kbdgen:def:ldml.android.adapter, version 0}
@@ -74,7 +74,7 @@ rule_versions (
     {id kbdgen:def:ldml.yaml.long-press, version 1}
     {id kbdgen:def:ldml.yaml.native, version 0}
     {id kbdgen:def:ldml.yaml.schema, version 3}
-    {id kbdgen:def:ldml.yaml.targets, version 1}
+    {id kbdgen:def:ldml.yaml.targets, version 2}
     {id kbdgen:def:ldml.yaml.touch, version 1}
     {id kbdgen:def:ldml.yaml.verbatim, version 1}
     {id kbdgen:def:linux.ibus.component, version 0}
@@ -99,7 +99,7 @@ rule_versions (
     {id kbdgen:req:android.metadata, version 2}
     {id kbdgen:req:android.metadata.icons, version 2}
     {id kbdgen:req:android.metadata.strings, version 1}
-    {id kbdgen:req:android.transforms, version 2}
+    {id kbdgen:req:android.transforms, version 3}
     {id kbdgen:req:bundle.fetch, version 1}
     {id kbdgen:req:bundle.layouts, version 2}
     {id kbdgen:req:bundle.layouts.autonym, version 0}
@@ -146,13 +146,14 @@ rule_versions (
     {id kbdgen:req:keylayout.keymaps.tokens, version 0}
     {id kbdgen:req:keylayout.transforms, version 1}
     {id kbdgen:req:keys.iso-order.desktop-layers, version 2}
-    {id kbdgen:req:layout.proofing.speller-keys, version 0}
-    {id kbdgen:req:layout.schema.targets, version 1}
+    {id kbdgen:req:layout.proofing.speller-keys, version 1}
+    {id kbdgen:req:layout.proofing.tag, version 0}
+    {id kbdgen:req:layout.schema.targets, version 2}
     {id kbdgen:req:layout.transforms.dead-key-entries, version 1}
     {id kbdgen:req:ldml.android.classify, version 0}
     {id kbdgen:req:ldml.android.dropped, version 0}
     {id kbdgen:req:ldml.android.preserve-case, version 0}
-    {id kbdgen:req:ldml.android.proofing, version 0}
+    {id kbdgen:req:ldml.android.proofing, version 1}
     {id kbdgen:req:ldml.android.target, version 1}
     {id kbdgen:req:ldml.android.test.differential, version 1}
     {id kbdgen:req:ldml.android.test.golden, version 0}
@@ -285,7 +286,7 @@ rule_versions (
     {id kbdgen:req:xcode.localization, version 1}
     {id kbdgen:req:xcode.targets, version 2}
     {id kbdgen:req:xcode.targets.hosting-app, version 2}
-    {id kbdgen:req:xcode.targets.keyboard-plist, version 3}
+    {id kbdgen:req:xcode.targets.keyboard-plist, version 4}
     {id kbdgen:sem:kbdl.caps, version 0}
     {id kbdgen:sem:kbdl.vk-chars.values, version 0}
     {id kbdgen:sem:keylayout.actions, version 0}
@@ -340,7 +341,7 @@ rule_versions (
     {id kbdgen:sem:ldml.macos.modifiers, version 0}
     {id kbdgen:sem:ldml.macos.semantics, version 0}
     {id kbdgen:sem:ldml.migrate.dead-keys, version 1}
-    {id kbdgen:sem:ldml.migrate.fields, version 2}
+    {id kbdgen:sem:ldml.migrate.fields, version 3}
     {id kbdgen:sem:ldml.migrate.platforms, version 1}
     {id kbdgen:sem:ldml.scope.macos-rules, version 0}
     {id kbdgen:sem:ldml.xml.implied, version 1}
@@ -478,6 +479,7 @@ derived_priorities (
     {id targets.macos.test-golden, priority 3, derived_at 2026-10-05T12:48:15.670259Z}
     {id targets.nested-transforms, priority 3, derived_at 2026-10-05T12:48:15.670259Z}
     {id targets.proofing, priority 6, derived_at 2026-12-21T22:03:27.166486Z}
+    {id targets.proofing-variants, priority 7, derived_at 2026-12-21T23:24:17.585148Z}
     {id targets.svg, priority 3, derived_at 2026-10-05T12:48:15.670259Z}
     {id targets.windows.dll-build, priority 3, derived_at 2026-10-05T13:56:44.342691Z}
     {id targets.windows.dll-gen, priority 3, derived_at 2026-10-05T13:56:44.342691Z}
@@ -811,7 +813,7 @@ impl_evidence (
         {id kbdgen:req:ldml.migrate.output, version 1}
         {id kbdgen:req:ldml.migrate.survey, version 0}
         {id kbdgen:sem:ldml.migrate.dead-keys, version 1}
-        {id kbdgen:sem:ldml.migrate.fields, version 2}
+        {id kbdgen:sem:ldml.migrate.fields, version 3}
         {id kbdgen:sem:ldml.migrate.platforms, version 1}
     )}
     {id ldml.model, covered_rules (
@@ -1242,7 +1244,7 @@ impl_evidence (
         {id kbdgen:req:xcode.localization, version 1}
         {id kbdgen:req:xcode.targets, version 2}
         {id kbdgen:req:xcode.targets.hosting-app, version 2}
-        {id kbdgen:req:xcode.targets.keyboard-plist, version 3}
+        {id kbdgen:req:xcode.targets.keyboard-plist, version 4}
     )}
     {id targets.linux.acceptance}
     {id targets.linux.ibus.component, covered_rules (
@@ -1515,8 +1517,15 @@ impl_evidence (
         {impl_name main, rule kbdgen:def:layout.proofing}
         {impl_name main, rule kbdgen:req:layout.proofing.speller-keys}
     ), rule_versions_seen (
-        {id kbdgen:def:layout.proofing, version 0}
-        {id kbdgen:req:layout.proofing.speller-keys, version 0}
+        {id kbdgen:def:layout.proofing, version 1}
+        {id kbdgen:req:layout.proofing.speller-keys, version 1}
+    )}
+    {id targets.proofing-variants, covered_rules (
+        kbdgen:req:layout.proofing.tag
+    ), covered_claims (
+        {impl_name main, rule kbdgen:req:layout.proofing.tag}
+    ), rule_versions_seen (
+        {id kbdgen:req:layout.proofing.tag, version 0}
     )}
     {id targets.windows.dll-build, covered_rules (
         kbdgen:req:kbdl.build

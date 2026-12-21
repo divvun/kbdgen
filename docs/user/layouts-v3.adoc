@@ -113,12 +113,12 @@ from a layer name to a string of keys.
 |`iOS`
 |`primary` (iPhone), `iPad-9in`, `iPad-12in`, each optional
 |`default`, `shift`, `caps`, `alt`, `alt+shift`, `symbols-1`, `symbols-2`
-|`config` (`proofingPackage`), `deadKeys`
+|`config` (`proofingPackage`, `proofingTag`), `deadKeys`
 
 |`android`
 |`primary` (phone) and `tablet-600`, both required
 |`default`, `shift`
-|`config` (`proofingPackage`)
+|`config` (`proofingPackage`, `proofingTag`)
 |===
 
 A layer name not in the list is an error. On Windows and ChromeOS, `alt` is

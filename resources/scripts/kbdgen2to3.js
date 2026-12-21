@@ -15,7 +15,7 @@ const newDoc = {}
 function reportSpeller(section, { spellerPackageKey, spellerPath }) {
     if (spellerPackageKey != null || spellerPath != null) {
         console.error(
-            `${filename}: the speller is not converted; add \`proofingPackage: main/proofing-<tag>\` to ${section}.config`,
+            `${filename}: the speller is not converted; add \`proofingPackage: main/proofing-<tag>\`, and \`proofingTag\` for a variant, to ${section}.config`,
         )
     }
 }

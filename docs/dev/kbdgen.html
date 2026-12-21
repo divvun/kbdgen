@@ -3260,10 +3260,10 @@ the Gradle build.</p></td>
 </table>
 <div class="paragraph">
 <p>The layout model is in <code>src/bundle/layout/</code>: <code>AndroidTarget</code> (<code>config</code>,
-<code>primary</code>, <code>tablet-600</code>), <code>AndroidPlatform</code>, <code>AndroidConfig</code> and
-<code>android::AndroidKbdLayer</code> (<code>default</code>, <code>shift</code>). <code>config</code> holds a
-<code>proofing::ProofingPackage</code>, which checks the package&#8217;s name and derives the
-bundle&#8217;s path from it (<code>layout.proofing</code>). <code>longpress</code> and
+<code>primary</code>, <code>tablet-600</code>), <code>AndroidPlatform</code> and
+<code>android::AndroidKbdLayer</code> (<code>default</code>, <code>shift</code>). <code>config</code> is a
+<code>proofing::MobileConfig</code>, which iOS shares. It checks <code>proofingPackage</code> and
+<code>proofingTag</code> and derives the bundle&#8217;s path from them (<code>layout.proofing</code>). <code>longpress</code> and
 <code>transforms</code> are top-level fields of <code>Layout</code>. <code>targets/android.yaml</code> is
 <code>bundle::target::Android</code>.</p>
 </div>
@@ -3344,8 +3344,8 @@ lowercase, <code>(</code> and <code>)</code> dropped, anything outside <code>[a-
 </li>
 <li>
 <p>Writes <code>assets/layouts/{tag}.json</code> (<code>assets_layout</code>): the transforms and
-the package and path of <code>android.config.proofingPackage</code> as <code>proofing</code>,
-which is <code>null</code> without one.</p>
+the package of <code>android.config</code> with its bundle&#8217;s path as <code>proofing</code>,
+which is <code>null</code> without a <code>proofingPackage</code>.</p>
 </li>
 <li>
 <p>Writes the rows and row keys of <code>primary</code> to <code>res/xml</code> and of

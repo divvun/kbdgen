@@ -20,7 +20,7 @@ use crate::{
     },
     bundle::{
         KbdgenBundle,
-        layout::{IOsTarget, proofing::ProofingPackage},
+        layout::{IOsTarget, proofing::Proofing},
         project::Project,
         target::iOS,
     },
@@ -56,7 +56,7 @@ fn write_plist<T: serde::Serialize>(path: &Path, value: &T) -> Result<()> {
     plist::to_file_xml(path, value).with_context(|| format!("write {}", path.display()))
 }
 
-// [spec:kbdgen:req:xcode.targets.keyboard-plist+3]
+// [spec:kbdgen:req:xcode.targets.keyboard-plist+4]
 fn keyboard_plist(
     template: &KeyboardInfoPlist,
     target: &iOS,
@@ -68,9 +68,9 @@ fn keyboard_plist(
 ) -> Result<KeyboardInfoPlist> {
     let mut plist = template.clone();
 
-    let proofing = ios_layout.config.proofing_package.as_ref();
-    plist.divvun_proofing_package = proofing.map(ProofingPackage::id);
-    plist.divvun_proofing_path = proofing.map(ProofingPackage::bundle_path);
+    let proofing = ios_layout.config.proofing.as_ref();
+    plist.divvun_proofing_package = proofing.map(Proofing::package_id);
+    plist.divvun_proofing_path = proofing.map(Proofing::bundle_path);
 
     if let Some(email) = contact_email {
         plist.divvun_contact_email = email;
@@ -366,7 +366,6 @@ impl BuildStep for GenerateXcode {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::bundle::layout::IOsConfig;
 
     fn template(queries_schemes: &[&str]) -> KeyboardInfoPlist {
         serde_json::from_value(serde_json::json!({
@@ -408,11 +407,9 @@ mod tests {
         .unwrap()
     }
 
-    fn ios_layout(proofing_package: Option<&str>) -> IOsTarget {
+    fn ios_layout(config: serde_json::Value) -> IOsTarget {
         IOsTarget {
-            config: IOsConfig {
-                proofing_package: proofing_package.map(|id| id.to_string().try_into().unwrap()),
-            },
+            config: serde_json::from_value(config).unwrap(),
             primary: None,
             i_pad_9in: None,
             i_pad_12in: None,
@@ -420,7 +417,7 @@ mod tests {
         }
     }
 
-    // [spec:kbdgen:req:xcode.targets.keyboard-plist+3/test]
+    // [spec:kbdgen:req:xcode.targets.keyboard-plist+4/test]
     #[test]
     fn keyboard_plist_fills_in_the_layout() {
         let se: LanguageTag = "se".parse().unwrap();
@@ -428,7 +425,10 @@ mod tests {
         let plist = keyboard_plist(
             &template(&["template"]),
             &target(),
-            &ios_layout(Some("main/proofing-se")),
+            &ios_layout(serde_json::json!({
+                "proofingPackage": "main/proofing-crk",
+                "proofingTag": "crk-Cans",
+            })),
             3,
             &se,
             "Northern Sami",
@@ -438,11 +438,11 @@ mod tests {
 
         assert_eq!(
             plist.divvun_proofing_package.as_deref(),
-            Some("main/proofing-se")
+            Some("main/proofing-crk")
         );
         assert_eq!(
             plist.divvun_proofing_path.as_deref(),
-            Some("share/divvun/proofing/se.drb")
+            Some("share/divvun/proofing/crk-Cans.drb")
         );
         assert_eq!(plist.divvun_contact_email, "se@example.com");
         assert_eq!(plist.cf_bundle_display_name, "Northern Sami");
@@ -462,7 +462,7 @@ mod tests {
         let unchanged = keyboard_plist(
             &template(&["template"]),
             &target(),
-            &ios_layout(None),
+            &ios_layout(serde_json::json!({})),
             0,
             &se,
             "Northern Sami",
@@ -474,7 +474,7 @@ mod tests {
         assert_eq!(unchanged.divvun_contact_email, "template@example.com");
     }
 
-    // [spec:kbdgen:req:xcode.targets.keyboard-plist+3/test]
+    // [spec:kbdgen:req:xcode.targets.keyboard-plist+4/test]
     #[test]
     fn keyboard_plist_needs_a_queries_scheme_to_replace() {
         let se: LanguageTag = "se".parse().unwrap();
@@ -482,7 +482,7 @@ mod tests {
         let error = keyboard_plist(
             &template(&[]),
             &target(),
-            &ios_layout(None),
+            &ios_layout(serde_json::json!({})),
             0,
             &se,
             "Northern Sami",

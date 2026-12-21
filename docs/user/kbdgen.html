@@ -2936,8 +2936,9 @@ their English name.</p></td>
 pairs it with (default <code>us</code>).</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>iOS</code>, <code>android</code>: <code>proofingPackage</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The proofing package the keyboard spells with; see <a href="#layouts-proofing">Proofing package</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>iOS</code>, <code>android</code>: <code>proofingPackage</code>, <code>proofingTag</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The proofing package the keyboard spells with, and the variant in it; see
+<a href="#layouts-proofing">Proofing package</a>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -2955,8 +2956,28 @@ the app both. Without a <code>proofingPackage</code> the keyboard has no spellin
 language&#8217;s <code>lang-*</code> repository: its two-letter code if it has one, else its
 three-letter code. <code>lang-sme</code> gives <code>main/proofing-se</code>, <code>lang-smj</code> gives
 <code>main/proofing-smj</code>, which the layouts <code>smj-NO</code> and <code>smj-SE</code> share, and
-<code>lang-crk</code> gives <code>main/proofing-crk</code>. kbdgen checks the form of the name, not
-that the package exists.</p>
+<code>lang-crk</code> gives <code>main/proofing-crk</code>.</p>
+</div>
+<div class="paragraph">
+<p>A language with several spellers has them all in its one package.
+<code>main/proofing-crk</code> holds <code>crk.drb</code> for Plains Cree in Latin letters,
+<code>crk-Cans.drb</code> for syllabics and <code>crk-x-macron.drb</code> for Latin letters with
+macrons. Without more, a keyboard uses the bundle named as the package,
+<code>crk.drb</code>. <code>proofingTag</code> picks another, by its file name without <code>.drb</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-yaml" data-lang="yaml">iOS:
+  config:
+    proofingPackage: main/proofing-crk
+    proofingTag: crk-Cans</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The keyboard then spells with <code>share/divvun/proofing/crk-Cans.drb</code>.
+<code>proofingTag</code> needs a <code>proofingPackage</code> and must be a language tag, written
+exactly as in the file name. kbdgen checks the form of both names, not that
+the package exists or holds the bundle.</p>
 </div>
 <div class="paragraph">
 <p>Older layouts name a speller with <code>spellerPackageKey</code> and <code>spellerPath</code>
@@ -2964,11 +2985,13 @@ instead. kbdgen refuses to load them, for every target:</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>Error: …/layouts/se.yaml: iOS.config.spellerPackageKey: write `proofingPackage: main/proofing-&lt;tag&gt;` in place of spellerPackageKey and spellerPath, with the tag of the language's proofing package, such as main/proofing-se for North Sámi</pre>
+<pre>Error: …/layouts/se.yaml: iOS.config.spellerPackageKey: write `proofingPackage: main/proofing-&lt;tag&gt;` in place of spellerPackageKey and spellerPath, with the tag of the language's proofing package, such as main/proofing-se for North Sámi, and add `proofingTag` for a variant in it, such as crk-Cans</pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Replace the two lines with one, in both <code>iOS</code> and <code>android</code>. When the file is
+<p>Replace the two lines with <code>proofingPackage</code>, and <code>proofingTag</code> if the old
+<code>spellerPath</code> named a variant (<code>crk-Cans.bhfst</code>), in both <code>iOS</code> and
+<code>android</code>. When the file is
 one that <code>kbdgen fetch</code> copied from another bundle, change it there, then
 delete the copy before fetching again: <code>kbdgen fetch</code> loads the bundle first,
 so an old copy stops it.</p>
@@ -3389,13 +3412,13 @@ from a layer name to a string of keys.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>iOS</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>primary</code> (iPhone), <code>iPad-9in</code>, <code>iPad-12in</code>, each optional</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>default</code>, <code>shift</code>, <code>caps</code>, <code>alt</code>, <code>alt+shift</code>, <code>symbols-1</code>, <code>symbols-2</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>config</code> (<code>proofingPackage</code>), <code>deadKeys</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>config</code> (<code>proofingPackage</code>, <code>proofingTag</code>), <code>deadKeys</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>android</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>primary</code> (phone) and <code>tablet-600</code>, both required</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>default</code>, <code>shift</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>config</code> (<code>proofingPackage</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>config</code> (<code>proofingPackage</code>, <code>proofingTag</code>)</p></td>
 </tr>
 </tbody>
 </table>
@@ -6322,7 +6345,8 @@ top-level transform that is a string is passed as empty, with a warning.</p>
 <h4 id="_spelling_and_contact_email">Spelling and contact email</h4>
 <div class="paragraph">
 <p><code>iOS.config.proofingPackage</code> names the proofing package the app installs with
-Pahkat and spells with (<a href="#layouts-proofing">Proofing package</a>). kbdgen writes it to the
+Pahkat and spells with, and <code>proofingTag</code> a variant in it
+(<a href="#layouts-proofing">Proofing package</a>). kbdgen writes the package to the
 keyboard&#8217;s <code>Info.plist</code> as <code>DivvunProofingPackage</code>, with the path of the
 bundle in it as <code>DivvunProofingPath</code>:</p>
 </div>
@@ -7238,7 +7262,8 @@ deeper transform, in any layout of the bundle, stops the build (see
 <h4 id="_spelling">Spelling</h4>
 <div class="paragraph">
 <p><code>android.config.proofingPackage</code> names the proofing package the app installs
-with Pahkat and spells with (<a href="#layouts-proofing">Proofing package</a>). kbdgen writes the package
+with Pahkat and spells with, and <code>proofingTag</code> a variant in it
+(<a href="#layouts-proofing">Proofing package</a>). kbdgen writes the package
 and the path of the bundle in it to <code>assets/layouts/&lt;tag&gt;.json</code> as
 <code>proofing</code>, shown above. <code>proofing</code> is <code>null</code> in a layout without a
 <code>proofingPackage</code>, whose keyboard has no spelling.</p>
@@ -7421,6 +7446,14 @@ composes nothing.</p></td>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>android.config.proofingPackage: "&lt;value&gt;" is not a proofing package; …</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Write <code>main/proofing-&lt;tag&gt;</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>android.config.proofingTag: "&lt;value&gt;" is not the tag of a proofing bundle; …</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Write the bundle&#8217;s name without <code>.drb</code>, such as <code>crk-Cans</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>android.config: proofingTag needs a proofingPackage: …</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add the <code>proofingPackage</code> that holds the variant.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;tag&gt;: android.&lt;platform&gt;.layers.&lt;layer&gt;, line &lt;n&gt;: the longpress entry for &lt;key&gt; is empty</code></p></td>
