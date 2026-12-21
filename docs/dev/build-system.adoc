@@ -73,8 +73,7 @@ or kbdgen was built for another OS than macOS. `main.rs` runs these
 directly; macOS has no `BuildSteps`.
 
 |`android build`
-|`CloneGiellaKbd`, `DownloadDependencies`, `GenerateAndroid`
-(`AndroidBuild`)
+|`CloneGiellaKbd`, `GenerateAndroid` (`AndroidBuild`)
 
 |`ios build`
 |`CloneGiellaKbd`, `GenerateIos`, `GenerateXcode`, `FastlaneProvisioning`,

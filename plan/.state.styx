@@ -1,408 +1,409 @@
-schema_version 7
+schema_version 8
 
-last_sync_at 2026-12-01T16:08:40.136696Z
+last_sync_at 2026-12-21T22:03:27.166486Z
 
 rule_versions (
-    {id android.dependencies, version 1}
-    {id android.dependencies.jnilibs, version 1}
-    {id android.gradle, version 1}
-    {id android.keys, version 1}
-    {id android.keys.number-row, version 0}
-    {id android.layout-xml, version 0}
-    {id android.layout-xml.name, version 1}
-    {id android.layout-xml.rows, version 1}
-    {id android.metadata, version 2}
-    {id android.metadata.icons, version 2}
-    {id android.metadata.strings, version 1}
-    {id android.transforms, version 1}
-    {id bundle.fetch, version 1}
-    {id bundle.layouts, version 2}
-    {id bundle.layouts.autonym, version 0}
-    {id bundle.project, version 0}
-    {id bundle.resources, version 3}
-    {id bundle.structure, version 0}
-    {id bundle.structure.targets, version 5}
-    {id bundle.structure.targets.env, version 1}
-    {id chromeos.engine, version 0}
-    {id chromeos.extension, version 0}
-    {id chromeos.icons, version 1}
-    {id chromeos.locales, version 0}
-    {id chromeos.manifest, version 2}
-    {id cli.commands, version 3}
-    {id ios.build-chain, version 4}
-    {id ios.build-chain.init, version 2}
-    {id ios.keyboard-json, version 1}
-    {id ios.layouts, version 0}
-    {id ios.pkg-ids, version 1}
-    {id ios.pkg-ids.all, version 1}
-    {id ios.rows, version 0}
-    {id ios.transforms, version 0}
-    {id kbdl.build, version 0}
-    {id kbdl.build.environment, version 0}
-    {id kbdl.build.toolchain, version 1}
-    {id kbdl.caps, version 0}
-    {id kbdl.caps.sgcaps, version 0}
-    {id kbdl.crate, version 0}
-    {id kbdl.dead-keys, version 2}
-    {id kbdl.dead-keys.chains, version 0}
-    {id kbdl.dead-keys.diagnostics, version 1}
-    {id kbdl.dead-keys.names, version 1}
-    {id kbdl.dead-keys.table, version 0}
-    {id kbdl.escaping, version 0}
-    {id kbdl.export, version 0}
-    {id kbdl.image, version 0}
-    {id kbdl.image.verify, version 0}
-    {id kbdl.input, version 0}
-    {id kbdl.input.bundle, version 1}
-    {id kbdl.key-names, version 0}
-    {id kbdl.layers, version 0}
-    {id kbdl.ligatures, version 1}
-    {id kbdl.ligatures.limit, version 0}
-    {id kbdl.locale, version 0}
-    {id kbdl.metadata, version 0}
-    {id kbdl.metadata.bundle, version 0}
-    {id kbdl.metadata.locale, version 0}
-    {id kbdl.modifiers, version 0}
-    {id kbdl.resources, version 0}
-    {id kbdl.resources.fields, version 0}
-    {id kbdl.resources.format, version 1}
-    {id kbdl.resources.version, version 0}
-    {id kbdl.scancodes, version 0}
-    {id kbdl.scancodes.extended, version 0}
-    {id kbdl.scancodes.extra-modifiers, version 0}
-    {id kbdl.scancodes.iso, version 0}
-    {id kbdl.source, version 0}
-    {id kbdl.structs, version 0}
-    {id kbdl.structs.layout, version 0}
-    {id kbdl.structs.pointers, version 0}
-    {id kbdl.tables, version 0}
-    {id kbdl.tables.invariants, version 0}
-    {id kbdl.vk-chars, version 0}
-    {id kbdl.vk-chars.decimal, version 0}
-    {id kbdl.vk-chars.fixed, version 0}
-    {id kbdl.vk-chars.values, version 0}
-    {id kbdl.wow64, version 0}
-    {id keylayout.actions, version 0}
-    {id keylayout.actions.dead-key-next, version 1}
-    {id keylayout.document, version 0}
-    {id keylayout.document.id-range, version 0}
-    {id keylayout.document.name, version 0}
-    {id keylayout.keymaps, version 0}
-    {id keylayout.keymaps.iso-codes, version 0}
-    {id keylayout.keymaps.tokens, version 0}
-    {id keylayout.transforms, version 1}
-    {id keys.escape, version 2}
-    {id keys.iso-order, version 1}
-    {id keys.iso-order.desktop-layers, version 2}
-    {id layout.schema, version 1}
-    {id layout.schema.targets, version 0}
-    {id layout.transforms, version 1}
-    {id layout.transforms.dead-key-entries, version 1}
-    {id ldml.android.adapter, version 0}
-    {id ldml.android.cells, version 0}
-    {id ldml.android.classify, version 0}
-    {id ldml.android.dead-keys, version 0}
-    {id ldml.android.dead-keys.limits, version 0}
-    {id ldml.android.dropped, version 0}
-    {id ldml.android.input, version 0}
-    {id ldml.android.key-spec, version 0}
-    {id ldml.android.layers, version 0}
-    {id ldml.android.long-press, version 0}
-    {id ldml.android.preserve-case, version 0}
-    {id ldml.android.sizes, version 0}
-    {id ldml.android.speller, version 0}
-    {id ldml.android.target, version 0}
-    {id ldml.android.test.differential, version 0}
-    {id ldml.android.test.golden, version 0}
-    {id ldml.android.test.writer, version 0}
-    {id ldml.android.widths, version 0}
-    {id ldml.chromeos.classify, version 0}
-    {id ldml.chromeos.context, version 0}
-    {id ldml.chromeos.input, version 0}
-    {id ldml.chromeos.keys, version 0}
-    {id ldml.chromeos.modifiers, version 0}
-    {id ldml.chromeos.semantics, version 0}
-    {id ldml.chromeos.target, version 0}
-    {id ldml.chromeos.test.golden, version 0}
-    {id ldml.chromeos.test.typing, version 0}
-    {id ldml.chromeos.wasm, version 0}
-    {id ldml.cli.commands, version 1}
-    {id ldml.cli.compile, version 2}
-    {id ldml.cli.export, version 0}
-    {id ldml.cli.import, version 0}
-    {id ldml.cli.test, version 0}
-    {id ldml.crate.engine, version 1}
-    {id ldml.crate.ffi, version 1}
-    {id ldml.crate.kbdgen, version 1}
-    {id ldml.crate.layout, version 3}
-    {id ldml.crate.ldml, version 0}
-    {id ldml.crate.model, version 0}
-    {id ldml.crate.targets, version 0}
-    {id ldml.crate.tsf, version 1}
-    {id ldml.engine.action, version 0}
-    {id ldml.engine.altgr, version 0}
-    {id ldml.engine.api, version 2}
-    {id ldml.engine.backspace, version 1}
-    {id ldml.engine.backspace.default, version 0}
-    {id ldml.engine.commit, version 1}
-    {id ldml.engine.context, version 1}
-    {id ldml.engine.contract, version 1}
-    {id ldml.engine.decimal, version 0}
-    {id ldml.engine.event, version 2}
-    {id ldml.engine.extra, version 0}
-    {id ldml.engine.hardware, version 0}
-    {id ldml.engine.insert, version 0}
-    {id ldml.engine.match, version 1}
-    {id ldml.engine.modifiers, version 0}
-    {id ldml.engine.no-markers-out, version 0}
-    {id ldml.engine.normalization, version 1}
-    {id ldml.engine.output.form, version 1}
-    {id ldml.engine.output.segment, version 1}
-    {id ldml.engine.preedit, version 1}
-    {id ldml.engine.reorder, version 1}
-    {id ldml.engine.replace, version 0}
-    {id ldml.engine.shortcuts, version 3}
-    {id ldml.engine.state, version 0}
-    {id ldml.engine.test-keys, version 1}
-    {id ldml.engine.touch, version 0}
-    {id ldml.engine.touch.gestures, version 1}
-    {id ldml.engine.transforms, version 0}
-    {id ldml.engine.tsf, version 2}
-    {id ldml.kbdl.adapter, version 0}
-    {id ldml.kbdl.caps, version 0}
-    {id ldml.kbdl.classify, version 0}
-    {id ldml.kbdl.dead-tree, version 2}
-    {id ldml.kbdl.layers, version 0}
-    {id ldml.kbdl.metadata, version 0}
-    {id ldml.kbdl.model-resource, version 1}
-    {id ldml.kbdl.positions, version 2}
-    {id ldml.kbdl.values, version 1}
-    {id ldml.kbdl.windows-inputs, version 1}
-    {id ldml.linux.adapter, version 0}
-    {id ldml.linux.classify, version 1}
-    {id ldml.linux.classify.touch, version 0}
-    {id ldml.linux.compose, version 1}
-    {id ldml.linux.dead-keys, version 2}
-    {id ldml.linux.decimal, version 0}
-    {id ldml.linux.input, version 1}
-    {id ldml.linux.keycodes, version 0}
-    {id ldml.linux.levels, version 1}
-    {id ldml.linux.rewrites, version 0}
-    {id ldml.linux.semantics, version 1}
-    {id ldml.linux.target, version 0}
-    {id ldml.linux.test.typing, version 1}
-    {id ldml.linux.touch, version 0}
-    {id ldml.linux.touch.gnome, version 0}
-    {id ldml.linux.touch.keys, version 0}
-    {id ldml.linux.touch.plasma, version 0}
-    {id ldml.linux.touch.stevia, version 0}
-    {id ldml.linux.types, version 1}
-    {id ldml.linux.values, version 2}
-    {id ldml.macos.adapter, version 0}
-    {id ldml.macos.classify, version 0}
-    {id ldml.macos.dead-keys, version 0}
-    {id ldml.macos.input, version 0}
-    {id ldml.macos.keys, version 0}
-    {id ldml.macos.modifiers, version 0}
-    {id ldml.macos.semantics, version 0}
-    {id ldml.macos.target, version 0}
-    {id ldml.macos.test.differential, version 0}
-    {id ldml.macos.test.golden, version 0}
-    {id ldml.macos.test.typing, version 0}
-    {id ldml.migrate.caps-diff, version 1}
-    {id ldml.migrate.dead-keys, version 1}
-    {id ldml.migrate.defects, version 1}
-    {id ldml.migrate.equivalence, version 1}
-    {id ldml.migrate.fields, version 1}
-    {id ldml.migrate.output, version 1}
-    {id ldml.migrate.platforms, version 1}
-    {id ldml.migrate.report, version 1}
-    {id ldml.migrate.survey, version 0}
-    {id ldml.model.context-len, version 1}
-    {id ldml.model.decode, version 0}
-    {id ldml.model.deterministic, version 1}
-    {id ldml.model.displays, version 1}
-    {id ldml.model.encoding, version 1}
-    {id ldml.model.flush, version 1}
-    {id ldml.model.hardware, version 1}
-    {id ldml.model.invariants, version 1}
-    {id ldml.model.keyboard, version 2}
-    {id ldml.model.keys, version 0}
-    {id ldml.model.layout, version 1}
-    {id ldml.model.modifiers, version 1}
-    {id ldml.model.native, version 0}
-    {id ldml.model.nfd, version 1}
-    {id ldml.model.pattern, version 1}
-    {id ldml.model.text, version 1}
-    {id ldml.model.touch, version 1}
-    {id ldml.model.transforms, version 1}
-    {id ldml.model.windows, version 0}
-    {id ldml.scope.deferred, version 4}
-    {id ldml.scope.macos-rules, version 0}
-    {id ldml.scope.v1, version 1}
-    {id ldml.test.bundle, version 1}
-    {id ldml.test.cldr, version 1}
-    {id ldml.test.golden, version 0}
-    {id ldml.test.harness, version 1}
-    {id ldml.test.kmc, version 1}
-    {id ldml.test.oracle, version 0}
-    {id ldml.test.repertoire, version 0}
-    {id ldml.test.robust, version 0}
-    {id ldml.test.roundtrip, version 0}
-    {id ldml.test.vectors, version 1}
-    {id ldml.xml.cldr-data, version 0}
-    {id ldml.xml.document, version 0}
-    {id ldml.xml.escape, version 1}
-    {id ldml.xml.export, version 1}
-    {id ldml.xml.export.escape, version 0}
-    {id ldml.xml.from, version 1}
-    {id ldml.xml.implied, version 1}
-    {id ldml.xml.import, version 0}
-    {id ldml.xml.ldml-ref, version 2}
-    {id ldml.xml.ldml-view, version 1}
-    {id ldml.xml.lossy, version 0}
-    {id ldml.xml.nfd-classes, version 1}
-    {id ldml.xml.read, version 0}
-    {id ldml.xml.resolve, version 1}
-    {id ldml.xml.roundtrip, version 0}
-    {id ldml.xml.sets, version 1}
-    {id ldml.xml.special, version 2}
-    {id ldml.xml.superset-roundtrip, version 0}
-    {id ldml.xml.to, version 0}
-    {id ldml.xml.validate, version 1}
-    {id ldml.xml.write, version 0}
-    {id ldml.yaml.coexistence, version 3}
-    {id ldml.yaml.dead-keys, version 1}
-    {id ldml.yaml.dead-keys.backspace, version 0}
-    {id ldml.yaml.dead-keys.compose, version 0}
-    {id ldml.yaml.dead-keys.fallback, version 0}
-    {id ldml.yaml.dead-keys.keys, version 0}
-    {id ldml.yaml.detect, version 0}
-    {id ldml.yaml.displays.auto, version 0}
-    {id ldml.yaml.escape, version 1}
-    {id ldml.yaml.hardware, version 1}
-    {id ldml.yaml.hardware.rows, version 1}
-    {id ldml.yaml.hosts, version 0}
-    {id ldml.yaml.implied-layers, version 1}
-    {id ldml.yaml.import, version 1}
-    {id ldml.yaml.key-ids, version 1}
-    {id ldml.yaml.key-ids.collisions, version 1}
-    {id ldml.yaml.ldml-ref, version 3}
-    {id ldml.yaml.long-press, version 1}
-    {id ldml.yaml.lowering, version 1}
-    {id ldml.yaml.modifier-names, version 0}
-    {id ldml.yaml.native, version 0}
-    {id ldml.yaml.normalization, version 0}
-    {id ldml.yaml.roundtrip, version 2}
-    {id ldml.yaml.rows, version 0}
-    {id ldml.yaml.schema, version 3}
-    {id ldml.yaml.strict, version 1}
-    {id ldml.yaml.targets, version 0}
-    {id ldml.yaml.tokens, version 0}
-    {id ldml.yaml.touch, version 1}
-    {id ldml.yaml.touch.flicks, version 0}
-    {id ldml.yaml.touch.roles, version 1}
-    {id ldml.yaml.verbatim, version 1}
-    {id linux.ibus.component, version 0}
-    {id linux.ibus.context, version 0}
-    {id linux.ibus.context.fallback, version 0}
-    {id linux.ibus.crate, version 1}
-    {id linux.ibus.data, version 0}
-    {id linux.ibus.edit, version 0}
-    {id linux.ibus.factory, version 0}
-    {id linux.ibus.inert, version 0}
-    {id linux.ibus.keys, version 0}
-    {id linux.ibus.lister, version 0}
-    {id linux.ibus.logging, version 0}
-    {id linux.ibus.modifiers, version 0}
-    {id linux.ibus.osk-backspace, version 0}
-    {id linux.ibus.panic, version 0}
-    {id linux.ibus.planner, version 0}
-    {id linux.ibus.security, version 0}
-    {id linux.ibus.semantics, version 0}
-    {id linux.ibus.virtual-keys, version 0}
-    {id linux.ids, version 0}
-    {id linux.install, version 0}
-    {id linux.osk.gnome, version 0}
-    {id linux.osk.gnome.selection, version 0}
-    {id linux.osk.plasma, version 0}
-    {id linux.osk.stevia, version 0}
-    {id linux.output, version 0}
-    {id linux.test.acceptance, version 0}
-    {id linux.test.ci, version 0}
-    {id linux.test.golden, version 0}
-    {id linux.test.ibus, version 0}
-    {id linux.test.planner, version 0}
-    {id linux.test.xkbcommon, version 1}
-    {id linux.xkb.desktops, version 0}
-    {id linux.xkb.install, version 0}
-    {id linux.xkb.naming, version 0}
-    {id linux.xkb.registry, version 0}
-    {id linux.xkb.symbols, version 0}
-    {id macbundle.installer, version 1}
-    {id macbundle.plist, version 2}
-    {id macbundle.plist.bundle-resources, version 2}
-    {id macbundle.plist.strings, version 0}
-    {id pbxproj.ids, version 0}
-    {id pbxproj.model, version 2}
-    {id pbxproj.model.ordering, version 1}
-    {id pbxproj.model.read, version 1}
-    {id pbxproj.quoting, version 2}
-    {id pbxproj.serialize, version 2}
-    {id pbxproj.serialize.attributes, version 1}
-    {id pbxproj.serialize.build-settings, version 1}
-    {id pbxproj.serialize.fields, version 2}
-    {id pipeline.steps, version 3}
-    {id tsf.arch.arm64x, version 1}
-    {id tsf.arch.builds, version 1}
-    {id tsf.arch.registration, version 1}
-    {id tsf.component, version 0}
-    {id tsf.component.crate, version 0}
-    {id tsf.component.events, version 0}
-    {id tsf.component.interfaces, version 2}
-    {id tsf.component.logging, version 1}
-    {id tsf.component.panic, version 0}
-    {id tsf.component.self-contained, version 0}
-    {id tsf.data.inert, version 0}
-    {id tsf.data.locate, version 1}
-    {id tsf.data.resource, version 0}
-    {id tsf.data.version, version 0}
-    {id tsf.edit.apply, version 1}
-    {id tsf.edit.cache, version 0}
-    {id tsf.edit.inject, version 1}
-    {id tsf.edit.ops, version 0}
-    {id tsf.edit.preedit, version 2}
-    {id tsf.edit.reset, version 1}
-    {id tsf.edit.session, version 1}
-    {id tsf.edit.units, version 0}
-    {id tsf.engine.api, version 1}
-    {id tsf.engine.contract, version 0}
-    {id tsf.engine.model, version 2}
-    {id tsf.keys.altgr, version 2}
-    {id tsf.keys.claim, version 1}
-    {id tsf.keys.ctrl-alt, version 0}
-    {id tsf.keys.identity, version 1}
-    {id tsf.keys.locale-flags, version 0}
-    {id tsf.pairing.alternatives, version 0}
-    {id tsf.pairing.self-sufficient, version 0}
-    {id tsf.pairing.substitute, version 0}
-    {id tsf.register.server, version 0}
-    {id tsf.register.upgrade, version 2}
-    {id tsf.security.appcontainer, version 2}
-    {id tsf.security.disabled, version 1}
-    {id tsf.security.integrity, version 0}
-    {id tsf.security.secure-mode, version 1}
-    {id tsf.security.signing, version 2}
-    {id tsf.test.acceptance, version 0}
-    {id tsf.test.differential, version 1}
-    {id tsf.test.emoji, version 0}
-    {id tsf.test.engine, version 0}
-    {id tsf.test.host, version 0}
-    {id tsf.test.vm, version 2}
-    {id xcode.localization, version 1}
-    {id xcode.targets, version 2}
-    {id xcode.targets.hosting-app, version 2}
-    {id xcode.targets.keyboard-plist, version 2}
+    {id kbdgen:def:android.layout-xml, version 0}
+    {id kbdgen:def:android.layout-xml.name, version 1}
+    {id kbdgen:def:bundle.project, version 0}
+    {id kbdgen:def:bundle.resources, version 3}
+    {id kbdgen:def:bundle.structure, version 0}
+    {id kbdgen:def:chromeos.extension, version 0}
+    {id kbdgen:def:cli.commands, version 3}
+    {id kbdgen:def:ios.keyboard-json, version 1}
+    {id kbdgen:def:ios.pkg-ids.all, version 1}
+    {id kbdgen:def:kbdl.crate, version 0}
+    {id kbdgen:def:kbdl.input, version 0}
+    {id kbdgen:def:kbdl.layers, version 0}
+    {id kbdgen:def:kbdl.resources.fields, version 0}
+    {id kbdgen:def:kbdl.scancodes, version 0}
+    {id kbdgen:def:kbdl.scancodes.extended, version 0}
+    {id kbdgen:def:kbdl.structs, version 0}
+    {id kbdgen:def:kbdl.tables, version 0}
+    {id kbdgen:def:kbdl.vk-chars.fixed, version 0}
+    {id kbdgen:def:keylayout.document, version 0}
+    {id kbdgen:def:keylayout.document.name, version 0}
+    {id kbdgen:def:keylayout.keymaps.iso-codes, version 0}
+    {id kbdgen:def:keys.iso-order, version 1}
+    {id kbdgen:def:layout.proofing, version 0}
+    {id kbdgen:def:layout.schema, version 1}
+    {id kbdgen:def:layout.transforms, version 1}
+    {id kbdgen:def:ldml.android.adapter, version 0}
+    {id kbdgen:def:ldml.android.input, version 1}
+    {id kbdgen:def:ldml.chromeos.input, version 0}
+    {id kbdgen:def:ldml.cli.commands, version 1}
+    {id kbdgen:def:ldml.crate.layout, version 3}
+    {id kbdgen:def:ldml.engine.action, version 0}
+    {id kbdgen:def:ldml.engine.api, version 2}
+    {id kbdgen:def:ldml.engine.event, version 2}
+    {id kbdgen:def:ldml.engine.output.form, version 1}
+    {id kbdgen:def:ldml.engine.state, version 0}
+    {id kbdgen:def:ldml.kbdl.adapter, version 0}
+    {id kbdgen:def:ldml.linux.adapter, version 0}
+    {id kbdgen:def:ldml.linux.compose, version 1}
+    {id kbdgen:def:ldml.linux.input, version 1}
+    {id kbdgen:def:ldml.linux.keycodes, version 0}
+    {id kbdgen:def:ldml.linux.rewrites, version 0}
+    {id kbdgen:def:ldml.linux.touch, version 0}
+    {id kbdgen:def:ldml.macos.adapter, version 0}
+    {id kbdgen:def:ldml.macos.input, version 0}
+    {id kbdgen:def:ldml.migrate.report, version 1}
+    {id kbdgen:def:ldml.model.displays, version 1}
+    {id kbdgen:def:ldml.model.flush, version 1}
+    {id kbdgen:def:ldml.model.hardware, version 1}
+    {id kbdgen:def:ldml.model.keyboard, version 2}
+    {id kbdgen:def:ldml.model.keys, version 0}
+    {id kbdgen:def:ldml.model.layout, version 1}
+    {id kbdgen:def:ldml.model.modifiers, version 1}
+    {id kbdgen:def:ldml.model.native, version 0}
+    {id kbdgen:def:ldml.model.pattern, version 1}
+    {id kbdgen:def:ldml.model.text, version 1}
+    {id kbdgen:def:ldml.model.touch, version 1}
+    {id kbdgen:def:ldml.model.transforms, version 1}
+    {id kbdgen:def:ldml.model.windows, version 0}
+    {id kbdgen:def:ldml.scope.v1, version 1}
+    {id kbdgen:def:ldml.test.harness, version 1}
+    {id kbdgen:def:ldml.test.vectors, version 1}
+    {id kbdgen:def:ldml.xml.cldr-data, version 0}
+    {id kbdgen:def:ldml.xml.document, version 0}
+    {id kbdgen:def:ldml.xml.special, version 2}
+    {id kbdgen:def:ldml.yaml.dead-keys, version 1}
+    {id kbdgen:def:ldml.yaml.detect, version 0}
+    {id kbdgen:def:ldml.yaml.hardware, version 1}
+    {id kbdgen:def:ldml.yaml.key-ids, version 1}
+    {id kbdgen:def:ldml.yaml.long-press, version 1}
+    {id kbdgen:def:ldml.yaml.native, version 0}
+    {id kbdgen:def:ldml.yaml.schema, version 3}
+    {id kbdgen:def:ldml.yaml.targets, version 1}
+    {id kbdgen:def:ldml.yaml.touch, version 1}
+    {id kbdgen:def:ldml.yaml.verbatim, version 1}
+    {id kbdgen:def:linux.ibus.component, version 0}
+    {id kbdgen:def:linux.ids, version 0}
+    {id kbdgen:def:linux.install, version 0}
+    {id kbdgen:def:linux.osk.gnome, version 0}
+    {id kbdgen:def:linux.osk.plasma, version 0}
+    {id kbdgen:def:linux.osk.stevia, version 0}
+    {id kbdgen:def:linux.output, version 0}
+    {id kbdgen:def:linux.xkb.install, version 0}
+    {id kbdgen:def:pbxproj.model, version 2}
+    {id kbdgen:def:pbxproj.serialize.fields, version 2}
+    {id kbdgen:def:tsf.component, version 0}
+    {id kbdgen:def:tsf.edit.ops, version 0}
+    {id kbdgen:def:tsf.engine.api, version 1}
+    {id kbdgen:def:tsf.engine.model, version 2}
+    {id kbdgen:req:android.dependencies, version 2}
+    {id kbdgen:req:android.gradle, version 1}
+    {id kbdgen:req:android.keys, version 1}
+    {id kbdgen:req:android.keys.number-row, version 0}
+    {id kbdgen:req:android.layout-xml.rows, version 1}
+    {id kbdgen:req:android.metadata, version 2}
+    {id kbdgen:req:android.metadata.icons, version 2}
+    {id kbdgen:req:android.metadata.strings, version 1}
+    {id kbdgen:req:android.transforms, version 2}
+    {id kbdgen:req:bundle.fetch, version 1}
+    {id kbdgen:req:bundle.layouts, version 2}
+    {id kbdgen:req:bundle.layouts.autonym, version 0}
+    {id kbdgen:req:bundle.structure.targets, version 5}
+    {id kbdgen:req:bundle.structure.targets.env, version 1}
+    {id kbdgen:req:chromeos.engine, version 0}
+    {id kbdgen:req:chromeos.icons, version 1}
+    {id kbdgen:req:chromeos.locales, version 0}
+    {id kbdgen:req:chromeos.manifest, version 2}
+    {id kbdgen:req:ios.build-chain, version 4}
+    {id kbdgen:req:ios.build-chain.init, version 2}
+    {id kbdgen:req:ios.layouts, version 0}
+    {id kbdgen:req:ios.pkg-ids, version 1}
+    {id kbdgen:req:ios.transforms, version 0}
+    {id kbdgen:req:kbdl.build, version 0}
+    {id kbdgen:req:kbdl.build.environment, version 0}
+    {id kbdgen:req:kbdl.build.toolchain, version 1}
+    {id kbdgen:req:kbdl.caps.sgcaps, version 0}
+    {id kbdgen:req:kbdl.dead-keys, version 2}
+    {id kbdgen:req:kbdl.dead-keys.chains, version 0}
+    {id kbdgen:req:kbdl.dead-keys.diagnostics, version 1}
+    {id kbdgen:req:kbdl.dead-keys.names, version 1}
+    {id kbdgen:req:kbdl.dead-keys.table, version 0}
+    {id kbdgen:req:kbdl.export, version 0}
+    {id kbdgen:req:kbdl.image, version 0}
+    {id kbdgen:req:kbdl.image.verify, version 0}
+    {id kbdgen:req:kbdl.input.bundle, version 1}
+    {id kbdgen:req:kbdl.key-names, version 0}
+    {id kbdgen:req:kbdl.ligatures, version 1}
+    {id kbdgen:req:kbdl.locale, version 0}
+    {id kbdgen:req:kbdl.metadata, version 0}
+    {id kbdgen:req:kbdl.metadata.bundle, version 0}
+    {id kbdgen:req:kbdl.metadata.locale, version 0}
+    {id kbdgen:req:kbdl.modifiers, version 0}
+    {id kbdgen:req:kbdl.resources, version 0}
+    {id kbdgen:req:kbdl.scancodes.extra-modifiers, version 0}
+    {id kbdgen:req:kbdl.scancodes.iso, version 0}
+    {id kbdgen:req:kbdl.structs.pointers, version 0}
+    {id kbdgen:req:kbdl.vk-chars, version 0}
+    {id kbdgen:req:kbdl.vk-chars.decimal, version 0}
+    {id kbdgen:req:kbdl.wow64, version 0}
+    {id kbdgen:req:keylayout.actions.dead-key-next, version 1}
+    {id kbdgen:req:keylayout.keymaps, version 0}
+    {id kbdgen:req:keylayout.keymaps.tokens, version 0}
+    {id kbdgen:req:keylayout.transforms, version 1}
+    {id kbdgen:req:keys.iso-order.desktop-layers, version 2}
+    {id kbdgen:req:layout.proofing.speller-keys, version 0}
+    {id kbdgen:req:layout.schema.targets, version 1}
+    {id kbdgen:req:layout.transforms.dead-key-entries, version 1}
+    {id kbdgen:req:ldml.android.classify, version 0}
+    {id kbdgen:req:ldml.android.dropped, version 0}
+    {id kbdgen:req:ldml.android.preserve-case, version 0}
+    {id kbdgen:req:ldml.android.proofing, version 0}
+    {id kbdgen:req:ldml.android.target, version 1}
+    {id kbdgen:req:ldml.android.test.differential, version 1}
+    {id kbdgen:req:ldml.android.test.golden, version 0}
+    {id kbdgen:req:ldml.android.test.writer, version 0}
+    {id kbdgen:req:ldml.chromeos.classify, version 0}
+    {id kbdgen:req:ldml.chromeos.target, version 0}
+    {id kbdgen:req:ldml.chromeos.test.golden, version 0}
+    {id kbdgen:req:ldml.chromeos.test.typing, version 0}
+    {id kbdgen:req:ldml.chromeos.wasm, version 0}
+    {id kbdgen:req:ldml.cli.compile, version 2}
+    {id kbdgen:req:ldml.cli.export, version 0}
+    {id kbdgen:req:ldml.cli.import, version 0}
+    {id kbdgen:req:ldml.cli.test, version 0}
+    {id kbdgen:req:ldml.crate.engine, version 1}
+    {id kbdgen:req:ldml.crate.ffi, version 1}
+    {id kbdgen:req:ldml.crate.kbdgen, version 1}
+    {id kbdgen:req:ldml.crate.ldml, version 0}
+    {id kbdgen:req:ldml.crate.model, version 0}
+    {id kbdgen:req:ldml.crate.targets, version 0}
+    {id kbdgen:req:ldml.crate.tsf, version 1}
+    {id kbdgen:req:ldml.engine.contract, version 1}
+    {id kbdgen:req:ldml.engine.shortcuts, version 3}
+    {id kbdgen:req:ldml.engine.tsf, version 2}
+    {id kbdgen:req:ldml.kbdl.classify, version 0}
+    {id kbdgen:req:ldml.kbdl.metadata, version 0}
+    {id kbdgen:req:ldml.kbdl.model-resource, version 1}
+    {id kbdgen:req:ldml.kbdl.windows-inputs, version 1}
+    {id kbdgen:req:ldml.linux.classify, version 1}
+    {id kbdgen:req:ldml.linux.classify.touch, version 0}
+    {id kbdgen:req:ldml.linux.target, version 0}
+    {id kbdgen:req:ldml.linux.test.typing, version 1}
+    {id kbdgen:req:ldml.macos.classify, version 0}
+    {id kbdgen:req:ldml.macos.target, version 0}
+    {id kbdgen:req:ldml.macos.test.differential, version 0}
+    {id kbdgen:req:ldml.macos.test.golden, version 0}
+    {id kbdgen:req:ldml.macos.test.typing, version 0}
+    {id kbdgen:req:ldml.migrate.caps-diff, version 1}
+    {id kbdgen:req:ldml.migrate.defects, version 1}
+    {id kbdgen:req:ldml.migrate.equivalence, version 1}
+    {id kbdgen:req:ldml.migrate.output, version 1}
+    {id kbdgen:req:ldml.migrate.survey, version 0}
+    {id kbdgen:req:ldml.model.context-len, version 1}
+    {id kbdgen:req:ldml.model.decode, version 0}
+    {id kbdgen:req:ldml.model.deterministic, version 1}
+    {id kbdgen:req:ldml.model.invariants, version 1}
+    {id kbdgen:req:ldml.model.nfd, version 1}
+    {id kbdgen:req:ldml.scope.deferred, version 4}
+    {id kbdgen:req:ldml.test.bundle, version 1}
+    {id kbdgen:req:ldml.test.cldr, version 1}
+    {id kbdgen:req:ldml.test.golden, version 0}
+    {id kbdgen:req:ldml.test.kmc, version 1}
+    {id kbdgen:req:ldml.test.oracle, version 0}
+    {id kbdgen:req:ldml.test.repertoire, version 0}
+    {id kbdgen:req:ldml.test.robust, version 0}
+    {id kbdgen:req:ldml.test.roundtrip, version 0}
+    {id kbdgen:req:ldml.xml.export, version 1}
+    {id kbdgen:req:ldml.xml.export.escape, version 0}
+    {id kbdgen:req:ldml.xml.ldml-ref, version 2}
+    {id kbdgen:req:ldml.xml.lossy, version 0}
+    {id kbdgen:req:ldml.xml.nfd-classes, version 1}
+    {id kbdgen:req:ldml.xml.read, version 0}
+    {id kbdgen:req:ldml.xml.validate, version 1}
+    {id kbdgen:req:ldml.xml.write, version 0}
+    {id kbdgen:req:ldml.yaml.coexistence, version 3}
+    {id kbdgen:req:ldml.yaml.hardware.rows, version 1}
+    {id kbdgen:req:ldml.yaml.ldml-ref, version 3}
+    {id kbdgen:req:ldml.yaml.strict, version 1}
+    {id kbdgen:req:linux.ibus.crate, version 1}
+    {id kbdgen:req:linux.ibus.edit, version 0}
+    {id kbdgen:req:linux.ibus.factory, version 0}
+    {id kbdgen:req:linux.ibus.inert, version 0}
+    {id kbdgen:req:linux.ibus.keys, version 0}
+    {id kbdgen:req:linux.ibus.lister, version 0}
+    {id kbdgen:req:linux.ibus.logging, version 0}
+    {id kbdgen:req:linux.ibus.panic, version 0}
+    {id kbdgen:req:linux.ibus.planner, version 0}
+    {id kbdgen:req:linux.ibus.security, version 0}
+    {id kbdgen:req:linux.test.acceptance, version 0}
+    {id kbdgen:req:linux.test.golden, version 0}
+    {id kbdgen:req:linux.test.ibus, version 0}
+    {id kbdgen:req:linux.test.planner, version 0}
+    {id kbdgen:req:linux.test.xkbcommon, version 1}
+    {id kbdgen:req:macbundle.installer, version 1}
+    {id kbdgen:req:macbundle.plist, version 2}
+    {id kbdgen:req:macbundle.plist.bundle-resources, version 2}
+    {id kbdgen:req:macbundle.plist.strings, version 0}
+    {id kbdgen:req:pbxproj.ids, version 0}
+    {id kbdgen:req:pbxproj.model.read, version 1}
+    {id kbdgen:req:pbxproj.quoting, version 2}
+    {id kbdgen:req:pbxproj.serialize.attributes, version 1}
+    {id kbdgen:req:pbxproj.serialize.build-settings, version 1}
+    {id kbdgen:req:tsf.arch.arm64x, version 1}
+    {id kbdgen:req:tsf.arch.builds, version 1}
+    {id kbdgen:req:tsf.arch.registration, version 1}
+    {id kbdgen:req:tsf.component.crate, version 0}
+    {id kbdgen:req:tsf.component.events, version 0}
+    {id kbdgen:req:tsf.component.interfaces, version 2}
+    {id kbdgen:req:tsf.component.logging, version 1}
+    {id kbdgen:req:tsf.component.panic, version 0}
+    {id kbdgen:req:tsf.component.self-contained, version 0}
+    {id kbdgen:req:tsf.data.inert, version 0}
+    {id kbdgen:req:tsf.data.locate, version 1}
+    {id kbdgen:req:tsf.data.resource, version 0}
+    {id kbdgen:req:tsf.data.version, version 0}
+    {id kbdgen:req:tsf.edit.apply, version 1}
+    {id kbdgen:req:tsf.edit.cache, version 0}
+    {id kbdgen:req:tsf.edit.inject, version 1}
+    {id kbdgen:req:tsf.edit.preedit, version 2}
+    {id kbdgen:req:tsf.edit.reset, version 1}
+    {id kbdgen:req:tsf.edit.session, version 1}
+    {id kbdgen:req:tsf.engine.contract, version 0}
+    {id kbdgen:req:tsf.keys.altgr, version 2}
+    {id kbdgen:req:tsf.keys.claim, version 1}
+    {id kbdgen:req:tsf.keys.ctrl-alt, version 0}
+    {id kbdgen:req:tsf.keys.identity, version 1}
+    {id kbdgen:req:tsf.keys.locale-flags, version 0}
+    {id kbdgen:req:tsf.pairing.self-sufficient, version 0}
+    {id kbdgen:req:tsf.register.server, version 0}
+    {id kbdgen:req:tsf.register.upgrade, version 2}
+    {id kbdgen:req:tsf.security.appcontainer, version 2}
+    {id kbdgen:req:tsf.security.disabled, version 1}
+    {id kbdgen:req:tsf.security.secure-mode, version 1}
+    {id kbdgen:req:tsf.security.signing, version 2}
+    {id kbdgen:req:tsf.test.acceptance, version 0}
+    {id kbdgen:req:tsf.test.differential, version 1}
+    {id kbdgen:req:tsf.test.emoji, version 0}
+    {id kbdgen:req:tsf.test.engine, version 0}
+    {id kbdgen:req:tsf.test.host, version 0}
+    {id kbdgen:req:tsf.test.vm, version 2}
+    {id kbdgen:req:xcode.localization, version 1}
+    {id kbdgen:req:xcode.targets, version 2}
+    {id kbdgen:req:xcode.targets.hosting-app, version 2}
+    {id kbdgen:req:xcode.targets.keyboard-plist, version 3}
+    {id kbdgen:sem:kbdl.caps, version 0}
+    {id kbdgen:sem:kbdl.vk-chars.values, version 0}
+    {id kbdgen:sem:keylayout.actions, version 0}
+    {id kbdgen:sem:ldml.android.cells, version 0}
+    {id kbdgen:sem:ldml.android.dead-keys, version 0}
+    {id kbdgen:sem:ldml.android.dead-keys.limits, version 0}
+    {id kbdgen:sem:ldml.android.layers, version 0}
+    {id kbdgen:sem:ldml.android.long-press, version 0}
+    {id kbdgen:sem:ldml.android.sizes, version 0}
+    {id kbdgen:sem:ldml.android.widths, version 0}
+    {id kbdgen:sem:ldml.chromeos.context, version 0}
+    {id kbdgen:sem:ldml.chromeos.keys, version 0}
+    {id kbdgen:sem:ldml.chromeos.modifiers, version 0}
+    {id kbdgen:sem:ldml.chromeos.semantics, version 0}
+    {id kbdgen:sem:ldml.engine.altgr, version 0}
+    {id kbdgen:sem:ldml.engine.backspace, version 1}
+    {id kbdgen:sem:ldml.engine.backspace.default, version 0}
+    {id kbdgen:sem:ldml.engine.commit, version 1}
+    {id kbdgen:sem:ldml.engine.context, version 1}
+    {id kbdgen:sem:ldml.engine.decimal, version 0}
+    {id kbdgen:sem:ldml.engine.extra, version 0}
+    {id kbdgen:sem:ldml.engine.hardware, version 0}
+    {id kbdgen:sem:ldml.engine.insert, version 0}
+    {id kbdgen:sem:ldml.engine.match, version 1}
+    {id kbdgen:sem:ldml.engine.modifiers, version 0}
+    {id kbdgen:sem:ldml.engine.normalization, version 1}
+    {id kbdgen:sem:ldml.engine.output.segment, version 1}
+    {id kbdgen:sem:ldml.engine.preedit, version 1}
+    {id kbdgen:sem:ldml.engine.reorder, version 1}
+    {id kbdgen:sem:ldml.engine.replace, version 0}
+    {id kbdgen:sem:ldml.engine.test-keys, version 1}
+    {id kbdgen:sem:ldml.engine.touch, version 0}
+    {id kbdgen:sem:ldml.engine.touch.gestures, version 1}
+    {id kbdgen:sem:ldml.engine.transforms, version 0}
+    {id kbdgen:sem:ldml.kbdl.caps, version 0}
+    {id kbdgen:sem:ldml.kbdl.dead-tree, version 2}
+    {id kbdgen:sem:ldml.kbdl.layers, version 0}
+    {id kbdgen:sem:ldml.kbdl.positions, version 2}
+    {id kbdgen:sem:ldml.kbdl.values, version 1}
+    {id kbdgen:sem:ldml.linux.dead-keys, version 2}
+    {id kbdgen:sem:ldml.linux.decimal, version 0}
+    {id kbdgen:sem:ldml.linux.levels, version 1}
+    {id kbdgen:sem:ldml.linux.semantics, version 1}
+    {id kbdgen:sem:ldml.linux.touch.gnome, version 0}
+    {id kbdgen:sem:ldml.linux.touch.keys, version 0}
+    {id kbdgen:sem:ldml.linux.touch.plasma, version 0}
+    {id kbdgen:sem:ldml.linux.touch.stevia, version 0}
+    {id kbdgen:sem:ldml.linux.types, version 1}
+    {id kbdgen:sem:ldml.linux.values, version 2}
+    {id kbdgen:sem:ldml.macos.dead-keys, version 0}
+    {id kbdgen:sem:ldml.macos.keys, version 0}
+    {id kbdgen:sem:ldml.macos.modifiers, version 0}
+    {id kbdgen:sem:ldml.macos.semantics, version 0}
+    {id kbdgen:sem:ldml.migrate.dead-keys, version 1}
+    {id kbdgen:sem:ldml.migrate.fields, version 2}
+    {id kbdgen:sem:ldml.migrate.platforms, version 1}
+    {id kbdgen:sem:ldml.scope.macos-rules, version 0}
+    {id kbdgen:sem:ldml.xml.implied, version 1}
+    {id kbdgen:sem:ldml.xml.import, version 0}
+    {id kbdgen:sem:ldml.xml.ldml-view, version 1}
+    {id kbdgen:sem:ldml.xml.resolve, version 1}
+    {id kbdgen:sem:ldml.yaml.dead-keys.backspace, version 0}
+    {id kbdgen:sem:ldml.yaml.dead-keys.compose, version 0}
+    {id kbdgen:sem:ldml.yaml.dead-keys.fallback, version 0}
+    {id kbdgen:sem:ldml.yaml.dead-keys.keys, version 0}
+    {id kbdgen:sem:ldml.yaml.displays.auto, version 0}
+    {id kbdgen:sem:ldml.yaml.hosts, version 0}
+    {id kbdgen:sem:ldml.yaml.implied-layers, version 1}
+    {id kbdgen:sem:ldml.yaml.import, version 1}
+    {id kbdgen:sem:ldml.yaml.key-ids.collisions, version 1}
+    {id kbdgen:sem:ldml.yaml.lowering, version 1}
+    {id kbdgen:sem:ldml.yaml.normalization, version 0}
+    {id kbdgen:sem:ldml.yaml.touch.flicks, version 0}
+    {id kbdgen:sem:ldml.yaml.touch.roles, version 1}
+    {id kbdgen:sem:linux.ibus.context, version 0}
+    {id kbdgen:sem:linux.ibus.context.fallback, version 0}
+    {id kbdgen:sem:linux.ibus.modifiers, version 0}
+    {id kbdgen:sem:linux.ibus.osk-backspace, version 0}
+    {id kbdgen:sem:linux.ibus.semantics, version 0}
+    {id kbdgen:sem:linux.ibus.virtual-keys, version 0}
+    {id kbdgen:sem:linux.osk.gnome.selection, version 0}
+    {id kbdgen:sem:linux.test.ci, version 0}
+    {id kbdgen:sem:linux.xkb.desktops, version 0}
+    {id kbdgen:sem:linux.xkb.naming, version 0}
+    {id kbdgen:sem:pbxproj.model.ordering, version 1}
+    {id kbdgen:sem:pipeline.steps, version 3}
+    {id kbdgen:sem:tsf.pairing.alternatives, version 0}
+    {id kbdgen:sem:tsf.pairing.substitute, version 0}
+    {id kbdgen:sem:tsf.security.integrity, version 0}
+    {id kbdgen:syn:ios.rows, version 0}
+    {id kbdgen:syn:kbdl.escaping, version 0}
+    {id kbdgen:syn:kbdl.resources.format, version 1}
+    {id kbdgen:syn:kbdl.resources.version, version 0}
+    {id kbdgen:syn:kbdl.source, version 0}
+    {id kbdgen:syn:keys.escape, version 2}
+    {id kbdgen:syn:ldml.android.key-spec, version 0}
+    {id kbdgen:syn:ldml.model.encoding, version 1}
+    {id kbdgen:syn:ldml.xml.escape, version 1}
+    {id kbdgen:syn:ldml.xml.from, version 1}
+    {id kbdgen:syn:ldml.xml.sets, version 1}
+    {id kbdgen:syn:ldml.xml.to, version 0}
+    {id kbdgen:syn:ldml.yaml.escape, version 1}
+    {id kbdgen:syn:ldml.yaml.modifier-names, version 0}
+    {id kbdgen:syn:ldml.yaml.rows, version 0}
+    {id kbdgen:syn:ldml.yaml.tokens, version 0}
+    {id kbdgen:syn:linux.ibus.data, version 0}
+    {id kbdgen:syn:linux.xkb.registry, version 0}
+    {id kbdgen:syn:linux.xkb.symbols, version 0}
+    {id kbdgen:syn:pbxproj.serialize, version 2}
+    {id kbdgen:thm:kbdl.ligatures.limit, version 0}
+    {id kbdgen:thm:kbdl.structs.layout, version 0}
+    {id kbdgen:thm:kbdl.tables.invariants, version 0}
+    {id kbdgen:thm:keylayout.document.id-range, version 0}
+    {id kbdgen:thm:ldml.engine.no-markers-out, version 0}
+    {id kbdgen:thm:ldml.xml.roundtrip, version 0}
+    {id kbdgen:thm:ldml.xml.superset-roundtrip, version 0}
+    {id kbdgen:thm:ldml.yaml.roundtrip, version 2}
+    {id kbdgen:thm:tsf.edit.units, version 0}
 )
 
 derived_priorities (
@@ -475,6 +476,7 @@ derived_priorities (
     {id targets.macos.repeated-dead-key, priority 3, derived_at 2026-10-05T12:48:15.670259Z}
     {id targets.macos.test-golden, priority 3, derived_at 2026-10-05T12:48:15.670259Z}
     {id targets.nested-transforms, priority 3, derived_at 2026-10-05T12:48:15.670259Z}
+    {id targets.proofing, priority 6, derived_at 2026-12-21T22:03:27.166486Z}
     {id targets.svg, priority 3, derived_at 2026-10-05T12:48:15.670259Z}
     {id targets.windows.dll-build, priority 3, derived_at 2026-10-05T13:56:44.342691Z}
     {id targets.windows.dll-gen, priority 3, derived_at 2026-10-05T13:56:44.342691Z}
@@ -536,1288 +538,1295 @@ assertions (
 
 impl_evidence (
     {id input.bundle, covered_rules (
-        bundle.fetch
-        bundle.layouts
-        bundle.layouts.autonym
-        bundle.project
-        bundle.resources
-        bundle.structure
-        bundle.structure.targets
-        bundle.structure.targets.env
+        kbdgen:req:bundle.fetch
+        kbdgen:req:bundle.layouts
+        kbdgen:req:bundle.layouts.autonym
+        kbdgen:def:bundle.project
+        kbdgen:def:bundle.resources
+        kbdgen:def:bundle.structure
+        kbdgen:req:bundle.structure.targets
+        kbdgen:req:bundle.structure.targets.env
     ), covered_claims (
-        {impl_name main, rule bundle.fetch}
-        {impl_name main, rule bundle.layouts}
-        {impl_name main, rule bundle.layouts.autonym}
-        {impl_name main, rule bundle.project}
-        {impl_name main, rule bundle.resources}
-        {impl_name main, rule bundle.structure}
-        {impl_name main, rule bundle.structure.targets}
-        {impl_name main, rule bundle.structure.targets.env}
+        {impl_name main, rule kbdgen:req:bundle.fetch}
+        {impl_name main, rule kbdgen:req:bundle.layouts}
+        {impl_name main, rule kbdgen:req:bundle.layouts.autonym}
+        {impl_name main, rule kbdgen:def:bundle.project}
+        {impl_name main, rule kbdgen:def:bundle.resources}
+        {impl_name main, rule kbdgen:def:bundle.structure}
+        {impl_name main, rule kbdgen:req:bundle.structure.targets}
+        {impl_name main, rule kbdgen:req:bundle.structure.targets.env}
     ), rule_versions_seen (
-        {id bundle.fetch, version 1}
-        {id bundle.layouts, version 2}
-        {id bundle.layouts.autonym, version 0}
-        {id bundle.project, version 0}
-        {id bundle.resources, version 3}
-        {id bundle.structure, version 0}
-        {id bundle.structure.targets, version 4}
-        {id bundle.structure.targets.env, version 1}
+        {id kbdgen:req:bundle.fetch, version 1}
+        {id kbdgen:req:bundle.layouts, version 2}
+        {id kbdgen:req:bundle.layouts.autonym, version 0}
+        {id kbdgen:def:bundle.project, version 0}
+        {id kbdgen:def:bundle.resources, version 3}
+        {id kbdgen:def:bundle.structure, version 0}
+        {id kbdgen:req:bundle.structure.targets, version 5}
+        {id kbdgen:req:bundle.structure.targets.env, version 1}
     )}
     {id input.cli, covered_rules (
-        cli.commands
-        pipeline.steps
+        kbdgen:def:cli.commands
+        kbdgen:sem:pipeline.steps
     ), covered_claims (
-        {impl_name main, rule cli.commands}
-        {impl_name main, rule pipeline.steps}
+        {impl_name main, rule kbdgen:def:cli.commands}
+        {impl_name main, rule kbdgen:sem:pipeline.steps}
     ), rule_versions_seen (
-        {id cli.commands, version 1}
-        {id pipeline.steps, version 1}
+        {id kbdgen:def:cli.commands, version 3}
+        {id kbdgen:sem:pipeline.steps, version 3}
     )}
     {id input.layout, covered_rules (
-        keys.escape
-        keys.iso-order
-        keys.iso-order.desktop-layers
-        layout.schema
-        layout.schema.targets
-        layout.transforms
-        layout.transforms.dead-key-entries
+        kbdgen:syn:keys.escape
+        kbdgen:def:keys.iso-order
+        kbdgen:req:keys.iso-order.desktop-layers
+        kbdgen:def:layout.schema
+        kbdgen:req:layout.schema.targets
+        kbdgen:def:layout.transforms
+        kbdgen:req:layout.transforms.dead-key-entries
     ), covered_claims (
-        {impl_name main, rule keys.escape}
-        {impl_name main, rule keys.iso-order}
-        {impl_name main, rule keys.iso-order.desktop-layers}
-        {impl_name main, rule layout.schema}
-        {impl_name main, rule layout.schema.targets}
-        {impl_name main, rule layout.transforms}
-        {impl_name main, rule layout.transforms.dead-key-entries}
+        {impl_name main, rule kbdgen:syn:keys.escape}
+        {impl_name main, rule kbdgen:def:keys.iso-order}
+        {impl_name main, rule kbdgen:req:keys.iso-order.desktop-layers}
+        {impl_name main, rule kbdgen:def:layout.schema}
+        {impl_name main, rule kbdgen:req:layout.schema.targets}
+        {impl_name main, rule kbdgen:def:layout.transforms}
+        {impl_name main, rule kbdgen:req:layout.transforms.dead-key-entries}
     ), rule_versions_seen (
-        {id keys.escape, version 2}
-        {id keys.iso-order, version 1}
-        {id keys.iso-order.desktop-layers, version 2}
-        {id layout.schema, version 1}
-        {id layout.schema.targets, version 0}
-        {id layout.transforms, version 1}
-        {id layout.transforms.dead-key-entries, version 1}
+        {id kbdgen:syn:keys.escape, version 2}
+        {id kbdgen:def:keys.iso-order, version 1}
+        {id kbdgen:req:keys.iso-order.desktop-layers, version 2}
+        {id kbdgen:def:layout.schema, version 1}
+        {id kbdgen:req:layout.schema.targets, version 0}
+        {id kbdgen:def:layout.transforms, version 1}
+        {id kbdgen:req:layout.transforms.dead-key-entries, version 1}
     )}
     {id input.windows-layers, covered_rules (
-        ldml.kbdl.windows-inputs
-        ldml.yaml.native
-        ldml.yaml.targets
+        kbdgen:req:ldml.kbdl.windows-inputs
+        kbdgen:def:ldml.yaml.native
+        kbdgen:def:ldml.yaml.targets
     ), covered_claims (
-        {impl_name main, rule ldml.kbdl.windows-inputs}
-        {impl_name main, rule ldml.yaml.native}
-        {impl_name main, rule ldml.yaml.targets}
+        {impl_name main, rule kbdgen:req:ldml.kbdl.windows-inputs}
+        {impl_name main, rule kbdgen:def:ldml.yaml.native}
+        {impl_name main, rule kbdgen:def:ldml.yaml.targets}
     ), rule_versions_seen (
-        {id ldml.kbdl.windows-inputs, version 1}
-        {id ldml.yaml.native, version 0}
-        {id ldml.yaml.targets, version 0}
+        {id kbdgen:req:ldml.kbdl.windows-inputs, version 1}
+        {id kbdgen:def:ldml.yaml.native, version 0}
+        {id kbdgen:def:ldml.yaml.targets, version 0}
     )}
     {id ldml.conformance, covered_rules (
-        ldml.cli.test
-        ldml.test.bundle
-        ldml.test.cldr
-        ldml.test.golden
-        ldml.test.harness
-        ldml.test.kmc
-        ldml.test.oracle
-        ldml.test.repertoire
-        ldml.test.robust
-        ldml.test.roundtrip
-        ldml.test.vectors
+        kbdgen:req:ldml.cli.test
+        kbdgen:req:ldml.test.bundle
+        kbdgen:req:ldml.test.cldr
+        kbdgen:req:ldml.test.golden
+        kbdgen:def:ldml.test.harness
+        kbdgen:req:ldml.test.kmc
+        kbdgen:req:ldml.test.oracle
+        kbdgen:req:ldml.test.repertoire
+        kbdgen:req:ldml.test.robust
+        kbdgen:req:ldml.test.roundtrip
+        kbdgen:def:ldml.test.vectors
     ), covered_claims (
-        {impl_name main, rule ldml.cli.test}
-        {impl_name main, rule ldml.test.bundle}
-        {impl_name main, rule ldml.test.cldr}
-        {impl_name main, rule ldml.test.golden}
-        {impl_name main, rule ldml.test.harness}
-        {impl_name main, rule ldml.test.kmc}
-        {impl_name main, rule ldml.test.oracle}
-        {impl_name main, rule ldml.test.repertoire}
-        {impl_name main, rule ldml.test.robust}
-        {impl_name main, rule ldml.test.roundtrip}
-        {impl_name main, rule ldml.test.vectors}
+        {impl_name main, rule kbdgen:req:ldml.cli.test}
+        {impl_name main, rule kbdgen:req:ldml.test.bundle}
+        {impl_name main, rule kbdgen:req:ldml.test.cldr}
+        {impl_name main, rule kbdgen:req:ldml.test.golden}
+        {impl_name main, rule kbdgen:def:ldml.test.harness}
+        {impl_name main, rule kbdgen:req:ldml.test.kmc}
+        {impl_name main, rule kbdgen:req:ldml.test.oracle}
+        {impl_name main, rule kbdgen:req:ldml.test.repertoire}
+        {impl_name main, rule kbdgen:req:ldml.test.robust}
+        {impl_name main, rule kbdgen:req:ldml.test.roundtrip}
+        {impl_name main, rule kbdgen:def:ldml.test.vectors}
     ), rule_versions_seen (
-        {id ldml.cli.test, version 0}
-        {id ldml.test.bundle, version 1}
-        {id ldml.test.cldr, version 1}
-        {id ldml.test.golden, version 0}
-        {id ldml.test.harness, version 1}
-        {id ldml.test.kmc, version 1}
-        {id ldml.test.oracle, version 0}
-        {id ldml.test.repertoire, version 0}
-        {id ldml.test.robust, version 0}
-        {id ldml.test.roundtrip, version 0}
-        {id ldml.test.vectors, version 1}
+        {id kbdgen:req:ldml.cli.test, version 0}
+        {id kbdgen:req:ldml.test.bundle, version 1}
+        {id kbdgen:req:ldml.test.cldr, version 1}
+        {id kbdgen:req:ldml.test.golden, version 0}
+        {id kbdgen:def:ldml.test.harness, version 1}
+        {id kbdgen:req:ldml.test.kmc, version 1}
+        {id kbdgen:req:ldml.test.oracle, version 0}
+        {id kbdgen:req:ldml.test.repertoire, version 0}
+        {id kbdgen:req:ldml.test.robust, version 0}
+        {id kbdgen:req:ldml.test.roundtrip, version 0}
+        {id kbdgen:def:ldml.test.vectors, version 1}
     )}
     {id ldml.engine, covered_rules (
-        ldml.cli.compile
-        ldml.engine.action
-        ldml.engine.altgr
-        ldml.engine.api
-        ldml.engine.backspace
-        ldml.engine.backspace.default
-        ldml.engine.commit
-        ldml.engine.context
-        ldml.engine.contract
-        ldml.engine.decimal
-        ldml.engine.event
-        ldml.engine.extra
-        ldml.engine.hardware
-        ldml.engine.insert
-        ldml.engine.match
-        ldml.engine.modifiers
-        ldml.engine.no-markers-out
-        ldml.engine.normalization
-        ldml.engine.output.form
-        ldml.engine.output.segment
-        ldml.engine.preedit
-        ldml.engine.reorder
-        ldml.engine.replace
-        ldml.engine.shortcuts
-        ldml.engine.state
-        ldml.engine.test-keys
-        ldml.engine.touch
-        ldml.engine.touch.gestures
-        ldml.engine.transforms
-        ldml.engine.tsf
-        ldml.scope.deferred
-        ldml.scope.v1
+        kbdgen:req:ldml.cli.compile
+        kbdgen:def:ldml.engine.action
+        kbdgen:sem:ldml.engine.altgr
+        kbdgen:def:ldml.engine.api
+        kbdgen:sem:ldml.engine.backspace
+        kbdgen:sem:ldml.engine.backspace.default
+        kbdgen:sem:ldml.engine.commit
+        kbdgen:sem:ldml.engine.context
+        kbdgen:req:ldml.engine.contract
+        kbdgen:sem:ldml.engine.decimal
+        kbdgen:def:ldml.engine.event
+        kbdgen:sem:ldml.engine.extra
+        kbdgen:sem:ldml.engine.hardware
+        kbdgen:sem:ldml.engine.insert
+        kbdgen:sem:ldml.engine.match
+        kbdgen:sem:ldml.engine.modifiers
+        kbdgen:thm:ldml.engine.no-markers-out
+        kbdgen:sem:ldml.engine.normalization
+        kbdgen:def:ldml.engine.output.form
+        kbdgen:sem:ldml.engine.output.segment
+        kbdgen:sem:ldml.engine.preedit
+        kbdgen:sem:ldml.engine.reorder
+        kbdgen:sem:ldml.engine.replace
+        kbdgen:req:ldml.engine.shortcuts
+        kbdgen:def:ldml.engine.state
+        kbdgen:sem:ldml.engine.test-keys
+        kbdgen:sem:ldml.engine.touch
+        kbdgen:sem:ldml.engine.touch.gestures
+        kbdgen:sem:ldml.engine.transforms
+        kbdgen:req:ldml.engine.tsf
+        kbdgen:req:ldml.scope.deferred
+        kbdgen:def:ldml.scope.v1
     ), covered_claims (
-        {impl_name main, rule ldml.cli.compile}
-        {impl_name main, rule ldml.engine.action}
-        {impl_name main, rule ldml.engine.altgr}
-        {impl_name main, rule ldml.engine.api}
-        {impl_name main, rule ldml.engine.backspace}
-        {impl_name main, rule ldml.engine.backspace.default}
-        {impl_name main, rule ldml.engine.commit}
-        {impl_name main, rule ldml.engine.context}
-        {impl_name main, rule ldml.engine.contract}
-        {impl_name main, rule ldml.engine.decimal}
-        {impl_name main, rule ldml.engine.event}
-        {impl_name main, rule ldml.engine.extra}
-        {impl_name main, rule ldml.engine.hardware}
-        {impl_name main, rule ldml.engine.insert}
-        {impl_name main, rule ldml.engine.match}
-        {impl_name main, rule ldml.engine.modifiers}
-        {impl_name main, rule ldml.engine.no-markers-out}
-        {impl_name main, rule ldml.engine.normalization}
-        {impl_name main, rule ldml.engine.output.form}
-        {impl_name main, rule ldml.engine.output.segment}
-        {impl_name main, rule ldml.engine.preedit}
-        {impl_name main, rule ldml.engine.reorder}
-        {impl_name main, rule ldml.engine.replace}
-        {impl_name main, rule ldml.engine.shortcuts}
-        {impl_name main, rule ldml.engine.state}
-        {impl_name main, rule ldml.engine.test-keys}
-        {impl_name main, rule ldml.engine.touch}
-        {impl_name main, rule ldml.engine.touch.gestures}
-        {impl_name main, rule ldml.engine.transforms}
-        {impl_name main, rule ldml.engine.tsf}
-        {impl_name main, rule ldml.scope.deferred}
-        {impl_name main, rule ldml.scope.v1}
+        {impl_name main, rule kbdgen:req:ldml.cli.compile}
+        {impl_name main, rule kbdgen:def:ldml.engine.action}
+        {impl_name main, rule kbdgen:sem:ldml.engine.altgr}
+        {impl_name main, rule kbdgen:def:ldml.engine.api}
+        {impl_name main, rule kbdgen:sem:ldml.engine.backspace}
+        {impl_name main, rule kbdgen:sem:ldml.engine.backspace.default}
+        {impl_name main, rule kbdgen:sem:ldml.engine.commit}
+        {impl_name main, rule kbdgen:sem:ldml.engine.context}
+        {impl_name main, rule kbdgen:req:ldml.engine.contract}
+        {impl_name main, rule kbdgen:sem:ldml.engine.decimal}
+        {impl_name main, rule kbdgen:def:ldml.engine.event}
+        {impl_name main, rule kbdgen:sem:ldml.engine.extra}
+        {impl_name main, rule kbdgen:sem:ldml.engine.hardware}
+        {impl_name main, rule kbdgen:sem:ldml.engine.insert}
+        {impl_name main, rule kbdgen:sem:ldml.engine.match}
+        {impl_name main, rule kbdgen:sem:ldml.engine.modifiers}
+        {impl_name main, rule kbdgen:thm:ldml.engine.no-markers-out}
+        {impl_name main, rule kbdgen:sem:ldml.engine.normalization}
+        {impl_name main, rule kbdgen:def:ldml.engine.output.form}
+        {impl_name main, rule kbdgen:sem:ldml.engine.output.segment}
+        {impl_name main, rule kbdgen:sem:ldml.engine.preedit}
+        {impl_name main, rule kbdgen:sem:ldml.engine.reorder}
+        {impl_name main, rule kbdgen:sem:ldml.engine.replace}
+        {impl_name main, rule kbdgen:req:ldml.engine.shortcuts}
+        {impl_name main, rule kbdgen:def:ldml.engine.state}
+        {impl_name main, rule kbdgen:sem:ldml.engine.test-keys}
+        {impl_name main, rule kbdgen:sem:ldml.engine.touch}
+        {impl_name main, rule kbdgen:sem:ldml.engine.touch.gestures}
+        {impl_name main, rule kbdgen:sem:ldml.engine.transforms}
+        {impl_name main, rule kbdgen:req:ldml.engine.tsf}
+        {impl_name main, rule kbdgen:req:ldml.scope.deferred}
+        {impl_name main, rule kbdgen:def:ldml.scope.v1}
     ), rule_versions_seen (
-        {id ldml.cli.compile, version 2}
-        {id ldml.engine.action, version 0}
-        {id ldml.engine.altgr, version 0}
-        {id ldml.engine.api, version 2}
-        {id ldml.engine.backspace, version 1}
-        {id ldml.engine.backspace.default, version 0}
-        {id ldml.engine.commit, version 1}
-        {id ldml.engine.context, version 1}
-        {id ldml.engine.contract, version 1}
-        {id ldml.engine.decimal, version 0}
-        {id ldml.engine.event, version 1}
-        {id ldml.engine.extra, version 0}
-        {id ldml.engine.hardware, version 0}
-        {id ldml.engine.insert, version 0}
-        {id ldml.engine.match, version 1}
-        {id ldml.engine.modifiers, version 0}
-        {id ldml.engine.no-markers-out, version 0}
-        {id ldml.engine.normalization, version 1}
-        {id ldml.engine.output.form, version 1}
-        {id ldml.engine.output.segment, version 1}
-        {id ldml.engine.preedit, version 1}
-        {id ldml.engine.reorder, version 1}
-        {id ldml.engine.replace, version 0}
-        {id ldml.engine.shortcuts, version 1}
-        {id ldml.engine.state, version 0}
-        {id ldml.engine.test-keys, version 1}
-        {id ldml.engine.touch, version 0}
-        {id ldml.engine.touch.gestures, version 1}
-        {id ldml.engine.transforms, version 0}
-        {id ldml.engine.tsf, version 2}
-        {id ldml.scope.deferred, version 1}
-        {id ldml.scope.v1, version 1}
+        {id kbdgen:req:ldml.cli.compile, version 2}
+        {id kbdgen:def:ldml.engine.action, version 0}
+        {id kbdgen:sem:ldml.engine.altgr, version 0}
+        {id kbdgen:def:ldml.engine.api, version 2}
+        {id kbdgen:sem:ldml.engine.backspace, version 1}
+        {id kbdgen:sem:ldml.engine.backspace.default, version 0}
+        {id kbdgen:sem:ldml.engine.commit, version 1}
+        {id kbdgen:sem:ldml.engine.context, version 1}
+        {id kbdgen:req:ldml.engine.contract, version 1}
+        {id kbdgen:sem:ldml.engine.decimal, version 0}
+        {id kbdgen:def:ldml.engine.event, version 2}
+        {id kbdgen:sem:ldml.engine.extra, version 0}
+        {id kbdgen:sem:ldml.engine.hardware, version 0}
+        {id kbdgen:sem:ldml.engine.insert, version 0}
+        {id kbdgen:sem:ldml.engine.match, version 1}
+        {id kbdgen:sem:ldml.engine.modifiers, version 0}
+        {id kbdgen:thm:ldml.engine.no-markers-out, version 0}
+        {id kbdgen:sem:ldml.engine.normalization, version 1}
+        {id kbdgen:def:ldml.engine.output.form, version 1}
+        {id kbdgen:sem:ldml.engine.output.segment, version 1}
+        {id kbdgen:sem:ldml.engine.preedit, version 1}
+        {id kbdgen:sem:ldml.engine.reorder, version 1}
+        {id kbdgen:sem:ldml.engine.replace, version 0}
+        {id kbdgen:req:ldml.engine.shortcuts, version 3}
+        {id kbdgen:def:ldml.engine.state, version 0}
+        {id kbdgen:sem:ldml.engine.test-keys, version 1}
+        {id kbdgen:sem:ldml.engine.touch, version 0}
+        {id kbdgen:sem:ldml.engine.touch.gestures, version 1}
+        {id kbdgen:sem:ldml.engine.transforms, version 0}
+        {id kbdgen:req:ldml.engine.tsf, version 2}
+        {id kbdgen:req:ldml.scope.deferred, version 4}
+        {id kbdgen:def:ldml.scope.v1, version 1}
     )}
     {id ldml.kbdl, covered_rules (
-        ldml.kbdl.adapter
-        ldml.kbdl.caps
-        ldml.kbdl.classify
-        ldml.kbdl.dead-tree
-        ldml.kbdl.layers
-        ldml.kbdl.metadata
-        ldml.kbdl.model-resource
-        ldml.kbdl.positions
-        ldml.kbdl.values
+        kbdgen:def:ldml.kbdl.adapter
+        kbdgen:sem:ldml.kbdl.caps
+        kbdgen:req:ldml.kbdl.classify
+        kbdgen:sem:ldml.kbdl.dead-tree
+        kbdgen:sem:ldml.kbdl.layers
+        kbdgen:req:ldml.kbdl.metadata
+        kbdgen:req:ldml.kbdl.model-resource
+        kbdgen:sem:ldml.kbdl.positions
+        kbdgen:sem:ldml.kbdl.values
     ), covered_claims (
-        {impl_name main, rule ldml.kbdl.adapter}
-        {impl_name main, rule ldml.kbdl.caps}
-        {impl_name main, rule ldml.kbdl.classify}
-        {impl_name main, rule ldml.kbdl.dead-tree}
-        {impl_name main, rule ldml.kbdl.layers}
-        {impl_name main, rule ldml.kbdl.metadata}
-        {impl_name main, rule ldml.kbdl.model-resource}
-        {impl_name main, rule ldml.kbdl.positions}
-        {impl_name main, rule ldml.kbdl.values}
+        {impl_name main, rule kbdgen:def:ldml.kbdl.adapter}
+        {impl_name main, rule kbdgen:sem:ldml.kbdl.caps}
+        {impl_name main, rule kbdgen:req:ldml.kbdl.classify}
+        {impl_name main, rule kbdgen:sem:ldml.kbdl.dead-tree}
+        {impl_name main, rule kbdgen:sem:ldml.kbdl.layers}
+        {impl_name main, rule kbdgen:req:ldml.kbdl.metadata}
+        {impl_name main, rule kbdgen:req:ldml.kbdl.model-resource}
+        {impl_name main, rule kbdgen:sem:ldml.kbdl.positions}
+        {impl_name main, rule kbdgen:sem:ldml.kbdl.values}
     ), rule_versions_seen (
-        {id ldml.kbdl.adapter, version 0}
-        {id ldml.kbdl.caps, version 0}
-        {id ldml.kbdl.classify, version 0}
-        {id ldml.kbdl.dead-tree, version 2}
-        {id ldml.kbdl.layers, version 0}
-        {id ldml.kbdl.metadata, version 0}
-        {id ldml.kbdl.model-resource, version 1}
-        {id ldml.kbdl.positions, version 2}
-        {id ldml.kbdl.values, version 1}
+        {id kbdgen:def:ldml.kbdl.adapter, version 0}
+        {id kbdgen:sem:ldml.kbdl.caps, version 0}
+        {id kbdgen:req:ldml.kbdl.classify, version 0}
+        {id kbdgen:sem:ldml.kbdl.dead-tree, version 2}
+        {id kbdgen:sem:ldml.kbdl.layers, version 0}
+        {id kbdgen:req:ldml.kbdl.metadata, version 0}
+        {id kbdgen:req:ldml.kbdl.model-resource, version 1}
+        {id kbdgen:sem:ldml.kbdl.positions, version 2}
+        {id kbdgen:sem:ldml.kbdl.values, version 1}
     )}
     {id ldml.migrate, covered_rules (
-        ldml.migrate.caps-diff
-        ldml.migrate.dead-keys
-        ldml.migrate.defects
-        ldml.migrate.equivalence
-        ldml.migrate.fields
-        ldml.migrate.output
-        ldml.migrate.platforms
-        ldml.migrate.report
-        ldml.migrate.survey
+        kbdgen:def:ldml.migrate.report
+        kbdgen:req:ldml.migrate.caps-diff
+        kbdgen:req:ldml.migrate.defects
+        kbdgen:req:ldml.migrate.equivalence
+        kbdgen:req:ldml.migrate.output
+        kbdgen:req:ldml.migrate.survey
+        kbdgen:sem:ldml.migrate.dead-keys
+        kbdgen:sem:ldml.migrate.fields
+        kbdgen:sem:ldml.migrate.platforms
     ), covered_claims (
-        {impl_name main, rule ldml.migrate.caps-diff}
-        {impl_name main, rule ldml.migrate.dead-keys}
-        {impl_name main, rule ldml.migrate.defects}
-        {impl_name main, rule ldml.migrate.equivalence}
-        {impl_name main, rule ldml.migrate.fields}
-        {impl_name main, rule ldml.migrate.output}
-        {impl_name main, rule ldml.migrate.platforms}
-        {impl_name main, rule ldml.migrate.report}
-        {impl_name main, rule ldml.migrate.survey}
+        {impl_name main, rule kbdgen:def:ldml.migrate.report}
+        {impl_name main, rule kbdgen:req:ldml.migrate.caps-diff}
+        {impl_name main, rule kbdgen:req:ldml.migrate.defects}
+        {impl_name main, rule kbdgen:req:ldml.migrate.equivalence}
+        {impl_name main, rule kbdgen:req:ldml.migrate.output}
+        {impl_name main, rule kbdgen:req:ldml.migrate.survey}
+        {impl_name main, rule kbdgen:sem:ldml.migrate.dead-keys}
+        {impl_name main, rule kbdgen:sem:ldml.migrate.fields}
+        {impl_name main, rule kbdgen:sem:ldml.migrate.platforms}
     ), rule_versions_seen (
-        {id ldml.migrate.caps-diff, version 1}
-        {id ldml.migrate.dead-keys, version 1}
-        {id ldml.migrate.defects, version 1}
-        {id ldml.migrate.equivalence, version 1}
-        {id ldml.migrate.fields, version 1}
-        {id ldml.migrate.output, version 1}
-        {id ldml.migrate.platforms, version 1}
-        {id ldml.migrate.report, version 1}
-        {id ldml.migrate.survey, version 0}
+        {id kbdgen:def:ldml.migrate.report, version 1}
+        {id kbdgen:req:ldml.migrate.caps-diff, version 1}
+        {id kbdgen:req:ldml.migrate.defects, version 1}
+        {id kbdgen:req:ldml.migrate.equivalence, version 1}
+        {id kbdgen:req:ldml.migrate.output, version 1}
+        {id kbdgen:req:ldml.migrate.survey, version 0}
+        {id kbdgen:sem:ldml.migrate.dead-keys, version 1}
+        {id kbdgen:sem:ldml.migrate.fields, version 2}
+        {id kbdgen:sem:ldml.migrate.platforms, version 1}
     )}
     {id ldml.model, covered_rules (
-        ldml.model.context-len
-        ldml.model.decode
-        ldml.model.deterministic
-        ldml.model.displays
-        ldml.model.encoding
-        ldml.model.flush
-        ldml.model.hardware
-        ldml.model.invariants
-        ldml.model.keyboard
-        ldml.model.keys
-        ldml.model.layout
-        ldml.model.modifiers
-        ldml.model.native
-        ldml.model.nfd
-        ldml.model.pattern
-        ldml.model.text
-        ldml.model.touch
-        ldml.model.transforms
-        ldml.model.windows
+        kbdgen:req:ldml.model.context-len
+        kbdgen:req:ldml.model.decode
+        kbdgen:req:ldml.model.deterministic
+        kbdgen:def:ldml.model.displays
+        kbdgen:syn:ldml.model.encoding
+        kbdgen:def:ldml.model.flush
+        kbdgen:def:ldml.model.hardware
+        kbdgen:req:ldml.model.invariants
+        kbdgen:def:ldml.model.keyboard
+        kbdgen:def:ldml.model.keys
+        kbdgen:def:ldml.model.layout
+        kbdgen:def:ldml.model.modifiers
+        kbdgen:def:ldml.model.native
+        kbdgen:req:ldml.model.nfd
+        kbdgen:def:ldml.model.pattern
+        kbdgen:def:ldml.model.text
+        kbdgen:def:ldml.model.touch
+        kbdgen:def:ldml.model.transforms
+        kbdgen:def:ldml.model.windows
     ), covered_claims (
-        {impl_name main, rule ldml.model.context-len}
-        {impl_name main, rule ldml.model.decode}
-        {impl_name main, rule ldml.model.deterministic}
-        {impl_name main, rule ldml.model.displays}
-        {impl_name main, rule ldml.model.encoding}
-        {impl_name main, rule ldml.model.flush}
-        {impl_name main, rule ldml.model.hardware}
-        {impl_name main, rule ldml.model.invariants}
-        {impl_name main, rule ldml.model.keyboard}
-        {impl_name main, rule ldml.model.keys}
-        {impl_name main, rule ldml.model.layout}
-        {impl_name main, rule ldml.model.modifiers}
-        {impl_name main, rule ldml.model.native}
-        {impl_name main, rule ldml.model.nfd}
-        {impl_name main, rule ldml.model.pattern}
-        {impl_name main, rule ldml.model.text}
-        {impl_name main, rule ldml.model.touch}
-        {impl_name main, rule ldml.model.transforms}
-        {impl_name main, rule ldml.model.windows}
+        {impl_name main, rule kbdgen:req:ldml.model.context-len}
+        {impl_name main, rule kbdgen:req:ldml.model.decode}
+        {impl_name main, rule kbdgen:req:ldml.model.deterministic}
+        {impl_name main, rule kbdgen:def:ldml.model.displays}
+        {impl_name main, rule kbdgen:syn:ldml.model.encoding}
+        {impl_name main, rule kbdgen:def:ldml.model.flush}
+        {impl_name main, rule kbdgen:def:ldml.model.hardware}
+        {impl_name main, rule kbdgen:req:ldml.model.invariants}
+        {impl_name main, rule kbdgen:def:ldml.model.keyboard}
+        {impl_name main, rule kbdgen:def:ldml.model.keys}
+        {impl_name main, rule kbdgen:def:ldml.model.layout}
+        {impl_name main, rule kbdgen:def:ldml.model.modifiers}
+        {impl_name main, rule kbdgen:def:ldml.model.native}
+        {impl_name main, rule kbdgen:req:ldml.model.nfd}
+        {impl_name main, rule kbdgen:def:ldml.model.pattern}
+        {impl_name main, rule kbdgen:def:ldml.model.text}
+        {impl_name main, rule kbdgen:def:ldml.model.touch}
+        {impl_name main, rule kbdgen:def:ldml.model.transforms}
+        {impl_name main, rule kbdgen:def:ldml.model.windows}
     ), rule_versions_seen (
-        {id ldml.model.context-len, version 1}
-        {id ldml.model.decode, version 0}
-        {id ldml.model.deterministic, version 1}
-        {id ldml.model.displays, version 1}
-        {id ldml.model.encoding, version 1}
-        {id ldml.model.flush, version 1}
-        {id ldml.model.hardware, version 1}
-        {id ldml.model.invariants, version 1}
-        {id ldml.model.keyboard, version 2}
-        {id ldml.model.keys, version 0}
-        {id ldml.model.layout, version 1}
-        {id ldml.model.modifiers, version 1}
-        {id ldml.model.native, version 0}
-        {id ldml.model.nfd, version 1}
-        {id ldml.model.pattern, version 1}
-        {id ldml.model.text, version 1}
-        {id ldml.model.touch, version 1}
-        {id ldml.model.transforms, version 1}
-        {id ldml.model.windows, version 0}
+        {id kbdgen:req:ldml.model.context-len, version 1}
+        {id kbdgen:req:ldml.model.decode, version 0}
+        {id kbdgen:req:ldml.model.deterministic, version 1}
+        {id kbdgen:def:ldml.model.displays, version 1}
+        {id kbdgen:syn:ldml.model.encoding, version 1}
+        {id kbdgen:def:ldml.model.flush, version 1}
+        {id kbdgen:def:ldml.model.hardware, version 1}
+        {id kbdgen:req:ldml.model.invariants, version 1}
+        {id kbdgen:def:ldml.model.keyboard, version 2}
+        {id kbdgen:def:ldml.model.keys, version 0}
+        {id kbdgen:def:ldml.model.layout, version 1}
+        {id kbdgen:def:ldml.model.modifiers, version 1}
+        {id kbdgen:def:ldml.model.native, version 0}
+        {id kbdgen:req:ldml.model.nfd, version 1}
+        {id kbdgen:def:ldml.model.pattern, version 1}
+        {id kbdgen:def:ldml.model.text, version 1}
+        {id kbdgen:def:ldml.model.touch, version 1}
+        {id kbdgen:def:ldml.model.transforms, version 1}
+        {id kbdgen:def:ldml.model.windows, version 0}
     )}
     {id ldml.parser, covered_rules (
-        ldml.cli.commands
-        ldml.cli.export
-        ldml.cli.import
-        ldml.crate.ldml
-        ldml.xml.cldr-data
-        ldml.xml.document
-        ldml.xml.escape
-        ldml.xml.export
-        ldml.xml.export.escape
-        ldml.xml.from
-        ldml.xml.implied
-        ldml.xml.import
-        ldml.xml.ldml-ref
-        ldml.xml.ldml-view
-        ldml.xml.lossy
-        ldml.xml.nfd-classes
-        ldml.xml.read
-        ldml.xml.resolve
-        ldml.xml.roundtrip
-        ldml.xml.sets
-        ldml.xml.special
-        ldml.xml.superset-roundtrip
-        ldml.xml.to
-        ldml.xml.validate
-        ldml.xml.write
+        kbdgen:def:ldml.cli.commands
+        kbdgen:req:ldml.cli.export
+        kbdgen:req:ldml.cli.import
+        kbdgen:req:ldml.crate.ldml
+        kbdgen:def:ldml.xml.cldr-data
+        kbdgen:def:ldml.xml.document
+        kbdgen:syn:ldml.xml.escape
+        kbdgen:req:ldml.xml.export
+        kbdgen:req:ldml.xml.export.escape
+        kbdgen:syn:ldml.xml.from
+        kbdgen:sem:ldml.xml.implied
+        kbdgen:sem:ldml.xml.import
+        kbdgen:req:ldml.xml.ldml-ref
+        kbdgen:sem:ldml.xml.ldml-view
+        kbdgen:req:ldml.xml.lossy
+        kbdgen:req:ldml.xml.nfd-classes
+        kbdgen:req:ldml.xml.read
+        kbdgen:sem:ldml.xml.resolve
+        kbdgen:thm:ldml.xml.roundtrip
+        kbdgen:syn:ldml.xml.sets
+        kbdgen:def:ldml.xml.special
+        kbdgen:thm:ldml.xml.superset-roundtrip
+        kbdgen:syn:ldml.xml.to
+        kbdgen:req:ldml.xml.validate
+        kbdgen:req:ldml.xml.write
     ), covered_claims (
-        {impl_name main, rule ldml.cli.commands}
-        {impl_name main, rule ldml.cli.export}
-        {impl_name main, rule ldml.cli.import}
-        {impl_name main, rule ldml.crate.ldml}
-        {impl_name main, rule ldml.xml.cldr-data}
-        {impl_name main, rule ldml.xml.document}
-        {impl_name main, rule ldml.xml.escape}
-        {impl_name main, rule ldml.xml.export}
-        {impl_name main, rule ldml.xml.export.escape}
-        {impl_name main, rule ldml.xml.from}
-        {impl_name main, rule ldml.xml.implied}
-        {impl_name main, rule ldml.xml.import}
-        {impl_name main, rule ldml.xml.ldml-ref}
-        {impl_name main, rule ldml.xml.ldml-view}
-        {impl_name main, rule ldml.xml.lossy}
-        {impl_name main, rule ldml.xml.nfd-classes}
-        {impl_name main, rule ldml.xml.read}
-        {impl_name main, rule ldml.xml.resolve}
-        {impl_name main, rule ldml.xml.roundtrip}
-        {impl_name main, rule ldml.xml.sets}
-        {impl_name main, rule ldml.xml.special}
-        {impl_name main, rule ldml.xml.superset-roundtrip}
-        {impl_name main, rule ldml.xml.to}
-        {impl_name main, rule ldml.xml.validate}
-        {impl_name main, rule ldml.xml.write}
+        {impl_name main, rule kbdgen:def:ldml.cli.commands}
+        {impl_name main, rule kbdgen:req:ldml.cli.export}
+        {impl_name main, rule kbdgen:req:ldml.cli.import}
+        {impl_name main, rule kbdgen:req:ldml.crate.ldml}
+        {impl_name main, rule kbdgen:def:ldml.xml.cldr-data}
+        {impl_name main, rule kbdgen:def:ldml.xml.document}
+        {impl_name main, rule kbdgen:syn:ldml.xml.escape}
+        {impl_name main, rule kbdgen:req:ldml.xml.export}
+        {impl_name main, rule kbdgen:req:ldml.xml.export.escape}
+        {impl_name main, rule kbdgen:syn:ldml.xml.from}
+        {impl_name main, rule kbdgen:sem:ldml.xml.implied}
+        {impl_name main, rule kbdgen:sem:ldml.xml.import}
+        {impl_name main, rule kbdgen:req:ldml.xml.ldml-ref}
+        {impl_name main, rule kbdgen:sem:ldml.xml.ldml-view}
+        {impl_name main, rule kbdgen:req:ldml.xml.lossy}
+        {impl_name main, rule kbdgen:req:ldml.xml.nfd-classes}
+        {impl_name main, rule kbdgen:req:ldml.xml.read}
+        {impl_name main, rule kbdgen:sem:ldml.xml.resolve}
+        {impl_name main, rule kbdgen:thm:ldml.xml.roundtrip}
+        {impl_name main, rule kbdgen:syn:ldml.xml.sets}
+        {impl_name main, rule kbdgen:def:ldml.xml.special}
+        {impl_name main, rule kbdgen:thm:ldml.xml.superset-roundtrip}
+        {impl_name main, rule kbdgen:syn:ldml.xml.to}
+        {impl_name main, rule kbdgen:req:ldml.xml.validate}
+        {impl_name main, rule kbdgen:req:ldml.xml.write}
     ), rule_versions_seen (
-        {id ldml.cli.commands, version 1}
-        {id ldml.cli.export, version 0}
-        {id ldml.cli.import, version 0}
-        {id ldml.crate.ldml, version 0}
-        {id ldml.xml.cldr-data, version 0}
-        {id ldml.xml.document, version 0}
-        {id ldml.xml.escape, version 1}
-        {id ldml.xml.export, version 1}
-        {id ldml.xml.export.escape, version 0}
-        {id ldml.xml.from, version 1}
-        {id ldml.xml.implied, version 1}
-        {id ldml.xml.import, version 0}
-        {id ldml.xml.ldml-ref, version 2}
-        {id ldml.xml.ldml-view, version 1}
-        {id ldml.xml.lossy, version 0}
-        {id ldml.xml.nfd-classes, version 1}
-        {id ldml.xml.read, version 0}
-        {id ldml.xml.resolve, version 1}
-        {id ldml.xml.roundtrip, version 0}
-        {id ldml.xml.sets, version 1}
-        {id ldml.xml.special, version 2}
-        {id ldml.xml.superset-roundtrip, version 0}
-        {id ldml.xml.to, version 0}
-        {id ldml.xml.validate, version 1}
-        {id ldml.xml.write, version 0}
+        {id kbdgen:def:ldml.cli.commands, version 1}
+        {id kbdgen:req:ldml.cli.export, version 0}
+        {id kbdgen:req:ldml.cli.import, version 0}
+        {id kbdgen:req:ldml.crate.ldml, version 0}
+        {id kbdgen:def:ldml.xml.cldr-data, version 0}
+        {id kbdgen:def:ldml.xml.document, version 0}
+        {id kbdgen:syn:ldml.xml.escape, version 1}
+        {id kbdgen:req:ldml.xml.export, version 1}
+        {id kbdgen:req:ldml.xml.export.escape, version 0}
+        {id kbdgen:syn:ldml.xml.from, version 1}
+        {id kbdgen:sem:ldml.xml.implied, version 1}
+        {id kbdgen:sem:ldml.xml.import, version 0}
+        {id kbdgen:req:ldml.xml.ldml-ref, version 2}
+        {id kbdgen:sem:ldml.xml.ldml-view, version 1}
+        {id kbdgen:req:ldml.xml.lossy, version 0}
+        {id kbdgen:req:ldml.xml.nfd-classes, version 1}
+        {id kbdgen:req:ldml.xml.read, version 0}
+        {id kbdgen:sem:ldml.xml.resolve, version 1}
+        {id kbdgen:thm:ldml.xml.roundtrip, version 0}
+        {id kbdgen:syn:ldml.xml.sets, version 1}
+        {id kbdgen:def:ldml.xml.special, version 2}
+        {id kbdgen:thm:ldml.xml.superset-roundtrip, version 0}
+        {id kbdgen:syn:ldml.xml.to, version 0}
+        {id kbdgen:req:ldml.xml.validate, version 1}
+        {id kbdgen:req:ldml.xml.write, version 0}
     )}
     {id ldml.port.android}
     {id ldml.port.chromeos, covered_rules (
-        ldml.chromeos.classify
-        ldml.chromeos.context
-        ldml.chromeos.input
-        ldml.chromeos.keys
-        ldml.chromeos.modifiers
-        ldml.chromeos.semantics
-        ldml.chromeos.target
-        ldml.chromeos.test.golden
-        ldml.chromeos.test.typing
-        ldml.chromeos.wasm
+        kbdgen:req:ldml.chromeos.classify
+        kbdgen:sem:ldml.chromeos.context
+        kbdgen:def:ldml.chromeos.input
+        kbdgen:sem:ldml.chromeos.keys
+        kbdgen:sem:ldml.chromeos.modifiers
+        kbdgen:sem:ldml.chromeos.semantics
+        kbdgen:req:ldml.chromeos.target
+        kbdgen:req:ldml.chromeos.test.golden
+        kbdgen:req:ldml.chromeos.test.typing
+        kbdgen:req:ldml.chromeos.wasm
     ), covered_claims (
-        {impl_name main, rule ldml.chromeos.classify}
-        {impl_name main, rule ldml.chromeos.context}
-        {impl_name main, rule ldml.chromeos.input}
-        {impl_name main, rule ldml.chromeos.keys}
-        {impl_name main, rule ldml.chromeos.modifiers}
-        {impl_name main, rule ldml.chromeos.semantics}
-        {impl_name main, rule ldml.chromeos.target}
-        {impl_name main, rule ldml.chromeos.test.golden}
-        {impl_name main, rule ldml.chromeos.test.typing}
-        {impl_name main, rule ldml.chromeos.wasm}
+        {impl_name main, rule kbdgen:req:ldml.chromeos.classify}
+        {impl_name main, rule kbdgen:sem:ldml.chromeos.context}
+        {impl_name main, rule kbdgen:def:ldml.chromeos.input}
+        {impl_name main, rule kbdgen:sem:ldml.chromeos.keys}
+        {impl_name main, rule kbdgen:sem:ldml.chromeos.modifiers}
+        {impl_name main, rule kbdgen:sem:ldml.chromeos.semantics}
+        {impl_name main, rule kbdgen:req:ldml.chromeos.target}
+        {impl_name main, rule kbdgen:req:ldml.chromeos.test.golden}
+        {impl_name main, rule kbdgen:req:ldml.chromeos.test.typing}
+        {impl_name main, rule kbdgen:req:ldml.chromeos.wasm}
     ), rule_versions_seen (
-        {id ldml.chromeos.classify, version 0}
-        {id ldml.chromeos.context, version 0}
-        {id ldml.chromeos.input, version 0}
-        {id ldml.chromeos.keys, version 0}
-        {id ldml.chromeos.modifiers, version 0}
-        {id ldml.chromeos.semantics, version 0}
-        {id ldml.chromeos.target, version 0}
-        {id ldml.chromeos.test.golden, version 0}
-        {id ldml.chromeos.test.typing, version 0}
-        {id ldml.chromeos.wasm, version 0}
+        {id kbdgen:req:ldml.chromeos.classify, version 0}
+        {id kbdgen:sem:ldml.chromeos.context, version 0}
+        {id kbdgen:def:ldml.chromeos.input, version 0}
+        {id kbdgen:sem:ldml.chromeos.keys, version 0}
+        {id kbdgen:sem:ldml.chromeos.modifiers, version 0}
+        {id kbdgen:sem:ldml.chromeos.semantics, version 0}
+        {id kbdgen:req:ldml.chromeos.target, version 0}
+        {id kbdgen:req:ldml.chromeos.test.golden, version 0}
+        {id kbdgen:req:ldml.chromeos.test.typing, version 0}
+        {id kbdgen:req:ldml.chromeos.wasm, version 0}
     )}
     {id ldml.port.macos, covered_rules (
-        ldml.macos.adapter
-        ldml.macos.classify
-        ldml.macos.dead-keys
-        ldml.macos.input
-        ldml.macos.keys
-        ldml.macos.modifiers
-        ldml.macos.semantics
-        ldml.macos.target
-        ldml.macos.test.differential
-        ldml.macos.test.golden
-        ldml.macos.test.typing
+        kbdgen:def:ldml.macos.adapter
+        kbdgen:req:ldml.macos.classify
+        kbdgen:sem:ldml.macos.dead-keys
+        kbdgen:def:ldml.macos.input
+        kbdgen:sem:ldml.macos.keys
+        kbdgen:sem:ldml.macos.modifiers
+        kbdgen:sem:ldml.macos.semantics
+        kbdgen:req:ldml.macos.target
+        kbdgen:req:ldml.macos.test.differential
+        kbdgen:req:ldml.macos.test.golden
+        kbdgen:req:ldml.macos.test.typing
     ), covered_claims (
-        {impl_name main, rule ldml.macos.adapter}
-        {impl_name main, rule ldml.macos.classify}
-        {impl_name main, rule ldml.macos.dead-keys}
-        {impl_name main, rule ldml.macos.input}
-        {impl_name main, rule ldml.macos.keys}
-        {impl_name main, rule ldml.macos.modifiers}
-        {impl_name main, rule ldml.macos.semantics}
-        {impl_name main, rule ldml.macos.target}
-        {impl_name main, rule ldml.macos.test.differential}
-        {impl_name main, rule ldml.macos.test.golden}
-        {impl_name main, rule ldml.macos.test.typing}
+        {impl_name main, rule kbdgen:def:ldml.macos.adapter}
+        {impl_name main, rule kbdgen:req:ldml.macos.classify}
+        {impl_name main, rule kbdgen:sem:ldml.macos.dead-keys}
+        {impl_name main, rule kbdgen:def:ldml.macos.input}
+        {impl_name main, rule kbdgen:sem:ldml.macos.keys}
+        {impl_name main, rule kbdgen:sem:ldml.macos.modifiers}
+        {impl_name main, rule kbdgen:sem:ldml.macos.semantics}
+        {impl_name main, rule kbdgen:req:ldml.macos.target}
+        {impl_name main, rule kbdgen:req:ldml.macos.test.differential}
+        {impl_name main, rule kbdgen:req:ldml.macos.test.golden}
+        {impl_name main, rule kbdgen:req:ldml.macos.test.typing}
     ), rule_versions_seen (
-        {id ldml.macos.adapter, version 0}
-        {id ldml.macos.classify, version 0}
-        {id ldml.macos.dead-keys, version 0}
-        {id ldml.macos.input, version 0}
-        {id ldml.macos.keys, version 0}
-        {id ldml.macos.modifiers, version 0}
-        {id ldml.macos.semantics, version 0}
-        {id ldml.macos.target, version 0}
-        {id ldml.macos.test.differential, version 0}
-        {id ldml.macos.test.golden, version 0}
-        {id ldml.macos.test.typing, version 0}
+        {id kbdgen:def:ldml.macos.adapter, version 0}
+        {id kbdgen:req:ldml.macos.classify, version 0}
+        {id kbdgen:sem:ldml.macos.dead-keys, version 0}
+        {id kbdgen:def:ldml.macos.input, version 0}
+        {id kbdgen:sem:ldml.macos.keys, version 0}
+        {id kbdgen:sem:ldml.macos.modifiers, version 0}
+        {id kbdgen:sem:ldml.macos.semantics, version 0}
+        {id kbdgen:req:ldml.macos.target, version 0}
+        {id kbdgen:req:ldml.macos.test.differential, version 0}
+        {id kbdgen:req:ldml.macos.test.golden, version 0}
+        {id kbdgen:req:ldml.macos.test.typing, version 0}
     )}
     {id ldml.workspace, covered_rules (
-        ldml.crate.engine
-        ldml.crate.ffi
-        ldml.crate.kbdgen
-        ldml.crate.layout
-        ldml.crate.model
-        ldml.crate.targets
+        kbdgen:req:ldml.crate.engine
+        kbdgen:req:ldml.crate.ffi
+        kbdgen:req:ldml.crate.kbdgen
+        kbdgen:def:ldml.crate.layout
+        kbdgen:req:ldml.crate.model
+        kbdgen:req:ldml.crate.targets
     ), covered_claims (
-        {impl_name main, rule ldml.crate.engine}
-        {impl_name main, rule ldml.crate.ffi}
-        {impl_name main, rule ldml.crate.kbdgen}
-        {impl_name main, rule ldml.crate.layout}
-        {impl_name main, rule ldml.crate.model}
-        {impl_name main, rule ldml.crate.targets}
+        {impl_name main, rule kbdgen:req:ldml.crate.engine}
+        {impl_name main, rule kbdgen:req:ldml.crate.ffi}
+        {impl_name main, rule kbdgen:req:ldml.crate.kbdgen}
+        {impl_name main, rule kbdgen:def:ldml.crate.layout}
+        {impl_name main, rule kbdgen:req:ldml.crate.model}
+        {impl_name main, rule kbdgen:req:ldml.crate.targets}
     ), rule_versions_seen (
-        {id ldml.crate.engine, version 1}
-        {id ldml.crate.ffi, version 0}
-        {id ldml.crate.kbdgen, version 1}
-        {id ldml.crate.layout, version 1}
-        {id ldml.crate.model, version 0}
-        {id ldml.crate.targets, version 0}
+        {id kbdgen:req:ldml.crate.engine, version 1}
+        {id kbdgen:req:ldml.crate.ffi, version 1}
+        {id kbdgen:req:ldml.crate.kbdgen, version 1}
+        {id kbdgen:def:ldml.crate.layout, version 3}
+        {id kbdgen:req:ldml.crate.model, version 0}
+        {id kbdgen:req:ldml.crate.targets, version 0}
     )}
     {id ldml.yaml-v4, covered_rules (
-        ldml.scope.macos-rules
-        ldml.yaml.coexistence
-        ldml.yaml.dead-keys
-        ldml.yaml.dead-keys.backspace
-        ldml.yaml.dead-keys.compose
-        ldml.yaml.dead-keys.fallback
-        ldml.yaml.dead-keys.keys
-        ldml.yaml.detect
-        ldml.yaml.displays.auto
-        ldml.yaml.escape
-        ldml.yaml.hardware
-        ldml.yaml.hardware.rows
-        ldml.yaml.hosts
-        ldml.yaml.implied-layers
-        ldml.yaml.import
-        ldml.yaml.key-ids
-        ldml.yaml.key-ids.collisions
-        ldml.yaml.ldml-ref
-        ldml.yaml.long-press
-        ldml.yaml.lowering
-        ldml.yaml.modifier-names
-        ldml.yaml.normalization
-        ldml.yaml.roundtrip
-        ldml.yaml.rows
-        ldml.yaml.schema
-        ldml.yaml.strict
-        ldml.yaml.tokens
-        ldml.yaml.touch
-        ldml.yaml.touch.flicks
-        ldml.yaml.touch.roles
-        ldml.yaml.verbatim
+        kbdgen:def:ldml.yaml.dead-keys
+        kbdgen:def:ldml.yaml.detect
+        kbdgen:def:ldml.yaml.hardware
+        kbdgen:def:ldml.yaml.key-ids
+        kbdgen:def:ldml.yaml.long-press
+        kbdgen:def:ldml.yaml.schema
+        kbdgen:def:ldml.yaml.touch
+        kbdgen:def:ldml.yaml.verbatim
+        kbdgen:req:ldml.yaml.coexistence
+        kbdgen:req:ldml.yaml.hardware.rows
+        kbdgen:req:ldml.yaml.ldml-ref
+        kbdgen:req:ldml.yaml.strict
+        kbdgen:sem:ldml.scope.macos-rules
+        kbdgen:sem:ldml.yaml.dead-keys.backspace
+        kbdgen:sem:ldml.yaml.dead-keys.compose
+        kbdgen:sem:ldml.yaml.dead-keys.fallback
+        kbdgen:sem:ldml.yaml.dead-keys.keys
+        kbdgen:sem:ldml.yaml.displays.auto
+        kbdgen:sem:ldml.yaml.hosts
+        kbdgen:sem:ldml.yaml.implied-layers
+        kbdgen:sem:ldml.yaml.import
+        kbdgen:sem:ldml.yaml.key-ids.collisions
+        kbdgen:sem:ldml.yaml.lowering
+        kbdgen:sem:ldml.yaml.normalization
+        kbdgen:sem:ldml.yaml.touch.flicks
+        kbdgen:sem:ldml.yaml.touch.roles
+        kbdgen:syn:ldml.yaml.escape
+        kbdgen:syn:ldml.yaml.modifier-names
+        kbdgen:syn:ldml.yaml.rows
+        kbdgen:syn:ldml.yaml.tokens
+        kbdgen:thm:ldml.yaml.roundtrip
     ), covered_claims (
-        {impl_name main, rule ldml.scope.macos-rules}
-        {impl_name main, rule ldml.yaml.coexistence}
-        {impl_name main, rule ldml.yaml.dead-keys}
-        {impl_name main, rule ldml.yaml.dead-keys.backspace}
-        {impl_name main, rule ldml.yaml.dead-keys.compose}
-        {impl_name main, rule ldml.yaml.dead-keys.fallback}
-        {impl_name main, rule ldml.yaml.dead-keys.keys}
-        {impl_name main, rule ldml.yaml.detect}
-        {impl_name main, rule ldml.yaml.displays.auto}
-        {impl_name main, rule ldml.yaml.escape}
-        {impl_name main, rule ldml.yaml.hardware}
-        {impl_name main, rule ldml.yaml.hardware.rows}
-        {impl_name main, rule ldml.yaml.hosts}
-        {impl_name main, rule ldml.yaml.implied-layers}
-        {impl_name main, rule ldml.yaml.import}
-        {impl_name main, rule ldml.yaml.key-ids}
-        {impl_name main, rule ldml.yaml.key-ids.collisions}
-        {impl_name main, rule ldml.yaml.ldml-ref}
-        {impl_name main, rule ldml.yaml.long-press}
-        {impl_name main, rule ldml.yaml.lowering}
-        {impl_name main, rule ldml.yaml.modifier-names}
-        {impl_name main, rule ldml.yaml.normalization}
-        {impl_name main, rule ldml.yaml.roundtrip}
-        {impl_name main, rule ldml.yaml.rows}
-        {impl_name main, rule ldml.yaml.schema}
-        {impl_name main, rule ldml.yaml.strict}
-        {impl_name main, rule ldml.yaml.tokens}
-        {impl_name main, rule ldml.yaml.touch}
-        {impl_name main, rule ldml.yaml.touch.flicks}
-        {impl_name main, rule ldml.yaml.touch.roles}
-        {impl_name main, rule ldml.yaml.verbatim}
+        {impl_name main, rule kbdgen:def:ldml.yaml.dead-keys}
+        {impl_name main, rule kbdgen:def:ldml.yaml.detect}
+        {impl_name main, rule kbdgen:def:ldml.yaml.hardware}
+        {impl_name main, rule kbdgen:def:ldml.yaml.key-ids}
+        {impl_name main, rule kbdgen:def:ldml.yaml.long-press}
+        {impl_name main, rule kbdgen:def:ldml.yaml.schema}
+        {impl_name main, rule kbdgen:def:ldml.yaml.touch}
+        {impl_name main, rule kbdgen:def:ldml.yaml.verbatim}
+        {impl_name main, rule kbdgen:req:ldml.yaml.coexistence}
+        {impl_name main, rule kbdgen:req:ldml.yaml.hardware.rows}
+        {impl_name main, rule kbdgen:req:ldml.yaml.ldml-ref}
+        {impl_name main, rule kbdgen:req:ldml.yaml.strict}
+        {impl_name main, rule kbdgen:sem:ldml.scope.macos-rules}
+        {impl_name main, rule kbdgen:sem:ldml.yaml.dead-keys.backspace}
+        {impl_name main, rule kbdgen:sem:ldml.yaml.dead-keys.compose}
+        {impl_name main, rule kbdgen:sem:ldml.yaml.dead-keys.fallback}
+        {impl_name main, rule kbdgen:sem:ldml.yaml.dead-keys.keys}
+        {impl_name main, rule kbdgen:sem:ldml.yaml.displays.auto}
+        {impl_name main, rule kbdgen:sem:ldml.yaml.hosts}
+        {impl_name main, rule kbdgen:sem:ldml.yaml.implied-layers}
+        {impl_name main, rule kbdgen:sem:ldml.yaml.import}
+        {impl_name main, rule kbdgen:sem:ldml.yaml.key-ids.collisions}
+        {impl_name main, rule kbdgen:sem:ldml.yaml.lowering}
+        {impl_name main, rule kbdgen:sem:ldml.yaml.normalization}
+        {impl_name main, rule kbdgen:sem:ldml.yaml.touch.flicks}
+        {impl_name main, rule kbdgen:sem:ldml.yaml.touch.roles}
+        {impl_name main, rule kbdgen:syn:ldml.yaml.escape}
+        {impl_name main, rule kbdgen:syn:ldml.yaml.modifier-names}
+        {impl_name main, rule kbdgen:syn:ldml.yaml.rows}
+        {impl_name main, rule kbdgen:syn:ldml.yaml.tokens}
+        {impl_name main, rule kbdgen:thm:ldml.yaml.roundtrip}
     ), rule_versions_seen (
-        {id ldml.scope.macos-rules, version 0}
-        {id ldml.yaml.coexistence, version 2}
-        {id ldml.yaml.dead-keys, version 1}
-        {id ldml.yaml.dead-keys.backspace, version 0}
-        {id ldml.yaml.dead-keys.compose, version 0}
-        {id ldml.yaml.dead-keys.fallback, version 0}
-        {id ldml.yaml.dead-keys.keys, version 0}
-        {id ldml.yaml.detect, version 0}
-        {id ldml.yaml.displays.auto, version 0}
-        {id ldml.yaml.escape, version 1}
-        {id ldml.yaml.hardware, version 1}
-        {id ldml.yaml.hardware.rows, version 1}
-        {id ldml.yaml.hosts, version 0}
-        {id ldml.yaml.implied-layers, version 1}
-        {id ldml.yaml.import, version 1}
-        {id ldml.yaml.key-ids, version 1}
-        {id ldml.yaml.key-ids.collisions, version 1}
-        {id ldml.yaml.ldml-ref, version 3}
-        {id ldml.yaml.long-press, version 1}
-        {id ldml.yaml.lowering, version 1}
-        {id ldml.yaml.modifier-names, version 0}
-        {id ldml.yaml.normalization, version 0}
-        {id ldml.yaml.roundtrip, version 2}
-        {id ldml.yaml.rows, version 0}
-        {id ldml.yaml.schema, version 3}
-        {id ldml.yaml.strict, version 1}
-        {id ldml.yaml.tokens, version 0}
-        {id ldml.yaml.touch, version 1}
-        {id ldml.yaml.touch.flicks, version 0}
-        {id ldml.yaml.touch.roles, version 1}
-        {id ldml.yaml.verbatim, version 1}
+        {id kbdgen:def:ldml.yaml.dead-keys, version 1}
+        {id kbdgen:def:ldml.yaml.detect, version 0}
+        {id kbdgen:def:ldml.yaml.hardware, version 1}
+        {id kbdgen:def:ldml.yaml.key-ids, version 1}
+        {id kbdgen:def:ldml.yaml.long-press, version 1}
+        {id kbdgen:def:ldml.yaml.schema, version 3}
+        {id kbdgen:def:ldml.yaml.touch, version 1}
+        {id kbdgen:def:ldml.yaml.verbatim, version 1}
+        {id kbdgen:req:ldml.yaml.coexistence, version 3}
+        {id kbdgen:req:ldml.yaml.hardware.rows, version 1}
+        {id kbdgen:req:ldml.yaml.ldml-ref, version 3}
+        {id kbdgen:req:ldml.yaml.strict, version 1}
+        {id kbdgen:sem:ldml.scope.macos-rules, version 0}
+        {id kbdgen:sem:ldml.yaml.dead-keys.backspace, version 0}
+        {id kbdgen:sem:ldml.yaml.dead-keys.compose, version 0}
+        {id kbdgen:sem:ldml.yaml.dead-keys.fallback, version 0}
+        {id kbdgen:sem:ldml.yaml.dead-keys.keys, version 0}
+        {id kbdgen:sem:ldml.yaml.displays.auto, version 0}
+        {id kbdgen:sem:ldml.yaml.hosts, version 0}
+        {id kbdgen:sem:ldml.yaml.implied-layers, version 1}
+        {id kbdgen:sem:ldml.yaml.import, version 1}
+        {id kbdgen:sem:ldml.yaml.key-ids.collisions, version 1}
+        {id kbdgen:sem:ldml.yaml.lowering, version 1}
+        {id kbdgen:sem:ldml.yaml.normalization, version 0}
+        {id kbdgen:sem:ldml.yaml.touch.flicks, version 0}
+        {id kbdgen:sem:ldml.yaml.touch.roles, version 1}
+        {id kbdgen:syn:ldml.yaml.escape, version 1}
+        {id kbdgen:syn:ldml.yaml.modifier-names, version 0}
+        {id kbdgen:syn:ldml.yaml.rows, version 0}
+        {id kbdgen:syn:ldml.yaml.tokens, version 0}
+        {id kbdgen:thm:ldml.yaml.roundtrip, version 2}
     )}
     {id targets.android.layout, rule_versions_seen (
-        {id android.layout-xml.rows, version 1}
-        {id android.metadata, version 2}
-        {id android.metadata.icons, version 2}
-        {id android.metadata.strings, version 1}
+        {id kbdgen:req:android.layout-xml.rows, version 1}
+        {id kbdgen:req:android.metadata, version 2}
+        {id kbdgen:req:android.metadata.icons, version 2}
+        {id kbdgen:req:android.metadata.strings, version 1}
     )}
     {id targets.android.toolchain, covered_rules (
-        android.dependencies
-        android.dependencies.jnilibs
+        kbdgen:req:android.dependencies
     ), covered_claims (
-        {impl_name main, rule android.dependencies}
-        {impl_name main, rule android.dependencies.jnilibs}
+        {impl_name main, rule kbdgen:req:android.dependencies}
     ), rule_versions_seen (
-        {id android.dependencies, version 1}
-        {id android.dependencies.jnilibs, version 1}
+        {id kbdgen:req:android.dependencies, version 2}
     )}
     {id targets.chromeos.ime, covered_rules (
-        chromeos.engine
-        chromeos.extension
-        chromeos.icons
-        chromeos.locales
-        chromeos.manifest
+        kbdgen:req:chromeos.engine
+        kbdgen:def:chromeos.extension
+        kbdgen:req:chromeos.icons
+        kbdgen:req:chromeos.locales
+        kbdgen:req:chromeos.manifest
     ), covered_claims (
-        {impl_name main, rule chromeos.engine}
-        {impl_name main, rule chromeos.extension}
-        {impl_name main, rule chromeos.icons}
-        {impl_name main, rule chromeos.locales}
-        {impl_name main, rule chromeos.manifest}
+        {impl_name main, rule kbdgen:req:chromeos.engine}
+        {impl_name main, rule kbdgen:def:chromeos.extension}
+        {impl_name main, rule kbdgen:req:chromeos.icons}
+        {impl_name main, rule kbdgen:req:chromeos.locales}
+        {impl_name main, rule kbdgen:req:chromeos.manifest}
     ), rule_versions_seen (
-        {id chromeos.engine, version 0}
-        {id chromeos.extension, version 0}
-        {id chromeos.icons, version 1}
-        {id chromeos.locales, version 0}
-        {id chromeos.manifest, version 2}
+        {id kbdgen:req:chromeos.engine, version 0}
+        {id kbdgen:def:chromeos.extension, version 0}
+        {id kbdgen:req:chromeos.icons, version 1}
+        {id kbdgen:req:chromeos.locales, version 0}
+        {id kbdgen:req:chromeos.manifest, version 2}
     )}
     {id targets.ios.keyboard-json, covered_rules (
-        ios.keyboard-json
-        ios.rows
-        ios.transforms
+        kbdgen:def:ios.keyboard-json
+        kbdgen:syn:ios.rows
+        kbdgen:req:ios.transforms
     ), covered_claims (
-        {impl_name main, rule ios.keyboard-json}
-        {impl_name main, rule ios.rows}
-        {impl_name main, rule ios.transforms}
+        {impl_name main, rule kbdgen:def:ios.keyboard-json}
+        {impl_name main, rule kbdgen:syn:ios.rows}
+        {impl_name main, rule kbdgen:req:ios.transforms}
     ), rule_versions_seen (
-        {id ios.keyboard-json, version 0}
-        {id ios.rows, version 0}
-        {id ios.transforms, version 0}
+        {id kbdgen:def:ios.keyboard-json, version 1}
+        {id kbdgen:syn:ios.rows, version 0}
+        {id kbdgen:req:ios.transforms, version 0}
     )}
     {id targets.ios.main-parity, covered_rules (
-        ios.layouts
+        kbdgen:req:ios.layouts
     ), covered_claims (
-        {impl_name main, rule ios.layouts}
+        {impl_name main, rule kbdgen:req:ios.layouts}
     ), rule_versions_seen (
-        {id ios.layouts, version 0}
+        {id kbdgen:req:ios.layouts, version 0}
     )}
     {id targets.ios.pbxproj, covered_rules (
-        pbxproj.ids
+        kbdgen:req:pbxproj.ids
     ), covered_claims (
-        {impl_name main, rule pbxproj.ids}
+        {impl_name main, rule kbdgen:req:pbxproj.ids}
     ), rule_versions_seen (
-        {id pbxproj.ids, version 0}
-        {id pbxproj.model, version 0}
-        {id pbxproj.model.ordering, version 0}
-        {id pbxproj.model.read, version 1}
-        {id pbxproj.quoting, version 2}
-        {id pbxproj.serialize, version 2}
-        {id pbxproj.serialize.attributes, version 1}
-        {id pbxproj.serialize.build-settings, version 1}
-        {id pbxproj.serialize.fields, version 2}
+        {id kbdgen:req:pbxproj.ids, version 0}
+        {id kbdgen:def:pbxproj.model, version 0}
+        {id kbdgen:sem:pbxproj.model.ordering, version 0}
+        {id kbdgen:req:pbxproj.model.read, version 1}
+        {id kbdgen:req:pbxproj.quoting, version 2}
+        {id kbdgen:syn:pbxproj.serialize, version 2}
+        {id kbdgen:req:pbxproj.serialize.attributes, version 1}
+        {id kbdgen:req:pbxproj.serialize.build-settings, version 1}
+        {id kbdgen:def:pbxproj.serialize.fields, version 2}
     )}
     {id targets.ios.toolchain, covered_rules (
-        ios.build-chain
-        ios.build-chain.init
-        ios.pkg-ids
-        ios.pkg-ids.all
+        kbdgen:req:ios.build-chain
+        kbdgen:req:ios.build-chain.init
+        kbdgen:req:ios.pkg-ids
+        kbdgen:def:ios.pkg-ids.all
     ), covered_claims (
-        {impl_name main, rule ios.build-chain}
-        {impl_name main, rule ios.build-chain.init}
-        {impl_name main, rule ios.pkg-ids}
-        {impl_name main, rule ios.pkg-ids.all}
+        {impl_name main, rule kbdgen:req:ios.build-chain}
+        {impl_name main, rule kbdgen:req:ios.build-chain.init}
+        {impl_name main, rule kbdgen:req:ios.pkg-ids}
+        {impl_name main, rule kbdgen:def:ios.pkg-ids.all}
     ), rule_versions_seen (
-        {id ios.build-chain, version 3}
-        {id ios.build-chain.init, version 1}
-        {id ios.pkg-ids, version 1}
-        {id ios.pkg-ids.all, version 1}
+        {id kbdgen:req:ios.build-chain, version 4}
+        {id kbdgen:req:ios.build-chain.init, version 2}
+        {id kbdgen:req:ios.pkg-ids, version 1}
+        {id kbdgen:def:ios.pkg-ids.all, version 1}
     )}
     {id targets.ios.xcode, covered_rules (
-        xcode.localization
-        xcode.targets
-        xcode.targets.hosting-app
-        xcode.targets.keyboard-plist
+        kbdgen:req:xcode.localization
+        kbdgen:req:xcode.targets
+        kbdgen:req:xcode.targets.hosting-app
+        kbdgen:req:xcode.targets.keyboard-plist
     ), covered_claims (
-        {impl_name main, rule xcode.localization}
-        {impl_name main, rule xcode.targets}
-        {impl_name main, rule xcode.targets.hosting-app}
-        {impl_name main, rule xcode.targets.keyboard-plist}
+        {impl_name main, rule kbdgen:req:xcode.localization}
+        {impl_name main, rule kbdgen:req:xcode.targets}
+        {impl_name main, rule kbdgen:req:xcode.targets.hosting-app}
+        {impl_name main, rule kbdgen:req:xcode.targets.keyboard-plist}
     ), rule_versions_seen (
-        {id xcode.localization, version 0}
-        {id xcode.targets, version 0}
-        {id xcode.targets.hosting-app, version 0}
-        {id xcode.targets.keyboard-plist, version 0}
+        {id kbdgen:req:xcode.localization, version 1}
+        {id kbdgen:req:xcode.targets, version 2}
+        {id kbdgen:req:xcode.targets.hosting-app, version 2}
+        {id kbdgen:req:xcode.targets.keyboard-plist, version 3}
     )}
     {id targets.linux.acceptance}
     {id targets.linux.ibus.component, covered_rules (
-        linux.ibus.component
-        linux.ibus.crate
-        linux.ibus.lister
+        kbdgen:def:linux.ibus.component
+        kbdgen:req:linux.ibus.crate
+        kbdgen:req:linux.ibus.lister
     ), covered_claims (
-        {impl_name main, rule linux.ibus.component}
-        {impl_name main, rule linux.ibus.crate}
-        {impl_name main, rule linux.ibus.lister}
+        {impl_name main, rule kbdgen:def:linux.ibus.component}
+        {impl_name main, rule kbdgen:req:linux.ibus.crate}
+        {impl_name main, rule kbdgen:req:linux.ibus.lister}
     ), rule_versions_seen (
-        {id linux.ibus.component, version 0}
-        {id linux.ibus.crate, version 0}
-        {id linux.ibus.lister, version 0}
+        {id kbdgen:def:linux.ibus.component, version 0}
+        {id kbdgen:req:linux.ibus.crate, version 1}
+        {id kbdgen:req:linux.ibus.lister, version 0}
     )}
     {id targets.linux.ibus.data, covered_rules (
-        linux.ibus.data
+        kbdgen:syn:linux.ibus.data
     ), covered_claims (
-        {impl_name main, rule linux.ibus.data}
+        {impl_name main, rule kbdgen:syn:linux.ibus.data}
     ), rule_versions_seen (
-        {id linux.ibus.data, version 0}
+        {id kbdgen:syn:linux.ibus.data, version 0}
     )}
     {id targets.linux.ibus.edits, covered_rules (
-        linux.ibus.context
-        linux.ibus.context.fallback
-        linux.ibus.edit
-        linux.ibus.osk-backspace
-        linux.ibus.security
-        linux.ibus.semantics
+        kbdgen:sem:linux.ibus.context
+        kbdgen:sem:linux.ibus.context.fallback
+        kbdgen:req:linux.ibus.edit
+        kbdgen:sem:linux.ibus.osk-backspace
+        kbdgen:req:linux.ibus.security
+        kbdgen:sem:linux.ibus.semantics
     ), covered_claims (
-        {impl_name main, rule linux.ibus.context}
-        {impl_name main, rule linux.ibus.context.fallback}
-        {impl_name main, rule linux.ibus.edit}
-        {impl_name main, rule linux.ibus.osk-backspace}
-        {impl_name main, rule linux.ibus.security}
-        {impl_name main, rule linux.ibus.semantics}
+        {impl_name main, rule kbdgen:sem:linux.ibus.context}
+        {impl_name main, rule kbdgen:sem:linux.ibus.context.fallback}
+        {impl_name main, rule kbdgen:req:linux.ibus.edit}
+        {impl_name main, rule kbdgen:sem:linux.ibus.osk-backspace}
+        {impl_name main, rule kbdgen:req:linux.ibus.security}
+        {impl_name main, rule kbdgen:sem:linux.ibus.semantics}
     ), rule_versions_seen (
-        {id linux.ibus.context, version 0}
-        {id linux.ibus.context.fallback, version 0}
-        {id linux.ibus.edit, version 0}
-        {id linux.ibus.osk-backspace, version 0}
-        {id linux.ibus.security, version 0}
-        {id linux.ibus.semantics, version 0}
+        {id kbdgen:sem:linux.ibus.context, version 0}
+        {id kbdgen:sem:linux.ibus.context.fallback, version 0}
+        {id kbdgen:req:linux.ibus.edit, version 0}
+        {id kbdgen:sem:linux.ibus.osk-backspace, version 0}
+        {id kbdgen:req:linux.ibus.security, version 0}
+        {id kbdgen:sem:linux.ibus.semantics, version 0}
     )}
     {id targets.linux.ibus.factory, covered_rules (
-        linux.ibus.factory
-        linux.ibus.inert
-        linux.ibus.logging
-        linux.ibus.panic
+        kbdgen:req:linux.ibus.factory
+        kbdgen:req:linux.ibus.inert
+        kbdgen:req:linux.ibus.logging
+        kbdgen:req:linux.ibus.panic
     ), covered_claims (
-        {impl_name main, rule linux.ibus.factory}
-        {impl_name main, rule linux.ibus.inert}
-        {impl_name main, rule linux.ibus.logging}
-        {impl_name main, rule linux.ibus.panic}
+        {impl_name main, rule kbdgen:req:linux.ibus.factory}
+        {impl_name main, rule kbdgen:req:linux.ibus.inert}
+        {impl_name main, rule kbdgen:req:linux.ibus.logging}
+        {impl_name main, rule kbdgen:req:linux.ibus.panic}
     ), rule_versions_seen (
-        {id linux.ibus.factory, version 0}
-        {id linux.ibus.inert, version 0}
-        {id linux.ibus.logging, version 0}
-        {id linux.ibus.panic, version 0}
+        {id kbdgen:req:linux.ibus.factory, version 0}
+        {id kbdgen:req:linux.ibus.inert, version 0}
+        {id kbdgen:req:linux.ibus.logging, version 0}
+        {id kbdgen:req:linux.ibus.panic, version 0}
     )}
     {id targets.linux.ibus.keys, covered_rules (
-        linux.ibus.keys
-        linux.ibus.modifiers
-        linux.ibus.planner
-        linux.ibus.virtual-keys
+        kbdgen:req:linux.ibus.keys
+        kbdgen:sem:linux.ibus.modifiers
+        kbdgen:req:linux.ibus.planner
+        kbdgen:sem:linux.ibus.virtual-keys
     ), covered_claims (
-        {impl_name main, rule linux.ibus.keys}
-        {impl_name main, rule linux.ibus.modifiers}
-        {impl_name main, rule linux.ibus.planner}
-        {impl_name main, rule linux.ibus.virtual-keys}
+        {impl_name main, rule kbdgen:req:linux.ibus.keys}
+        {impl_name main, rule kbdgen:sem:linux.ibus.modifiers}
+        {impl_name main, rule kbdgen:req:linux.ibus.planner}
+        {impl_name main, rule kbdgen:sem:linux.ibus.virtual-keys}
     ), rule_versions_seen (
-        {id linux.ibus.keys, version 0}
-        {id linux.ibus.modifiers, version 0}
-        {id linux.ibus.planner, version 0}
-        {id linux.ibus.virtual-keys, version 0}
+        {id kbdgen:req:linux.ibus.keys, version 0}
+        {id kbdgen:sem:linux.ibus.modifiers, version 0}
+        {id kbdgen:req:linux.ibus.planner, version 0}
+        {id kbdgen:sem:linux.ibus.virtual-keys, version 0}
     )}
     {id targets.linux.ibus.test, covered_rules (
-        linux.test.ibus
-        linux.test.planner
+        kbdgen:req:linux.test.ibus
+        kbdgen:req:linux.test.planner
     ), covered_claims (
-        {impl_name main, rule linux.test.ibus}
-        {impl_name main, rule linux.test.planner}
+        {impl_name main, rule kbdgen:req:linux.test.ibus}
+        {impl_name main, rule kbdgen:req:linux.test.planner}
     ), rule_versions_seen (
-        {id linux.test.ibus, version 0}
-        {id linux.test.planner, version 0}
+        {id kbdgen:req:linux.test.ibus, version 0}
+        {id kbdgen:req:linux.test.planner, version 0}
     )}
     {id targets.linux.input, covered_rules (
-        ldml.linux.adapter
-        ldml.linux.input
+        kbdgen:def:ldml.linux.adapter
+        kbdgen:def:ldml.linux.input
     ), covered_claims (
-        {impl_name main, rule ldml.linux.adapter}
-        {impl_name main, rule ldml.linux.input}
+        {impl_name main, rule kbdgen:def:ldml.linux.adapter}
+        {impl_name main, rule kbdgen:def:ldml.linux.input}
     ), rule_versions_seen (
-        {id ldml.linux.adapter, version 0}
-        {id ldml.linux.input, version 1}
+        {id kbdgen:def:ldml.linux.adapter, version 0}
+        {id kbdgen:def:ldml.linux.input, version 1}
     )}
     {id targets.linux.install, covered_rules (
-        linux.install
-        linux.xkb.install
+        kbdgen:def:linux.install
+        kbdgen:def:linux.xkb.install
     ), covered_claims (
-        {impl_name main, rule linux.install}
-        {impl_name main, rule linux.xkb.install}
+        {impl_name main, rule kbdgen:def:linux.install}
+        {impl_name main, rule kbdgen:def:linux.xkb.install}
     ), rule_versions_seen (
-        {id linux.install, version 0}
-        {id linux.xkb.install, version 0}
+        {id kbdgen:def:linux.install, version 0}
+        {id kbdgen:def:linux.xkb.install, version 0}
     )}
     {id targets.linux.osk.gnome, covered_rules (
-        ldml.linux.touch.gnome
-        linux.osk.gnome
-        linux.osk.gnome.selection
+        kbdgen:sem:ldml.linux.touch.gnome
+        kbdgen:def:linux.osk.gnome
+        kbdgen:sem:linux.osk.gnome.selection
     ), covered_claims (
-        {impl_name main, rule ldml.linux.touch.gnome}
-        {impl_name main, rule linux.osk.gnome}
-        {impl_name main, rule linux.osk.gnome.selection}
+        {impl_name main, rule kbdgen:sem:ldml.linux.touch.gnome}
+        {impl_name main, rule kbdgen:def:linux.osk.gnome}
+        {impl_name main, rule kbdgen:sem:linux.osk.gnome.selection}
     ), rule_versions_seen (
-        {id ldml.linux.touch.gnome, version 0}
-        {id linux.osk.gnome, version 0}
-        {id linux.osk.gnome.selection, version 0}
+        {id kbdgen:sem:ldml.linux.touch.gnome, version 0}
+        {id kbdgen:def:linux.osk.gnome, version 0}
+        {id kbdgen:sem:linux.osk.gnome.selection, version 0}
     )}
     {id targets.linux.osk.plasma, covered_rules (
-        ldml.linux.touch.plasma
-        linux.osk.plasma
+        kbdgen:sem:ldml.linux.touch.plasma
+        kbdgen:def:linux.osk.plasma
     ), covered_claims (
-        {impl_name main, rule ldml.linux.touch.plasma}
-        {impl_name main, rule linux.osk.plasma}
+        {impl_name main, rule kbdgen:sem:ldml.linux.touch.plasma}
+        {impl_name main, rule kbdgen:def:linux.osk.plasma}
     ), rule_versions_seen (
-        {id ldml.linux.touch.plasma, version 0}
-        {id linux.osk.plasma, version 0}
+        {id kbdgen:sem:ldml.linux.touch.plasma, version 0}
+        {id kbdgen:def:linux.osk.plasma, version 0}
     )}
     {id targets.linux.osk.source, covered_rules (
-        ldml.linux.classify.touch
-        ldml.linux.touch
-        ldml.linux.touch.keys
+        kbdgen:req:ldml.linux.classify.touch
+        kbdgen:def:ldml.linux.touch
+        kbdgen:sem:ldml.linux.touch.keys
     ), covered_claims (
-        {impl_name main, rule ldml.linux.classify.touch}
-        {impl_name main, rule ldml.linux.touch}
-        {impl_name main, rule ldml.linux.touch.keys}
+        {impl_name main, rule kbdgen:req:ldml.linux.classify.touch}
+        {impl_name main, rule kbdgen:def:ldml.linux.touch}
+        {impl_name main, rule kbdgen:sem:ldml.linux.touch.keys}
     ), rule_versions_seen (
-        {id ldml.linux.classify.touch, version 0}
-        {id ldml.linux.touch, version 0}
-        {id ldml.linux.touch.keys, version 0}
+        {id kbdgen:req:ldml.linux.classify.touch, version 0}
+        {id kbdgen:def:ldml.linux.touch, version 0}
+        {id kbdgen:sem:ldml.linux.touch.keys, version 0}
     )}
     {id targets.linux.osk.stevia, covered_rules (
-        ldml.linux.touch.stevia
-        linux.osk.stevia
+        kbdgen:sem:ldml.linux.touch.stevia
+        kbdgen:def:linux.osk.stevia
     ), covered_claims (
-        {impl_name main, rule ldml.linux.touch.stevia}
-        {impl_name main, rule linux.osk.stevia}
+        {impl_name main, rule kbdgen:sem:ldml.linux.touch.stevia}
+        {impl_name main, rule kbdgen:def:linux.osk.stevia}
     ), rule_versions_seen (
-        {id ldml.linux.touch.stevia, version 0}
-        {id linux.osk.stevia, version 0}
+        {id kbdgen:sem:ldml.linux.touch.stevia, version 0}
+        {id kbdgen:def:linux.osk.stevia, version 0}
     )}
     {id targets.linux.output, covered_rules (
-        ldml.linux.target
-        linux.output
-        linux.test.ci
-        linux.test.golden
+        kbdgen:req:ldml.linux.target
+        kbdgen:def:linux.output
+        kbdgen:sem:linux.test.ci
+        kbdgen:req:linux.test.golden
     ), covered_claims (
-        {impl_name main, rule ldml.linux.target}
-        {impl_name main, rule linux.output}
-        {impl_name main, rule linux.test.ci}
-        {impl_name main, rule linux.test.golden}
+        {impl_name main, rule kbdgen:req:ldml.linux.target}
+        {impl_name main, rule kbdgen:def:linux.output}
+        {impl_name main, rule kbdgen:sem:linux.test.ci}
+        {impl_name main, rule kbdgen:req:linux.test.golden}
     ), rule_versions_seen (
-        {id ldml.linux.target, version 0}
-        {id linux.output, version 0}
-        {id linux.test.ci, version 0}
-        {id linux.test.golden, version 0}
+        {id kbdgen:req:ldml.linux.target, version 0}
+        {id kbdgen:def:linux.output, version 0}
+        {id kbdgen:sem:linux.test.ci, version 0}
+        {id kbdgen:req:linux.test.golden, version 0}
     )}
     {id targets.linux.target-file, covered_rules (
-        linux.ids
+        kbdgen:def:linux.ids
     ), covered_claims (
-        {impl_name main, rule linux.ids}
+        {impl_name main, rule kbdgen:def:linux.ids}
     ), rule_versions_seen (
-        {id linux.ids, version 0}
+        {id kbdgen:def:linux.ids, version 0}
     )}
     {id targets.linux.xkb.classify, covered_rules (
-        ldml.linux.classify
-        ldml.linux.rewrites
+        kbdgen:req:ldml.linux.classify
+        kbdgen:def:ldml.linux.rewrites
     ), covered_claims (
-        {impl_name main, rule ldml.linux.classify}
-        {impl_name main, rule ldml.linux.rewrites}
+        {impl_name main, rule kbdgen:req:ldml.linux.classify}
+        {impl_name main, rule kbdgen:def:ldml.linux.rewrites}
     ), rule_versions_seen (
-        {id ldml.linux.classify, version 1}
-        {id ldml.linux.rewrites, version 0}
+        {id kbdgen:req:ldml.linux.classify, version 1}
+        {id kbdgen:def:ldml.linux.rewrites, version 0}
     )}
     {id targets.linux.xkb.dead-keys, covered_rules (
-        ldml.linux.compose
-        ldml.linux.dead-keys
+        kbdgen:def:ldml.linux.compose
+        kbdgen:sem:ldml.linux.dead-keys
     ), covered_claims (
-        {impl_name main, rule ldml.linux.compose}
-        {impl_name main, rule ldml.linux.dead-keys}
+        {impl_name main, rule kbdgen:def:ldml.linux.compose}
+        {impl_name main, rule kbdgen:sem:ldml.linux.dead-keys}
     ), rule_versions_seen (
-        {id ldml.linux.compose, version 1}
-        {id ldml.linux.dead-keys, version 0}
+        {id kbdgen:def:ldml.linux.compose, version 1}
+        {id kbdgen:sem:ldml.linux.dead-keys, version 2}
     )}
     {id targets.linux.xkb.registry, covered_rules (
-        linux.xkb.registry
+        kbdgen:syn:linux.xkb.registry
     ), covered_claims (
-        {impl_name main, rule linux.xkb.registry}
+        {impl_name main, rule kbdgen:syn:linux.xkb.registry}
     ), rule_versions_seen (
-        {id linux.xkb.registry, version 0}
+        {id kbdgen:syn:linux.xkb.registry, version 0}
     )}
     {id targets.linux.xkb.symbols, covered_rules (
-        ldml.linux.decimal
-        ldml.linux.keycodes
-        ldml.linux.levels
-        ldml.linux.semantics
-        ldml.linux.types
-        ldml.linux.values
-        linux.xkb.naming
-        linux.xkb.symbols
+        kbdgen:sem:ldml.linux.decimal
+        kbdgen:def:ldml.linux.keycodes
+        kbdgen:sem:ldml.linux.levels
+        kbdgen:sem:ldml.linux.semantics
+        kbdgen:sem:ldml.linux.types
+        kbdgen:sem:ldml.linux.values
+        kbdgen:sem:linux.xkb.naming
+        kbdgen:syn:linux.xkb.symbols
     ), covered_claims (
-        {impl_name main, rule ldml.linux.decimal}
-        {impl_name main, rule ldml.linux.keycodes}
-        {impl_name main, rule ldml.linux.levels}
-        {impl_name main, rule ldml.linux.semantics}
-        {impl_name main, rule ldml.linux.types}
-        {impl_name main, rule ldml.linux.values}
-        {impl_name main, rule linux.xkb.naming}
-        {impl_name main, rule linux.xkb.symbols}
+        {impl_name main, rule kbdgen:sem:ldml.linux.decimal}
+        {impl_name main, rule kbdgen:def:ldml.linux.keycodes}
+        {impl_name main, rule kbdgen:sem:ldml.linux.levels}
+        {impl_name main, rule kbdgen:sem:ldml.linux.semantics}
+        {impl_name main, rule kbdgen:sem:ldml.linux.types}
+        {impl_name main, rule kbdgen:sem:ldml.linux.values}
+        {impl_name main, rule kbdgen:sem:linux.xkb.naming}
+        {impl_name main, rule kbdgen:syn:linux.xkb.symbols}
     ), rule_versions_seen (
-        {id ldml.linux.decimal, version 0}
-        {id ldml.linux.keycodes, version 0}
-        {id ldml.linux.levels, version 1}
-        {id ldml.linux.semantics, version 1}
-        {id ldml.linux.types, version 1}
-        {id ldml.linux.values, version 1}
-        {id linux.xkb.naming, version 0}
-        {id linux.xkb.symbols, version 0}
+        {id kbdgen:sem:ldml.linux.decimal, version 0}
+        {id kbdgen:def:ldml.linux.keycodes, version 0}
+        {id kbdgen:sem:ldml.linux.levels, version 1}
+        {id kbdgen:sem:ldml.linux.semantics, version 1}
+        {id kbdgen:sem:ldml.linux.types, version 1}
+        {id kbdgen:sem:ldml.linux.values, version 2}
+        {id kbdgen:sem:linux.xkb.naming, version 0}
+        {id kbdgen:syn:linux.xkb.symbols, version 0}
     )}
     {id targets.linux.xkb.test, covered_rules (
-        ldml.linux.test.typing
-        linux.test.xkbcommon
+        kbdgen:req:ldml.linux.test.typing
+        kbdgen:req:linux.test.xkbcommon
     ), covered_claims (
-        {impl_name main, rule ldml.linux.test.typing}
-        {impl_name main, rule linux.test.xkbcommon}
+        {impl_name main, rule kbdgen:req:ldml.linux.test.typing}
+        {impl_name main, rule kbdgen:req:linux.test.xkbcommon}
     ), rule_versions_seen (
-        {id ldml.linux.test.typing, version 1}
-        {id linux.test.xkbcommon, version 1}
+        {id kbdgen:req:ldml.linux.test.typing, version 1}
+        {id kbdgen:req:linux.test.xkbcommon, version 1}
     )}
     {id targets.macos.keylayout, covered_rules (
-        keylayout.document.id-range
+        kbdgen:thm:keylayout.document.id-range
     ), covered_claims (
-        {impl_name main, rule keylayout.document.id-range}
+        {impl_name main, rule kbdgen:thm:keylayout.document.id-range}
     ), rule_versions_seen (
-        {id keylayout.actions.dead-key-next, version 1}
-        {id keylayout.document.id-range, version 0}
-        {id keylayout.transforms, version 1}
+        {id kbdgen:req:keylayout.actions.dead-key-next, version 1}
+        {id kbdgen:thm:keylayout.document.id-range, version 0}
+        {id kbdgen:req:keylayout.transforms, version 1}
     )}
     {id targets.macos.package, covered_rules (
-        macbundle.installer
-        macbundle.plist
-        macbundle.plist.bundle-resources
-        macbundle.plist.strings
+        kbdgen:req:macbundle.installer
+        kbdgen:req:macbundle.plist
+        kbdgen:req:macbundle.plist.bundle-resources
+        kbdgen:req:macbundle.plist.strings
     ), covered_claims (
-        {impl_name main, rule macbundle.installer}
-        {impl_name main, rule macbundle.plist}
-        {impl_name main, rule macbundle.plist.bundle-resources}
-        {impl_name main, rule macbundle.plist.strings}
+        {impl_name main, rule kbdgen:req:macbundle.installer}
+        {impl_name main, rule kbdgen:req:macbundle.plist}
+        {impl_name main, rule kbdgen:req:macbundle.plist.bundle-resources}
+        {impl_name main, rule kbdgen:req:macbundle.plist.strings}
     ), rule_versions_seen (
-        {id macbundle.installer, version 1}
-        {id macbundle.plist, version 2}
-        {id macbundle.plist.bundle-resources, version 1}
-        {id macbundle.plist.strings, version 0}
+        {id kbdgen:req:macbundle.installer, version 1}
+        {id kbdgen:req:macbundle.plist, version 2}
+        {id kbdgen:req:macbundle.plist.bundle-resources, version 2}
+        {id kbdgen:req:macbundle.plist.strings, version 0}
+    )}
+    {id targets.proofing, covered_rules (
+        kbdgen:def:layout.proofing
+        kbdgen:req:layout.proofing.speller-keys
+    ), covered_claims (
+        {impl_name main, rule kbdgen:def:layout.proofing}
+        {impl_name main, rule kbdgen:req:layout.proofing.speller-keys}
+    ), rule_versions_seen (
+        {id kbdgen:def:layout.proofing, version 0}
+        {id kbdgen:req:layout.proofing.speller-keys, version 0}
     )}
     {id targets.windows.dll-build, covered_rules (
-        kbdl.build
-        kbdl.build.environment
-        kbdl.build.toolchain
-        kbdl.image
-        kbdl.image.verify
-        kbdl.wow64
+        kbdgen:req:kbdl.build
+        kbdgen:req:kbdl.build.environment
+        kbdgen:req:kbdl.build.toolchain
+        kbdgen:req:kbdl.image
+        kbdgen:req:kbdl.image.verify
+        kbdgen:req:kbdl.wow64
     ), covered_claims (
-        {impl_name main, rule kbdl.build}
-        {impl_name main, rule kbdl.build.environment}
-        {impl_name main, rule kbdl.build.toolchain}
-        {impl_name main, rule kbdl.image}
-        {impl_name main, rule kbdl.image.verify}
-        {impl_name main, rule kbdl.wow64}
+        {impl_name main, rule kbdgen:req:kbdl.build}
+        {impl_name main, rule kbdgen:req:kbdl.build.environment}
+        {impl_name main, rule kbdgen:req:kbdl.build.toolchain}
+        {impl_name main, rule kbdgen:req:kbdl.image}
+        {impl_name main, rule kbdgen:req:kbdl.image.verify}
+        {impl_name main, rule kbdgen:req:kbdl.wow64}
     ), rule_versions_seen (
-        {id kbdl.build, version 0}
-        {id kbdl.build.environment, version 0}
-        {id kbdl.build.toolchain, version 1}
-        {id kbdl.image, version 0}
-        {id kbdl.image.verify, version 0}
-        {id kbdl.wow64, version 0}
+        {id kbdgen:req:kbdl.build, version 0}
+        {id kbdgen:req:kbdl.build.environment, version 0}
+        {id kbdgen:req:kbdl.build.toolchain, version 1}
+        {id kbdgen:req:kbdl.image, version 0}
+        {id kbdgen:req:kbdl.image.verify, version 0}
+        {id kbdgen:req:kbdl.wow64, version 0}
     )}
     {id targets.windows.dll-gen, covered_rules (
-        kbdl.caps
-        kbdl.caps.sgcaps
-        kbdl.crate
-        kbdl.dead-keys
-        kbdl.dead-keys.chains
-        kbdl.dead-keys.diagnostics
-        kbdl.dead-keys.names
-        kbdl.dead-keys.table
-        kbdl.escaping
-        kbdl.export
-        kbdl.input
-        kbdl.input.bundle
-        kbdl.key-names
-        kbdl.layers
-        kbdl.ligatures
-        kbdl.ligatures.limit
-        kbdl.locale
-        kbdl.metadata
-        kbdl.metadata.bundle
-        kbdl.metadata.locale
-        kbdl.modifiers
-        kbdl.resources
-        kbdl.resources.fields
-        kbdl.resources.format
-        kbdl.resources.version
-        kbdl.scancodes
-        kbdl.scancodes.extended
-        kbdl.scancodes.extra-modifiers
-        kbdl.scancodes.iso
-        kbdl.source
-        kbdl.structs
-        kbdl.structs.layout
-        kbdl.structs.pointers
-        kbdl.tables
-        kbdl.tables.invariants
-        kbdl.vk-chars
-        kbdl.vk-chars.decimal
-        kbdl.vk-chars.fixed
-        kbdl.vk-chars.values
+        kbdgen:sem:kbdl.caps
+        kbdgen:req:kbdl.caps.sgcaps
+        kbdgen:def:kbdl.crate
+        kbdgen:req:kbdl.dead-keys
+        kbdgen:req:kbdl.dead-keys.chains
+        kbdgen:req:kbdl.dead-keys.diagnostics
+        kbdgen:req:kbdl.dead-keys.names
+        kbdgen:req:kbdl.dead-keys.table
+        kbdgen:syn:kbdl.escaping
+        kbdgen:req:kbdl.export
+        kbdgen:def:kbdl.input
+        kbdgen:req:kbdl.input.bundle
+        kbdgen:req:kbdl.key-names
+        kbdgen:def:kbdl.layers
+        kbdgen:req:kbdl.ligatures
+        kbdgen:thm:kbdl.ligatures.limit
+        kbdgen:req:kbdl.locale
+        kbdgen:req:kbdl.metadata
+        kbdgen:req:kbdl.metadata.bundle
+        kbdgen:req:kbdl.metadata.locale
+        kbdgen:req:kbdl.modifiers
+        kbdgen:req:kbdl.resources
+        kbdgen:def:kbdl.resources.fields
+        kbdgen:syn:kbdl.resources.format
+        kbdgen:syn:kbdl.resources.version
+        kbdgen:def:kbdl.scancodes
+        kbdgen:def:kbdl.scancodes.extended
+        kbdgen:req:kbdl.scancodes.extra-modifiers
+        kbdgen:req:kbdl.scancodes.iso
+        kbdgen:syn:kbdl.source
+        kbdgen:def:kbdl.structs
+        kbdgen:thm:kbdl.structs.layout
+        kbdgen:req:kbdl.structs.pointers
+        kbdgen:def:kbdl.tables
+        kbdgen:thm:kbdl.tables.invariants
+        kbdgen:req:kbdl.vk-chars
+        kbdgen:req:kbdl.vk-chars.decimal
+        kbdgen:def:kbdl.vk-chars.fixed
+        kbdgen:sem:kbdl.vk-chars.values
     ), covered_claims (
-        {impl_name main, rule kbdl.caps}
-        {impl_name main, rule kbdl.caps.sgcaps}
-        {impl_name main, rule kbdl.crate}
-        {impl_name main, rule kbdl.dead-keys}
-        {impl_name main, rule kbdl.dead-keys.chains}
-        {impl_name main, rule kbdl.dead-keys.diagnostics}
-        {impl_name main, rule kbdl.dead-keys.names}
-        {impl_name main, rule kbdl.dead-keys.table}
-        {impl_name main, rule kbdl.escaping}
-        {impl_name main, rule kbdl.export}
-        {impl_name main, rule kbdl.input}
-        {impl_name main, rule kbdl.input.bundle}
-        {impl_name main, rule kbdl.key-names}
-        {impl_name main, rule kbdl.layers}
-        {impl_name main, rule kbdl.ligatures}
-        {impl_name main, rule kbdl.ligatures.limit}
-        {impl_name main, rule kbdl.locale}
-        {impl_name main, rule kbdl.metadata}
-        {impl_name main, rule kbdl.metadata.bundle}
-        {impl_name main, rule kbdl.metadata.locale}
-        {impl_name main, rule kbdl.modifiers}
-        {impl_name main, rule kbdl.resources}
-        {impl_name main, rule kbdl.resources.fields}
-        {impl_name main, rule kbdl.resources.format}
-        {impl_name main, rule kbdl.resources.version}
-        {impl_name main, rule kbdl.scancodes}
-        {impl_name main, rule kbdl.scancodes.extended}
-        {impl_name main, rule kbdl.scancodes.extra-modifiers}
-        {impl_name main, rule kbdl.scancodes.iso}
-        {impl_name main, rule kbdl.source}
-        {impl_name main, rule kbdl.structs}
-        {impl_name main, rule kbdl.structs.layout}
-        {impl_name main, rule kbdl.structs.pointers}
-        {impl_name main, rule kbdl.tables}
-        {impl_name main, rule kbdl.tables.invariants}
-        {impl_name main, rule kbdl.vk-chars}
-        {impl_name main, rule kbdl.vk-chars.decimal}
-        {impl_name main, rule kbdl.vk-chars.fixed}
-        {impl_name main, rule kbdl.vk-chars.values}
+        {impl_name main, rule kbdgen:sem:kbdl.caps}
+        {impl_name main, rule kbdgen:req:kbdl.caps.sgcaps}
+        {impl_name main, rule kbdgen:def:kbdl.crate}
+        {impl_name main, rule kbdgen:req:kbdl.dead-keys}
+        {impl_name main, rule kbdgen:req:kbdl.dead-keys.chains}
+        {impl_name main, rule kbdgen:req:kbdl.dead-keys.diagnostics}
+        {impl_name main, rule kbdgen:req:kbdl.dead-keys.names}
+        {impl_name main, rule kbdgen:req:kbdl.dead-keys.table}
+        {impl_name main, rule kbdgen:syn:kbdl.escaping}
+        {impl_name main, rule kbdgen:req:kbdl.export}
+        {impl_name main, rule kbdgen:def:kbdl.input}
+        {impl_name main, rule kbdgen:req:kbdl.input.bundle}
+        {impl_name main, rule kbdgen:req:kbdl.key-names}
+        {impl_name main, rule kbdgen:def:kbdl.layers}
+        {impl_name main, rule kbdgen:req:kbdl.ligatures}
+        {impl_name main, rule kbdgen:thm:kbdl.ligatures.limit}
+        {impl_name main, rule kbdgen:req:kbdl.locale}
+        {impl_name main, rule kbdgen:req:kbdl.metadata}
+        {impl_name main, rule kbdgen:req:kbdl.metadata.bundle}
+        {impl_name main, rule kbdgen:req:kbdl.metadata.locale}
+        {impl_name main, rule kbdgen:req:kbdl.modifiers}
+        {impl_name main, rule kbdgen:req:kbdl.resources}
+        {impl_name main, rule kbdgen:def:kbdl.resources.fields}
+        {impl_name main, rule kbdgen:syn:kbdl.resources.format}
+        {impl_name main, rule kbdgen:syn:kbdl.resources.version}
+        {impl_name main, rule kbdgen:def:kbdl.scancodes}
+        {impl_name main, rule kbdgen:def:kbdl.scancodes.extended}
+        {impl_name main, rule kbdgen:req:kbdl.scancodes.extra-modifiers}
+        {impl_name main, rule kbdgen:req:kbdl.scancodes.iso}
+        {impl_name main, rule kbdgen:syn:kbdl.source}
+        {impl_name main, rule kbdgen:def:kbdl.structs}
+        {impl_name main, rule kbdgen:thm:kbdl.structs.layout}
+        {impl_name main, rule kbdgen:req:kbdl.structs.pointers}
+        {impl_name main, rule kbdgen:def:kbdl.tables}
+        {impl_name main, rule kbdgen:thm:kbdl.tables.invariants}
+        {impl_name main, rule kbdgen:req:kbdl.vk-chars}
+        {impl_name main, rule kbdgen:req:kbdl.vk-chars.decimal}
+        {impl_name main, rule kbdgen:def:kbdl.vk-chars.fixed}
+        {impl_name main, rule kbdgen:sem:kbdl.vk-chars.values}
     ), rule_versions_seen (
-        {id kbdl.caps, version 0}
-        {id kbdl.caps.sgcaps, version 0}
-        {id kbdl.crate, version 0}
-        {id kbdl.dead-keys, version 2}
-        {id kbdl.dead-keys.chains, version 0}
-        {id kbdl.dead-keys.diagnostics, version 1}
-        {id kbdl.dead-keys.names, version 1}
-        {id kbdl.dead-keys.table, version 0}
-        {id kbdl.escaping, version 0}
-        {id kbdl.export, version 0}
-        {id kbdl.input, version 0}
-        {id kbdl.input.bundle, version 1}
-        {id kbdl.key-names, version 0}
-        {id kbdl.layers, version 0}
-        {id kbdl.ligatures, version 1}
-        {id kbdl.ligatures.limit, version 0}
-        {id kbdl.locale, version 0}
-        {id kbdl.metadata, version 0}
-        {id kbdl.metadata.bundle, version 0}
-        {id kbdl.metadata.locale, version 0}
-        {id kbdl.modifiers, version 0}
-        {id kbdl.resources, version 0}
-        {id kbdl.resources.fields, version 0}
-        {id kbdl.resources.format, version 1}
-        {id kbdl.resources.version, version 0}
-        {id kbdl.scancodes, version 0}
-        {id kbdl.scancodes.extended, version 0}
-        {id kbdl.scancodes.extra-modifiers, version 0}
-        {id kbdl.scancodes.iso, version 0}
-        {id kbdl.source, version 0}
-        {id kbdl.structs, version 0}
-        {id kbdl.structs.layout, version 0}
-        {id kbdl.structs.pointers, version 0}
-        {id kbdl.tables, version 0}
-        {id kbdl.tables.invariants, version 0}
-        {id kbdl.vk-chars, version 0}
-        {id kbdl.vk-chars.decimal, version 0}
-        {id kbdl.vk-chars.fixed, version 0}
-        {id kbdl.vk-chars.values, version 0}
+        {id kbdgen:sem:kbdl.caps, version 0}
+        {id kbdgen:req:kbdl.caps.sgcaps, version 0}
+        {id kbdgen:def:kbdl.crate, version 0}
+        {id kbdgen:req:kbdl.dead-keys, version 2}
+        {id kbdgen:req:kbdl.dead-keys.chains, version 0}
+        {id kbdgen:req:kbdl.dead-keys.diagnostics, version 1}
+        {id kbdgen:req:kbdl.dead-keys.names, version 1}
+        {id kbdgen:req:kbdl.dead-keys.table, version 0}
+        {id kbdgen:syn:kbdl.escaping, version 0}
+        {id kbdgen:req:kbdl.export, version 0}
+        {id kbdgen:def:kbdl.input, version 0}
+        {id kbdgen:req:kbdl.input.bundle, version 1}
+        {id kbdgen:req:kbdl.key-names, version 0}
+        {id kbdgen:def:kbdl.layers, version 0}
+        {id kbdgen:req:kbdl.ligatures, version 1}
+        {id kbdgen:thm:kbdl.ligatures.limit, version 0}
+        {id kbdgen:req:kbdl.locale, version 0}
+        {id kbdgen:req:kbdl.metadata, version 0}
+        {id kbdgen:req:kbdl.metadata.bundle, version 0}
+        {id kbdgen:req:kbdl.metadata.locale, version 0}
+        {id kbdgen:req:kbdl.modifiers, version 0}
+        {id kbdgen:req:kbdl.resources, version 0}
+        {id kbdgen:def:kbdl.resources.fields, version 0}
+        {id kbdgen:syn:kbdl.resources.format, version 1}
+        {id kbdgen:syn:kbdl.resources.version, version 0}
+        {id kbdgen:def:kbdl.scancodes, version 0}
+        {id kbdgen:def:kbdl.scancodes.extended, version 0}
+        {id kbdgen:req:kbdl.scancodes.extra-modifiers, version 0}
+        {id kbdgen:req:kbdl.scancodes.iso, version 0}
+        {id kbdgen:syn:kbdl.source, version 0}
+        {id kbdgen:def:kbdl.structs, version 0}
+        {id kbdgen:thm:kbdl.structs.layout, version 0}
+        {id kbdgen:req:kbdl.structs.pointers, version 0}
+        {id kbdgen:def:kbdl.tables, version 0}
+        {id kbdgen:thm:kbdl.tables.invariants, version 0}
+        {id kbdgen:req:kbdl.vk-chars, version 0}
+        {id kbdgen:req:kbdl.vk-chars.decimal, version 0}
+        {id kbdgen:def:kbdl.vk-chars.fixed, version 0}
+        {id kbdgen:sem:kbdl.vk-chars.values, version 0}
     )}
     {id targets.windows.tsf.arch, covered_rules (
-        tsf.arch.arm64x
-        tsf.arch.builds
-        tsf.security.signing
+        kbdgen:req:tsf.arch.arm64x
+        kbdgen:req:tsf.arch.builds
+        kbdgen:req:tsf.security.signing
     ), covered_claims (
-        {impl_name main, rule tsf.arch.arm64x}
-        {impl_name main, rule tsf.arch.builds}
-        {impl_name main, rule tsf.security.signing}
+        {impl_name main, rule kbdgen:req:tsf.arch.arm64x}
+        {impl_name main, rule kbdgen:req:tsf.arch.builds}
+        {impl_name main, rule kbdgen:req:tsf.security.signing}
     ), rule_versions_seen (
-        {id tsf.arch.arm64x, version 1}
-        {id tsf.arch.builds, version 1}
-        {id tsf.security.signing, version 2}
+        {id kbdgen:req:tsf.arch.arm64x, version 1}
+        {id kbdgen:req:tsf.arch.builds, version 1}
+        {id kbdgen:req:tsf.security.signing, version 2}
     )}
     {id targets.windows.tsf.compose, covered_rules (
-        tsf.test.acceptance
+        kbdgen:req:tsf.test.acceptance
     ), covered_claims (
-        {impl_name main, rule tsf.test.acceptance}
+        {impl_name main, rule kbdgen:req:tsf.test.acceptance}
     ), rule_versions_seen (
-        {id tsf.test.acceptance, version 0}
+        {id kbdgen:req:tsf.test.acceptance, version 0}
     )}
     {id targets.windows.tsf.ctrl-alt, covered_rules (
-        tsf.keys.ctrl-alt
+        kbdgen:req:tsf.keys.ctrl-alt
     ), covered_claims (
-        {impl_name main, rule tsf.keys.ctrl-alt}
+        {impl_name main, rule kbdgen:req:tsf.keys.ctrl-alt}
     ), rule_versions_seen (
-        {id tsf.keys.ctrl-alt, version 0}
+        {id kbdgen:req:tsf.keys.ctrl-alt, version 0}
     )}
     {id targets.windows.tsf.data, covered_rules (
-        tsf.data.resource
-        tsf.data.version
-        tsf.engine.model
-        tsf.test.differential
-        tsf.test.engine
+        kbdgen:req:tsf.data.resource
+        kbdgen:req:tsf.data.version
+        kbdgen:def:tsf.engine.model
+        kbdgen:req:tsf.test.differential
+        kbdgen:req:tsf.test.engine
     ), covered_claims (
-        {impl_name main, rule tsf.data.resource}
-        {impl_name main, rule tsf.data.version}
-        {impl_name main, rule tsf.engine.model}
-        {impl_name main, rule tsf.test.differential}
-        {impl_name main, rule tsf.test.engine}
+        {impl_name main, rule kbdgen:req:tsf.data.resource}
+        {impl_name main, rule kbdgen:req:tsf.data.version}
+        {impl_name main, rule kbdgen:def:tsf.engine.model}
+        {impl_name main, rule kbdgen:req:tsf.test.differential}
+        {impl_name main, rule kbdgen:req:tsf.test.engine}
     ), rule_versions_seen (
-        {id tsf.data.resource, version 0}
-        {id tsf.data.version, version 0}
-        {id tsf.engine.model, version 2}
-        {id tsf.test.differential, version 1}
-        {id tsf.test.engine, version 0}
+        {id kbdgen:req:tsf.data.resource, version 0}
+        {id kbdgen:req:tsf.data.version, version 0}
+        {id kbdgen:def:tsf.engine.model, version 2}
+        {id kbdgen:req:tsf.test.differential, version 1}
+        {id kbdgen:req:tsf.test.engine, version 0}
     )}
     {id targets.windows.tsf.emoji, covered_rules (
-        tsf.test.emoji
+        kbdgen:req:tsf.test.emoji
     ), covered_claims (
-        {impl_name main, rule tsf.test.emoji}
+        {impl_name main, rule kbdgen:req:tsf.test.emoji}
     ), rule_versions_seen (
-        {id tsf.test.emoji, version 0}
+        {id kbdgen:req:tsf.test.emoji, version 0}
     )}
     {id targets.windows.tsf.host, covered_rules (
-        ldml.crate.tsf
-        tsf.component
-        tsf.component.crate
-        tsf.component.events
-        tsf.component.interfaces
-        tsf.component.logging
-        tsf.component.panic
-        tsf.component.self-contained
-        tsf.data.inert
-        tsf.data.locate
-        tsf.edit.apply
-        tsf.edit.cache
-        tsf.edit.inject
-        tsf.edit.ops
-        tsf.edit.preedit
-        tsf.edit.reset
-        tsf.edit.session
-        tsf.edit.units
-        tsf.engine.api
-        tsf.engine.contract
-        tsf.keys.altgr
-        tsf.keys.claim
-        tsf.keys.identity
-        tsf.keys.locale-flags
-        tsf.pairing.alternatives
-        tsf.pairing.self-sufficient
-        tsf.pairing.substitute
-        tsf.security.disabled
-        tsf.security.integrity
-        tsf.security.secure-mode
-        tsf.test.host
-        tsf.test.vm
+        kbdgen:req:ldml.crate.tsf
+        kbdgen:def:tsf.component
+        kbdgen:req:tsf.component.crate
+        kbdgen:req:tsf.component.events
+        kbdgen:req:tsf.component.interfaces
+        kbdgen:req:tsf.component.logging
+        kbdgen:req:tsf.component.panic
+        kbdgen:req:tsf.component.self-contained
+        kbdgen:req:tsf.data.inert
+        kbdgen:req:tsf.data.locate
+        kbdgen:req:tsf.edit.apply
+        kbdgen:req:tsf.edit.cache
+        kbdgen:req:tsf.edit.inject
+        kbdgen:def:tsf.edit.ops
+        kbdgen:req:tsf.edit.preedit
+        kbdgen:req:tsf.edit.reset
+        kbdgen:req:tsf.edit.session
+        kbdgen:thm:tsf.edit.units
+        kbdgen:def:tsf.engine.api
+        kbdgen:req:tsf.engine.contract
+        kbdgen:req:tsf.keys.altgr
+        kbdgen:req:tsf.keys.claim
+        kbdgen:req:tsf.keys.identity
+        kbdgen:req:tsf.keys.locale-flags
+        kbdgen:sem:tsf.pairing.alternatives
+        kbdgen:req:tsf.pairing.self-sufficient
+        kbdgen:sem:tsf.pairing.substitute
+        kbdgen:req:tsf.security.disabled
+        kbdgen:sem:tsf.security.integrity
+        kbdgen:req:tsf.security.secure-mode
+        kbdgen:req:tsf.test.host
+        kbdgen:req:tsf.test.vm
     ), covered_claims (
-        {impl_name main, rule ldml.crate.tsf}
-        {impl_name main, rule tsf.component}
-        {impl_name main, rule tsf.component.crate}
-        {impl_name main, rule tsf.component.events}
-        {impl_name main, rule tsf.component.interfaces}
-        {impl_name main, rule tsf.component.logging}
-        {impl_name main, rule tsf.component.panic}
-        {impl_name main, rule tsf.component.self-contained}
-        {impl_name main, rule tsf.data.inert}
-        {impl_name main, rule tsf.data.locate}
-        {impl_name main, rule tsf.edit.apply}
-        {impl_name main, rule tsf.edit.cache}
-        {impl_name main, rule tsf.edit.inject}
-        {impl_name main, rule tsf.edit.ops}
-        {impl_name main, rule tsf.edit.preedit}
-        {impl_name main, rule tsf.edit.reset}
-        {impl_name main, rule tsf.edit.session}
-        {impl_name main, rule tsf.edit.units}
-        {impl_name main, rule tsf.engine.api}
-        {impl_name main, rule tsf.engine.contract}
-        {impl_name main, rule tsf.keys.altgr}
-        {impl_name main, rule tsf.keys.claim}
-        {impl_name main, rule tsf.keys.identity}
-        {impl_name main, rule tsf.keys.locale-flags}
-        {impl_name main, rule tsf.pairing.alternatives}
-        {impl_name main, rule tsf.pairing.self-sufficient}
-        {impl_name main, rule tsf.pairing.substitute}
-        {impl_name main, rule tsf.security.disabled}
-        {impl_name main, rule tsf.security.integrity}
-        {impl_name main, rule tsf.security.secure-mode}
-        {impl_name main, rule tsf.test.host}
-        {impl_name main, rule tsf.test.vm}
+        {impl_name main, rule kbdgen:req:ldml.crate.tsf}
+        {impl_name main, rule kbdgen:def:tsf.component}
+        {impl_name main, rule kbdgen:req:tsf.component.crate}
+        {impl_name main, rule kbdgen:req:tsf.component.events}
+        {impl_name main, rule kbdgen:req:tsf.component.interfaces}
+        {impl_name main, rule kbdgen:req:tsf.component.logging}
+        {impl_name main, rule kbdgen:req:tsf.component.panic}
+        {impl_name main, rule kbdgen:req:tsf.component.self-contained}
+        {impl_name main, rule kbdgen:req:tsf.data.inert}
+        {impl_name main, rule kbdgen:req:tsf.data.locate}
+        {impl_name main, rule kbdgen:req:tsf.edit.apply}
+        {impl_name main, rule kbdgen:req:tsf.edit.cache}
+        {impl_name main, rule kbdgen:req:tsf.edit.inject}
+        {impl_name main, rule kbdgen:def:tsf.edit.ops}
+        {impl_name main, rule kbdgen:req:tsf.edit.preedit}
+        {impl_name main, rule kbdgen:req:tsf.edit.reset}
+        {impl_name main, rule kbdgen:req:tsf.edit.session}
+        {impl_name main, rule kbdgen:thm:tsf.edit.units}
+        {impl_name main, rule kbdgen:def:tsf.engine.api}
+        {impl_name main, rule kbdgen:req:tsf.engine.contract}
+        {impl_name main, rule kbdgen:req:tsf.keys.altgr}
+        {impl_name main, rule kbdgen:req:tsf.keys.claim}
+        {impl_name main, rule kbdgen:req:tsf.keys.identity}
+        {impl_name main, rule kbdgen:req:tsf.keys.locale-flags}
+        {impl_name main, rule kbdgen:sem:tsf.pairing.alternatives}
+        {impl_name main, rule kbdgen:req:tsf.pairing.self-sufficient}
+        {impl_name main, rule kbdgen:sem:tsf.pairing.substitute}
+        {impl_name main, rule kbdgen:req:tsf.security.disabled}
+        {impl_name main, rule kbdgen:sem:tsf.security.integrity}
+        {impl_name main, rule kbdgen:req:tsf.security.secure-mode}
+        {impl_name main, rule kbdgen:req:tsf.test.host}
+        {impl_name main, rule kbdgen:req:tsf.test.vm}
     ), rule_versions_seen (
-        {id ldml.crate.tsf, version 1}
-        {id tsf.component, version 0}
-        {id tsf.component.crate, version 0}
-        {id tsf.component.events, version 0}
-        {id tsf.component.interfaces, version 2}
-        {id tsf.component.logging, version 1}
-        {id tsf.component.panic, version 0}
-        {id tsf.component.self-contained, version 0}
-        {id tsf.data.inert, version 0}
-        {id tsf.data.locate, version 1}
-        {id tsf.edit.apply, version 1}
-        {id tsf.edit.cache, version 0}
-        {id tsf.edit.inject, version 1}
-        {id tsf.edit.ops, version 0}
-        {id tsf.edit.preedit, version 2}
-        {id tsf.edit.reset, version 1}
-        {id tsf.edit.session, version 1}
-        {id tsf.edit.units, version 0}
-        {id tsf.engine.api, version 1}
-        {id tsf.engine.contract, version 0}
-        {id tsf.keys.altgr, version 2}
-        {id tsf.keys.claim, version 1}
-        {id tsf.keys.identity, version 1}
-        {id tsf.keys.locale-flags, version 0}
-        {id tsf.pairing.alternatives, version 0}
-        {id tsf.pairing.self-sufficient, version 0}
-        {id tsf.pairing.substitute, version 0}
-        {id tsf.security.disabled, version 1}
-        {id tsf.security.integrity, version 0}
-        {id tsf.security.secure-mode, version 1}
-        {id tsf.test.host, version 0}
-        {id tsf.test.vm, version 2}
+        {id kbdgen:req:ldml.crate.tsf, version 1}
+        {id kbdgen:def:tsf.component, version 0}
+        {id kbdgen:req:tsf.component.crate, version 0}
+        {id kbdgen:req:tsf.component.events, version 0}
+        {id kbdgen:req:tsf.component.interfaces, version 2}
+        {id kbdgen:req:tsf.component.logging, version 1}
+        {id kbdgen:req:tsf.component.panic, version 0}
+        {id kbdgen:req:tsf.component.self-contained, version 0}
+        {id kbdgen:req:tsf.data.inert, version 0}
+        {id kbdgen:req:tsf.data.locate, version 1}
+        {id kbdgen:req:tsf.edit.apply, version 1}
+        {id kbdgen:req:tsf.edit.cache, version 0}
+        {id kbdgen:req:tsf.edit.inject, version 1}
+        {id kbdgen:def:tsf.edit.ops, version 0}
+        {id kbdgen:req:tsf.edit.preedit, version 2}
+        {id kbdgen:req:tsf.edit.reset, version 1}
+        {id kbdgen:req:tsf.edit.session, version 1}
+        {id kbdgen:thm:tsf.edit.units, version 0}
+        {id kbdgen:def:tsf.engine.api, version 1}
+        {id kbdgen:req:tsf.engine.contract, version 0}
+        {id kbdgen:req:tsf.keys.altgr, version 2}
+        {id kbdgen:req:tsf.keys.claim, version 1}
+        {id kbdgen:req:tsf.keys.identity, version 1}
+        {id kbdgen:req:tsf.keys.locale-flags, version 0}
+        {id kbdgen:sem:tsf.pairing.alternatives, version 0}
+        {id kbdgen:req:tsf.pairing.self-sufficient, version 0}
+        {id kbdgen:sem:tsf.pairing.substitute, version 0}
+        {id kbdgen:req:tsf.security.disabled, version 1}
+        {id kbdgen:sem:tsf.security.integrity, version 0}
+        {id kbdgen:req:tsf.security.secure-mode, version 1}
+        {id kbdgen:req:tsf.test.host, version 0}
+        {id kbdgen:req:tsf.test.vm, version 2}
     )}
     {id targets.windows.tsf.register, covered_rules (
-        tsf.arch.registration
-        tsf.register.server
-        tsf.register.upgrade
-        tsf.security.appcontainer
+        kbdgen:req:tsf.arch.registration
+        kbdgen:req:tsf.register.server
+        kbdgen:req:tsf.register.upgrade
+        kbdgen:req:tsf.security.appcontainer
     ), covered_claims (
-        {impl_name main, rule tsf.arch.registration}
-        {impl_name main, rule tsf.register.server}
-        {impl_name main, rule tsf.register.upgrade}
-        {impl_name main, rule tsf.security.appcontainer}
+        {impl_name main, rule kbdgen:req:tsf.arch.registration}
+        {impl_name main, rule kbdgen:req:tsf.register.server}
+        {impl_name main, rule kbdgen:req:tsf.register.upgrade}
+        {impl_name main, rule kbdgen:req:tsf.security.appcontainer}
     ), rule_versions_seen (
-        {id tsf.arch.registration, version 1}
-        {id tsf.register.server, version 0}
-        {id tsf.register.upgrade, version 2}
-        {id tsf.security.appcontainer, version 2}
+        {id kbdgen:req:tsf.arch.registration, version 1}
+        {id kbdgen:req:tsf.register.server, version 0}
+        {id kbdgen:req:tsf.register.upgrade, version 2}
+        {id kbdgen:req:tsf.security.appcontainer, version 2}
     )}
 )
 

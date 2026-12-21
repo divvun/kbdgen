@@ -23,8 +23,8 @@ canonicalises the output directory, then runs:
 |Command |Steps
 
 |`android build`
-|`AndroidBuild::build_full`: `CloneGiellaKbd`, `DownloadDependencies`,
-`GenerateAndroid`, in order, stopping at the first error
+|`AndroidBuild::build_full`: `CloneGiellaKbd`, then `GenerateAndroid`,
+stopping at the first error
 
 |`android clone`
 |`CloneGiellaKbd`
@@ -42,16 +42,12 @@ The checkout is `+{out}/repo+` (`REPOSITORY_FOLDER`), and most files go under
 |File |What it does
 
 |`mod.rs`
-|`AndroidBuild`, the step list, and `DownloadDependencies`.
+|`AndroidBuild` and its step list.
 
 |`clone_giellakbd.rs`
 |Runs `git clone https://github.com/divvun/giellakbd-android repo` in
 `+{out}+`. A failed clone is not an error when `+{out}/repo+` is already a
 directory: later steps use that checkout as it is.
-
-|`dependencies.rs`
-|Fetches the native libraries (below) and unpacks them with `tar -xzf`
-into `app/src/main`, where the archives' `jniLibs/<abi>/` land.
 
 |`generate_android.rs`
 |`GenerateAndroid`: every resource file, the icons, `app/local.gradle` and
@@ -60,27 +56,20 @@ the Gradle build.
 
 The layout model is in `src/bundle/layout/`: `AndroidTarget` (`config`,
 `primary`, `tablet-600`), `AndroidPlatform`, `AndroidConfig` and
-`android::AndroidKbdLayer` (`default`, `shift`). `longpress` and
+`android::AndroidKbdLayer` (`default`, `shift`). `config` holds a
+`proofing::ProofingPackage`, which checks the package's name and derives the
+bundle's path from it (`layout.proofing`). `longpress` and
 `transforms` are top-level fields of `Layout`. `targets/android.yaml` is
 `bundle::target::Android`.
 
 === Toolchain
 Each external tool is started with `std::process::Command` and its output
 captured; a non-zero exit becomes an error carrying the command's stderr.
+kbdgen downloads no libraries itself: the app's Gradle build declares every
+dependency, native ones included, and its `minSdk` and ABIs
+(`android.dependencies`).
 
 . *git* - the clone, above.
-. *GitHub REST API* - `dependencies.rs` sends an unauthenticated
-  `+GET https://api.github.com/repos/{org}/{repo}/releases?per_page=100+`
-  (`User-Agent: kbdgen-rust-client`) with `reqwest`, skips drafts and
-  prereleases, and takes the first asset whose name contains the filter,
-  case-insensitively, from the newest release that has one. It walks the
-  releases rather than asking for `latest` because these repositories cut
-  several release trains, and the newest release may not carry the asset.
-  For `divvun/divvunspell` the filter is `android-jnilibs`; for
-  `divvun/pahkat` it is `android`. In a run on 2026-11-17 they matched
-  `libdivvunspell-android-jniLibs-v1.0.0-beta.6.tgz` and
-  `libpahkat-android-v2.3.1.tgz`.
-. *tar* - `tar -xzf <download> -C app/src/main`.
 . *ImageMagick* - only when the bundle has `resources/android/icon.png`:
   `+convert -resize {d}x{d} -define png:exclude-chunks=date,time <icon> res/drawable-{density}/ic_launcher_keyboard.png+`
   for mdpi 48, hdpi 72, xhdpi 96, xxhdpi 144 and xxxhdpi 192. `-resize`
@@ -117,7 +106,8 @@ captured; a non-zero exit becomes an error carrying the command's stderr.
 .. Derives the keyboard name from `displayNames.en` (`keyboard_name`):
    lowercase, `(` and `)` dropped, anything outside `[a-z0-9]` becomes `x`.
 .. Writes `+assets/layouts/{tag}.json+` (`assets_layout`): the transforms and
-   the speller with `android.config`, else `+{"transforms": {}, "speller": null}+`.
+   the package and path of `android.config.proofingPackage` as `proofing`,
+   which is `null` without one.
 .. Writes the rows and row keys of `primary` to `res/xml` and of
    `tablet-600` to `res/xml-sw600dp` (`create_and_write_rows_keys_for_layer`),
    deleting row key files numbered past the last row, then

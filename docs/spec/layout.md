@@ -20,7 +20,7 @@ order that desktop generators map layer tokens onto.
 > Absent optional fields are absent, not empty. The loader decodes no escapes
 > in any field.
 
-> [spec:kbdgen:req:layout.schema.targets]
+> [spec:kbdgen:req:layout.schema.targets+1]
 > Each target section MUST follow its fixed structure. A platform is a mapping
 > whose only field `layers` maps layer names to layer strings in YAML order;
 > an unknown layer name is a deserialisation error.
@@ -30,11 +30,31 @@ order that desktop generators map layer tokens onto.
 > | `windows` | `primary` (required) | `config` {`locale`, `id`}, `deadKeys` | `default` `shift` `caps` `caps+shift` `alt` `alt+shift` `alt+caps` `ctrl` |
 > | `chromeOS` | `primary` (required) | `config` {`locale`, `xkbLayout`}, `deadKeys` | `default` `shift` `caps` `caps+shift` `alt` `alt+shift` `ctrl` |
 > | `macOS` | `primary` (required) | `deadKeys`, `space` (parsed, unused) | Windows set plus `cmd` `cmd+shift` `cmd+alt` `cmd+alt+shift` |
-> | `iOS` | `primary`, `iPad-9in`, `iPad-12in` (all optional) | `config` {`spellerPackageKey`, `spellerPath`}, `deadKeys` | `default` `shift` `caps` `alt` `alt+shift` `symbols-1` `symbols-2` |
-> | `android` | `primary`, `tablet-600` (both required) | `config` {`spellerPackageKey`, `spellerPath`} | `default` `shift` |
+> | `iOS` | `primary`, `iPad-9in`, `iPad-12in` (all optional) | `config` {`proofingPackage`}, `deadKeys` | `default` `shift` `caps` `alt` `alt+shift` `symbols-1` `symbols-2` |
+> | `android` | `primary`, `tablet-600` (both required) | `config` {`proofingPackage`} | `default` `shift` |
 >
 > Config fields are optional. `deadKeys` maps a layer name to the list of key
 > outputs that are dead keys on that layer.
+
+## Proofing package
+
+> [spec:kbdgen:def:layout.proofing]
+> `iOS.config.proofingPackage` and `android.config.proofingPackage`, and in
+> a v4 layout `targets.iOS.proofingPackage` and
+> `targets.android.proofingPackage` (`ldml.yaml.targets`), name the Pahkat
+> package that holds the proofing bundle the keyboard spells with. The value
+> is the YAML string `main/proofing-<tag>`, where `<tag>` is a well-formed
+> language tag in its normalised form (`se`, `et-x-plamk`). The bundle's path
+> in the installed package is `share/divvun/proofing/<tag>.drb`. Any other
+> value fails loading with an error naming the file, the field and the form
+> to write. kbdgen does not check that the package exists.
+
+> [spec:kbdgen:req:layout.proofing.speller-keys]
+> A layout with `spellerPackageKey` or `spellerPath` where
+> `proofingPackage` goes MUST fail loading, whatever the key's value and
+> whichever target is built, and MUST NOT be migrated (`ldml.migrate.fields`).
+> The error names the file and the key's path and says to write
+> `proofingPackage: main/proofing-<tag>` in place of both keys.
 
 ## Transforms
 

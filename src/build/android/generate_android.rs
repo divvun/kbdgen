@@ -12,7 +12,6 @@ use language_tags::LanguageTag;
 
 use qname::{QName, qname};
 use serde::Serialize;
-use url::Url;
 use xmlem::{Document, Element, NewElement, Selector};
 
 use crate::bundle::layout::{AndroidConfig, Transform};
@@ -42,17 +41,17 @@ const SHIFT_ROWKEYS_TAG: &str = "case";
 
 const LONGPRESS_JOIN_CHARACTER: &str = ",";
 
-// [spec:kbdgen:req:android.transforms+1]
+// [spec:kbdgen:req:android.transforms+2]
 #[derive(Debug, Default, Serialize)]
 pub struct AndroidLayout {
     pub transforms: IndexMap<String, IndexMap<String, String>>,
-    pub speller: Option<AndroidSpeller>,
+    pub proofing: Option<AndroidProofing>,
 }
 
 #[derive(Debug, Serialize)]
-pub struct AndroidSpeller {
+pub struct AndroidProofing {
+    pub package: String,
     pub path: String,
-    pub package_url: Option<Url>,
 }
 
 pub struct GenerateAndroid;
@@ -133,8 +132,7 @@ impl BuildStep for GenerateAndroid {
             let keyboard_name = keyboard_name(default_display_name);
             tracing::info!("Generating Android keyboard {keyboard_name} for {language_tag}");
 
-            let assets_layout =
-                assets_layout(language_tag, android_target.config.as_ref(), transforms)?;
+            let assets_layout = assets_layout(android_target.config.as_ref(), transforms);
             write_file(
                 &assets_layouts_path.join(format!("{language_tag}.json")),
                 serde_json::to_string_pretty(&assets_layout)?,
@@ -275,34 +273,20 @@ impl BuildStep for GenerateAndroid {
     }
 }
 
-/// The `assets/layouts/{tag}.json` content. Without a speller config the
-/// transforms are dropped.
-// [spec:kbdgen:req:android.transforms+1]
+/// The `assets/layouts/{tag}.json` content.
+// [spec:kbdgen:req:android.transforms+2]
 fn assets_layout(
-    language_tag: &LanguageTag,
     config: Option<&AndroidConfig>,
     transforms: IndexMap<String, IndexMap<String, String>>,
-) -> Result<AndroidLayout> {
-    let Some(config) = config else {
-        return Ok(AndroidLayout::default());
-    };
-    let path = config
-        .speller_path
-        .clone()
-        .with_context(|| format!("{language_tag}: android.config has no spellerPath"))?;
-    let package_url = config
-        .speller_package_key
-        .as_deref()
-        .map(|url| {
-            Url::parse(url).with_context(|| {
-                format!("{language_tag}: android.config.spellerPackageKey {url} is not a valid URL")
-            })
-        })
-        .transpose()?;
-    Ok(AndroidLayout {
+) -> AndroidLayout {
+    let package = config.and_then(|config| config.proofing_package.as_ref());
+    AndroidLayout {
         transforms,
-        speller: Some(AndroidSpeller { path, package_url }),
-    })
+        proofing: package.map(|package| AndroidProofing {
+            package: package.id(),
+            path: package.bundle_path(),
+        }),
+    }
 }
 
 fn values_locales(resources_path: &Path) -> Result<HashSet<String>> {
@@ -321,7 +305,7 @@ fn values_locales(resources_path: &Path) -> Result<HashSet<String>> {
 }
 
 /// `{dead key: {next key: output}}` for a layout's transforms.
-// [spec:kbdgen:req:android.transforms+1]
+// [spec:kbdgen:req:android.transforms+2]
 // [spec:kbdgen:req:layout.transforms.dead-key-entries+1]
 fn flatten_transforms(
     language_tag: &LanguageTag,
@@ -1236,61 +1220,52 @@ mod tests {
         );
     }
 
-    // [spec:kbdgen:req:android.transforms+1/test]
+    // [spec:kbdgen:req:android.transforms+2/test]
     #[test]
-    fn the_assets_layout_needs_a_speller_path_and_a_valid_package_url() {
-        let config = |path: Option<&str>, url: Option<&str>| AndroidConfig {
-            speller_path: path.map(str::to_owned),
-            speller_package_key: url.map(str::to_owned),
-        };
-        let transforms = IndexMap::from([(
-            "´".to_owned(),
-            IndexMap::from([("a".to_owned(), "á".to_owned())]),
-        )]);
-        let json_of =
-            |layout: Result<AndroidLayout>| serde_json::to_value(layout.unwrap()).unwrap();
-
-        assert_eq!(
-            json_of(assets_layout(
-                &tag("se"),
-                Some(&config(
-                    Some("se.bhfst"),
-                    Some("https://example.com/speller")
-                )),
-                transforms.clone(),
-            )),
-            json!({
+    fn assets_layout_keeps_transforms_without_a_package() -> Result<()> {
+        struct Written {
+            with_package: serde_json::Value,
+            with_an_empty_config: serde_json::Value,
+            without_a_config: serde_json::Value,
+        }
+        fn write() -> Written {
+            let json_of = |config: Option<&AndroidConfig>| {
+                let transforms = IndexMap::from([(
+                    "´".to_owned(),
+                    IndexMap::from([("a".to_owned(), "á".to_owned())]),
+                )]);
+                serde_json::to_value(assets_layout(config, transforms)).unwrap()
+            };
+            let se = AndroidConfig {
+                proofing_package: Some("main/proofing-se".to_owned().try_into().unwrap()),
+            };
+            Written {
+                with_package: json_of(Some(&se)),
+                with_an_empty_config: json_of(Some(&AndroidConfig::default())),
+                without_a_config: json_of(None),
+            }
+        }
+        fn check(
+            Written {
+                with_package,
+                with_an_empty_config,
+                without_a_config,
+            }: Written,
+        ) -> Result<()> {
+            let package = json!({
                 "transforms": {"´": {"a": "á"}},
-                "speller": {"path": "se.bhfst", "package_url": "https://example.com/speller"},
-            })
-        );
-        assert_eq!(
-            json_of(assets_layout(
-                &tag("se"),
-                Some(&config(Some("se.bhfst"), None)),
-                IndexMap::new(),
-            )),
-            json!({"transforms": {}, "speller": {"path": "se.bhfst", "package_url": null}})
-        );
-        assert_eq!(
-            json_of(assets_layout(&tag("se"), None, transforms)),
-            json!({"transforms": {}, "speller": null})
-        );
-
-        let no_path = assets_layout(&tag("se"), Some(&config(None, None)), IndexMap::new());
-        assert_eq!(
-            no_path.unwrap_err().to_string(),
-            "se: android.config has no spellerPath"
-        );
-        let bad_url = assets_layout(
-            &tag("se"),
-            Some(&config(Some("se.bhfst"), Some("not a url"))),
-            IndexMap::new(),
-        );
-        assert_eq!(
-            bad_url.unwrap_err().to_string(),
-            "se: android.config.spellerPackageKey not a url is not a valid URL"
-        );
+                "proofing": {
+                    "package": "main/proofing-se",
+                    "path": "share/divvun/proofing/se.drb",
+                },
+            });
+            anyhow::ensure!(with_package == package, "{with_package}");
+            let no_package = json!({"transforms": {"´": {"a": "á"}}, "proofing": null});
+            anyhow::ensure!(with_an_empty_config == no_package, "{with_an_empty_config}");
+            anyhow::ensure!(without_a_config == no_package, "{without_a_config}");
+            Ok(())
+        }
+        check(write())
     }
 
     fn subtype_labels(doc: &Document) -> Vec<String> {
@@ -1423,7 +1398,7 @@ mod tests {
         for (tag, name) in display_names {
             yaml.push_str(&format!("  {tag}: {name}\n"));
         }
-        yaml.push_str("android:\n  config:\n    spellerPath: speller.bhfst\n");
+        yaml.push_str("android:\n  config:\n    proofingPackage: main/proofing-se\n");
         for platform in ["primary", "tablet-600"] {
             yaml.push_str(&format!("  {platform}:\n    layers:\n      default: |\n"));
             for line in default_layer.lines() {

@@ -60,7 +60,7 @@ Each target also needs some tools of its own:
 | ChromeOS | Nothing more. |
 | Linux | Nothing more. The IBus engine the keyboards run on is built on Linux with `cargo build -p kbd-ibus --release`. |
 | iOS | macOS with Xcode, CocoaPods, fastlane, xcbeautify, git and ImageMagick. |
-| Android | git, tar, and ImageMagick for the icon. When the bundle has `targets/android.yaml`, kbdgen also runs `gradlew assembleRelease`, which needs a JDK and the Android SDK. |
+| Android | git, and ImageMagick for the icon. When the bundle has `targets/android.yaml`, kbdgen also runs `gradlew assembleRelease`, which needs a JDK and the Android SDK. |
 | `kbdgen tsf` | Windows, with the MSVC build tools, the Windows SDK and the three Windows targets above. |
 
 kbdgen runs ImageMagick as `convert`. ImageMagick 7 still installs that

@@ -41,13 +41,13 @@ pub struct KeyboardInfoPlistExtension {
     pub ns_extension_principal_class: String,
 }
 
-// [spec:kbdgen:req:xcode.targets.keyboard-plist+2]
+// [spec:kbdgen:req:xcode.targets.keyboard-plist+3]
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct KeyboardInfoPlist {
-    #[serde(rename = "DivvunSpellerPath")]
-    pub divvun_speller_path: Option<String>,
-    #[serde(rename = "DivvunSpellerPackageKey")]
-    pub divvun_speller_package_key: Option<String>,
+    #[serde(rename = "DivvunProofingPackage")]
+    pub divvun_proofing_package: Option<String>,
+    #[serde(rename = "DivvunProofingPath")]
+    pub divvun_proofing_path: Option<String>,
     #[serde(rename = "DivvunContactEmail")]
     pub divvun_contact_email: String,
     #[serde(rename = "CFBundleDevelopmentRegion")]

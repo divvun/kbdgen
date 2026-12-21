@@ -16,7 +16,7 @@ bundle are removed (`[spec:kbdgen:req:android.metadata]`,
 
 ## Toolchain
 
-> [spec:kbdgen:req:android.dependencies+1]
+> [spec:kbdgen:req:android.dependencies+2]
 > The `target android build` steps are listed in
 > `[spec:kbdgen:sem:pipeline.steps]`. The clone step MUST run
 > `git clone https://github.com/divvun/giellakbd-android repo` with `{out}`
@@ -25,29 +25,10 @@ bundle are removed (`[spec:kbdgen:req:android.metadata]`,
 > example a checkout left by an earlier run, and later steps reuse whatever
 > checkout is there. Otherwise a non-zero exit is an error naming the
 > command and including its stderr.
-
-> [spec:kbdgen:req:android.dependencies.jnilibs+1]
-> The dependency step MUST extract two release assets into
-> `{out}/repo/app/src/main`, in this order:
-> 1. from `divvun/divvunspell`, the asset whose name contains
->    `android-jnilibs`;
-> 2. from `divvun/pahkat`, the asset whose name contains `android`.
 >
-> Matching is a case-insensitive substring test. For each repo, the step
-> sends an unauthenticated
-> `GET https://api.github.com/repos/{org}/{repo}/releases?per_page=100` with
-> `User-Agent: kbdgen-rust-client`. It skips draft and prerelease releases
-> and takes the first matching asset of the newest release that has one.
->
-> The step fails with an error in these cases:
-> - a request fails or answers with a non-success HTTP status, for
->   example a rate-limit refusal;
-> - the release list is not a JSON array:
->   `the release list of {org}/{repo} is not a JSON array`;
-> - no release matches: `no {filter} asset found in any release for {org}/{repo}`;
-> - the matching asset has no `browser_download_url`;
-> - `tar -xzf <tmp> -C <main>` cannot be started or exits non-zero. The
->   error names the asset and includes tar's stderr.
+> kbdgen downloads no libraries. The app declares every dependency, native
+> libraries included, in its own Gradle build, along with its minimum SDK
+> and ABIs, and kbdgen writes nothing that sets them.
 
 ## Layout XML
 
@@ -137,20 +118,17 @@ bundle are removed (`[spec:kbdgen:req:android.metadata]`,
 
 ## Transforms
 
-> [spec:kbdgen:req:android.transforms+1]
+> [spec:kbdgen:req:android.transforms+2]
 > Transforms are interpreted per `[spec:kbdgen:req:layout.transforms.dead-key-entries]`.
 > Flattening runs for every layout in the bundle before the `android` check,
 > so a nested transform in a layout that has no `android` section still
 > panics `target android generate`. A top-level leaf still counts as a dead
 > key and gets an empty inner map. For each Android layout, kbdgen MUST
 > write `assets/layouts/{languageTag}.json` as pretty JSON:
-> - with `android.config`:
->   `{"transforms": {deadKey: {next: output}}, "speller": {"path": spellerPath, "package_url": spellerPackageKey}}`.
->   A missing `spellerPath` or an unparseable `spellerPackageKey` is an
->   error naming the layout. When `spellerPackageKey` is absent,
->   `package_url` is `null`.
-> - without `android.config`: `{"transforms": {}, "speller": null}`. The
->   transforms are dropped, but `deadKey` marking still applies.
+> `{"transforms": {deadKey: {next: output}}, "proofing": {"package": "main/proofing-{tag}", "path": "share/divvun/proofing/{tag}.drb"}}`,
+> with the package and path of `android.config.proofingPackage`
+> (`[spec:kbdgen:def:layout.proofing]`). `proofing` is `null` when the layout
+> has no `proofingPackage`; the transforms are written either way.
 
 ## Metadata
 

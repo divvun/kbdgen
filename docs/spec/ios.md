@@ -141,14 +141,15 @@ signing material with fastlane, and archives the app with `xcodebuild`.
 > when the project lacks a target, configuration list, build configuration,
 > product or embed phase they use, or the `Products` group.
 
-> [spec:kbdgen:req:xcode.targets.keyboard-plist+2]
+> [spec:kbdgen:req:xcode.targets.keyboard-plist+3]
 > With an iOS target, each such layout's `repo/Keyboard/<folder>/Info.plist`
 > MUST be produced from template `repo/Keyboard/Info.plist` deserialized as
 > the typed `KeyboardInfoPlist` (xcode_structures.rs; keys outside it are
 > dropped; a template that does not deserialize, or has no
 > `LSApplicationQueriesSchemes` entry, is an error) and written as XML with:
-> `DivvunSpellerPackageKey`/`DivvunSpellerPath` from `iOS.config` when both
-> are set, else both omitted; `DivvunContactEmail` from
+> `DivvunProofingPackage` and `DivvunProofingPath`, the package and the
+> bundle path of `iOS.config.proofingPackage` (`layout.proofing`), both
+> omitted without it; `DivvunContactEmail` from
 > `<bundle>/projects/<tag>.yaml` when it exists and parses as a project
 > (when it exists but cannot be read or parsed, a warning is logged), else
 > unchanged;

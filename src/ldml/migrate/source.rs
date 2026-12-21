@@ -5,6 +5,7 @@
 use serde_json::Value;
 
 use super::defect::{Code, Defects};
+use crate::bundle::layout::proofing::{SPELLER_KEY_FIX, speller_key};
 
 /// A desktop platform section.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -415,7 +416,7 @@ fn touch(platform: Touch, value: &Value, defects: &mut Defects) -> Result<TouchS
         match *name {
             "deadKeys" => section.dead_keys = dead_lists(v, &at)?,
             "config" => {
-                section.config = config(v, &at, &["spellerPackageKey", "spellerPath"], defects)?;
+                section.config = config(v, &at, &["proofingPackage"], defects)?;
             }
             _ => {}
         }
@@ -474,6 +475,10 @@ pub fn read(value: &Value, defects: &mut Defects) -> Result<Option<Source3>, Rea
             ),
         );
         return Ok(None);
+    }
+    // [spec:kbdgen:req:layout.proofing.speller-keys]
+    if let Some(key) = speller_key(value) {
+        return Err(format!("{key}: {SPELLER_KEY_FIX}"));
     }
     unread(&entries, &TOP_LEVEL, "", defects);
     let field = |name: &str| entries.iter().find(|(k, _)| *k == name).map(|(_, v)| *v);

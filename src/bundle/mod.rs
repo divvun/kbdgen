@@ -6,6 +6,7 @@ use indexmap::IndexMap;
 use language_tags::LanguageTag;
 
 use layout::Layout;
+use layout::proofing::{SPELLER_KEY_FIX, speller_key};
 use project::Project;
 use serde::de::IgnoredAny;
 use serde_json::Value;
@@ -269,6 +270,14 @@ fn load_layout(path: &Path) -> Result<Loaded, Error> {
         })?
         .insert("languageTag".to_owned(), Value::String(tag.to_string()));
 
+    // [spec:kbdgen:req:layout.proofing.speller-keys]
+    if let Some(key) = speller_key(&tree) {
+        return Err(Error::SpellerKey {
+            path: path.to_path_buf(),
+            key,
+        });
+    }
+
     let mut layout: Layout =
         yaml::from_tree(tree).map_err(|e| Error::Yaml(path.to_path_buf(), e))?;
 
@@ -491,6 +500,9 @@ pub enum Error {
         path.display()
     )]
     WindowsTargetOption { path: PathBuf, field: &'static str },
+
+    #[error("{}: {key}: {SPELLER_KEY_FIX}", path.display())]
+    SpellerKey { path: PathBuf, key: String },
 
     #[error(
         "layout {tag} is a v4 layout (`format: 4`); the {target} target cannot build v4 layouts yet"

@@ -309,11 +309,11 @@ pub fn dead_keys(kb: &Keyboard, metadata: &[DeadKey]) -> Value {
 /// `targets`, from `kbdgen:target` and the model's Windows options. A
 /// target the schema has no field for is reported.
 pub fn targets(kb: &Keyboard, entries: &[kbd_ldml::Target], warnings: &mut Vec<String>) -> Value {
-    let known = [
-        ("windows", ["locale", "id"]),
-        ("chromeOS", ["locale", "xkbLayout"]),
-        ("iOS", ["spellerPackageKey", "spellerPath"]),
-        ("android", ["spellerPackageKey", "spellerPath"]),
+    let known: [(&str, &[&str]); 4] = [
+        ("windows", &["locale", "id"]),
+        ("chromeOS", &["locale", "xkbLayout"]),
+        ("iOS", &["proofingPackage"]),
+        ("android", &["proofingPackage"]),
     ];
     let mut hosts: Vec<(&str, Map<String, Value>)> = Vec::new();
     let slot = |host: &'static str, hosts: &mut Vec<(&str, Map<String, Value>)>| -> usize {

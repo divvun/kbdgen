@@ -818,8 +818,7 @@ Store Connect through fastlane.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>android build</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Runs <code>clone</code>, downloads the divvunspell and pahkat libraries from their
-GitHub releases into the app, then runs <code>generate</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Runs <code>clone</code>, then <code>generate</code>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>android clone</code></p></td>
@@ -2891,11 +2890,9 @@ to the whole bundle:</p>
     locale: fi
     xkbLayout: fi
   iOS:
-    spellerPackageKey: https://pahkat.uit.no/main/packages/speller-sme?platform=mobile
-    spellerPath: se.bhfst
+    proofingPackage: main/proofing-se
   android:
-    spellerPackageKey: https://pahkat.uit.no/main/packages/speller-sme?platform=mobile
-    spellerPath: se.bhfst</code></pre>
+    proofingPackage: main/proofing-se</code></pre>
 </div>
 </div>
 <table class="tableblock frame-all grid-all stretch">
@@ -2939,11 +2936,46 @@ their English name.</p></td>
 pairs it with (default <code>us</code>).</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>iOS</code>, <code>android</code>: <code>spellerPackageKey</code>, <code>spellerPath</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The speller to install with the keyboard.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>iOS</code>, <code>android</code>: <code>proofingPackage</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The proofing package the keyboard spells with; see <a href="#layouts-proofing">Proofing package</a>.</p></td>
 </tr>
 </tbody>
 </table>
+<div class="sect3">
+<h4 id="layouts-proofing">Proofing package</h4>
+<div class="paragraph">
+<p>The iOS and Android keyboards spell with the same proofing bundle as the
+desktop programs. <code>proofingPackage</code> names the package that holds it, which
+the app installs with Pahkat: <code>main/proofing-&lt;tag&gt;</code>. kbdgen derives the
+bundle&#8217;s path in the package, <code>share/divvun/proofing/&lt;tag&gt;.drb</code>, and gives
+the app both. Without a <code>proofingPackage</code> the keyboard has no spelling.</p>
+</div>
+<div class="paragraph">
+<p><code>&lt;tag&gt;</code> is the tag of the <em>language</em>, not of the layout, and comes from the
+language&#8217;s <code>lang-*</code> repository: its two-letter code if it has one, else its
+three-letter code. <code>lang-sme</code> gives <code>main/proofing-se</code>, <code>lang-smj</code> gives
+<code>main/proofing-smj</code>, which the layouts <code>smj-NO</code> and <code>smj-SE</code> share, and
+<code>lang-crk</code> gives <code>main/proofing-crk</code>. kbdgen checks the form of the name, not
+that the package exists.</p>
+</div>
+<div class="paragraph">
+<p>Older layouts name a speller with <code>spellerPackageKey</code> and <code>spellerPath</code>
+instead. kbdgen refuses to load them, for every target:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>Error: …/layouts/se.yaml: iOS.config.spellerPackageKey: write `proofingPackage: main/proofing-&lt;tag&gt;` in place of spellerPackageKey and spellerPath, with the tag of the language's proofing package, such as main/proofing-se for North Sámi</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Replace the two lines with one, in both <code>iOS</code> and <code>android</code>. When the file is
+one that <code>kbdgen fetch</code> copied from another bundle, change it there, then
+delete the copy before fetching again: <code>kbdgen fetch</code> loads the bundle first,
+so an old copy stops it.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_windows_keyboard_options">Windows keyboard options</h4>
 <div class="paragraph">
 <p>The Windows keyboard options look like this:</p>
 </div>
@@ -2968,6 +3000,7 @@ pairs it with (default <code>us</code>).</p></td>
 <code>Prnt Scrn</code>, <code>Break</code>, <code>Home</code>, <code>End</code>, <code>Up</code>, <code>Down</code>, <code>Left</code>, <code>Right</code>,
 <code>Page Up</code>, <code>Page Down</code>, <code>Insert</code>, <code>Delete</code>, <code>&lt;00&gt;</code>, <code>Help</code>, <code>Left Windows</code>,
 <code>Right Windows</code> and <code>Application</code>. Any other name is an error.</p>
+</div>
 </div>
 </div>
 <div class="sect2">
@@ -3199,11 +3232,9 @@ targets:
     locale: fi
     xkbLayout: fi
   iOS:
-    spellerPackageKey: https://pahkat.uit.no/main/packages/speller-sme?platform=mobile
-    spellerPath: se.bhfst
+    proofingPackage: main/proofing-se
   android:
-    spellerPackageKey: https://pahkat.uit.no/main/packages/speller-sme?platform=mobile
-    spellerPath: se.bhfst</code></pre>
+    proofingPackage: main/proofing-se</code></pre>
 </div>
 </div>
 </div>
@@ -3358,20 +3389,20 @@ from a layer name to a string of keys.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>iOS</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>primary</code> (iPhone), <code>iPad-9in</code>, <code>iPad-12in</code>, each optional</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>default</code>, <code>shift</code>, <code>caps</code>, <code>alt</code>, <code>alt+shift</code>, <code>symbols-1</code>, <code>symbols-2</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>config</code> (<code>spellerPackageKey</code>, <code>spellerPath</code>), <code>deadKeys</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>config</code> (<code>proofingPackage</code>), <code>deadKeys</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>android</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>primary</code> (phone) and <code>tablet-600</code>, both required</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>default</code>, <code>shift</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>config</code> (<code>spellerPackageKey</code>, <code>spellerPath</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>config</code> (<code>proofingPackage</code>)</p></td>
 </tr>
 </tbody>
 </table>
 <div class="paragraph">
 <p>A layer name not in the list is an error. On Windows and ChromeOS, <code>alt</code> is
 AltGr; on macOS it is Option. The <code>config</code> fields mean what the same fields
-of format 4&#8217;s <code>targets</code> mean (<a href="#layouts-targets">Platform settings of a layout</a>).</p>
+of format 4&#8217;s <code>targets</code> mean (<a href="#layouts-targets">Platform settings of a layout</a>, <a href="#layouts-proofing">Proofing package</a>).</p>
 </div>
 <div class="sect3">
 <h4 id="layouts-v3-desktop">Desktop layers</h4>
@@ -3498,8 +3529,7 @@ written <code>\s{…}</code>, with an optional width after a colon, in key width
 <div class="content">
 <pre class="highlight"><code class="language-yaml" data-lang="yaml">iOS:
   config:
-    spellerPackageKey: https://pahkat.uit.no/main/packages/speller-sme?platform=mobile
-    spellerPath: se.bhfst
+    proofingPackage: main/proofing-se
   primary:
     layers:
       default: |
@@ -3520,8 +3550,7 @@ written <code>\s{…}</code>, with an optional width after a colon, in key width
         \s{shiftSymbols} \s{spacer:0.25} . , ? ! ' \s{spacer:0.25} \s{backspace}
 android:
   config:
-    spellerPackageKey: https://pahkat.uit.no/main/packages/speller-sme?platform=mobile
-    spellerPath: se.bhfst
+    proofingPackage: main/proofing-se
   primary:
     layers:
       default: |
@@ -6162,8 +6191,7 @@ then by language tag; this is their order in <code>KeyboardDefinitions.json</cod
   en: Northern Sami
 iOS:
   config:
-    spellerPackageKey: https://pahkat.uit.no/main/packages/speller-sme?platform=mobile
-    spellerPath: se.bhfst
+    proofingPackage: main/proofing-se
   primary:
     layers:
       default: |
@@ -6289,12 +6317,24 @@ top-level transform that is a string is passed as empty, with a warning.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_speller_and_contact_email">Speller and contact email</h4>
+<h4 id="_spelling_and_contact_email">Spelling and contact email</h4>
 <div class="paragraph">
-<p>When <code>iOS.config</code> has both <code>spellerPackageKey</code> and <code>spellerPath</code>, they are
-written to the keyboard&#8217;s <code>Info.plist</code> as <code>DivvunSpellerPackageKey</code> (the
-speller package) and <code>DivvunSpellerPath</code> (the speller file in it). With
-either missing, both keys are left out, and the keyboard has no speller.</p>
+<p><code>iOS.config.proofingPackage</code> names the proofing package the app installs with
+Pahkat and spells with (<a href="#layouts-proofing">Proofing package</a>). kbdgen writes it to the
+keyboard&#8217;s <code>Info.plist</code> as <code>DivvunProofingPackage</code>, with the path of the
+bundle in it as <code>DivvunProofingPath</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-xml" data-lang="xml">&lt;key&gt;DivvunProofingPackage&lt;/key&gt;
+&lt;string&gt;main/proofing-se&lt;/string&gt;
+&lt;key&gt;DivvunProofingPath&lt;/key&gt;
+&lt;string&gt;share/divvun/proofing/se.drb&lt;/string&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Without a <code>proofingPackage</code> both keys are left out, and the keyboard has no
+spelling.</p>
 </div>
 <div class="paragraph">
 <p>The keyboard&#8217;s contact email is the <code>email</code> of <code>projects/&lt;tag&gt;.yaml</code>, which
@@ -6721,7 +6761,7 @@ The start of the entry for <code>se</code> (abridged):</p>
 <div class="paragraph">
 <p>Each keyboard&#8217;s <code>Keyboard/&lt;folder&gt;/Info.plist</code> is the template&#8217;s
 <code>Keyboard/Info.plist</code> with the layout&#8217;s English display name, the target&#8217;s
-version and build, the speller, the contact email, the language tag as the
+version and build, the proofing package, the contact email, the language tag as the
 primary language, and the keyboard&#8217;s position in
 <code>KeyboardDefinitions.json</code>.</p>
 </div>
@@ -6743,6 +6783,10 @@ primary language, and the keyboard&#8217;s position in
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>layout sme is a v4 layout (`format: 4`); the ios target cannot build v4 layouts yet</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">iOS only builds v3 layouts.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>…/&lt;tag&gt;.yaml: iOS.config.spellerPath: write `proofingPackage: main/proofing-&lt;tag&gt;` in place of …</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The layout names a speller the old way; see <a href="#layouts-proofing">Proofing package</a>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Some iOS layouts are incomplete: …</code></p></td>
@@ -6800,9 +6844,8 @@ primary language, and the keyboard&#8217;s position in
 <p>kbdgen builds an Android keyboard app from
 <a href="https://github.com/divvun/giellakbd-android">giellakbd-android</a>, a keyboard
 app based on the Android Open Source Project keyboard. <code>kbdgen target
-android build</code> clones the app, downloads its native libraries, writes a
-keyboard into it for every layout with an <code>android</code> section, and runs
-Gradle to build a release APK. One app holds all of the bundle&#8217;s Android
+android build</code> clones the app, writes a keyboard into it for every layout
+with an <code>android</code> section, and runs Gradle to build a release APK. One app holds all of the bundle&#8217;s Android
 layouts.</p>
 </div>
 <div class="listingblock">
@@ -6815,12 +6858,12 @@ layouts.</p>
 <div class="ulist">
 <ul>
 <li>
-<p><code>git</code> and <code>tar</code> on <code>PATH</code>.</p>
+<p><code>git</code> on <code>PATH</code>.</p>
 </li>
 <li>
-<p>Network access to GitHub: the build clones the app and asks the GitHub
-API, without authentication, for the native libraries' latest releases.
-GitHub limits how often an address may do that.</p>
+<p>Network access: the build clones the app from GitHub, and Gradle downloads
+the app&#8217;s dependencies, native libraries included, from the repositories
+the app&#8217;s build names.</p>
 </li>
 <li>
 <p>The Android SDK, found through <code>ANDROID_HOME</code> or <code>sdk.dir</code> in
@@ -6855,8 +6898,8 @@ the example above.</p>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>android build</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Clones the app as <code>clone</code> does, downloads the native libraries, then
-generates as <code>generate</code> does. Use this.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Clones the app as <code>clone</code> does, then generates as <code>generate</code> does. Use
+this.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>android clone</code></p></td>
@@ -6871,18 +6914,13 @@ at &lt;output&gt;/repo</code>.</p></td>
 <code>&lt;output&gt;/repo</code> and, when there is a <code>targets/android.yaml</code>, writes
 <code>app/local.gradle</code> and runs Gradle. It needs a
 checkout from an earlier <code>build</code> or <code>clone</code>, and can run on it again as
-often as needed (see <a href="#android-building-again">Building again</a>); it does not download the
-native libraries.</p></td>
+often as needed (see <a href="#android-building-again">Building again</a>).</p></td>
 </tr>
 </tbody>
 </table>
 <div class="paragraph">
-<p>The download step, which only <code>build</code> runs, takes <code>libdivvunspell</code> from the
-newest release of <a href="https://github.com/divvun/divvunspell/releases">divvunspell</a>
-that has an <code>android-jnilibs</code> asset, and <code>libpahkat_client</code> from the newest
-release of <a href="https://github.com/divvun/pahkat/releases">pahkat</a> that has an
-<code>android</code> asset, skipping drafts and prereleases. Both are unpacked into
-<code>repo/app/src/main</code>, where their libraries land in <code>jniLibs/&lt;abi&gt;/</code>.</p>
+<p>The app&#8217;s Gradle build decides the Android versions and processors the app
+runs on; kbdgen does not change them.</p>
 </div>
 </div>
 <div class="sect2">
@@ -7072,8 +7110,7 @@ an android section</code> and still runs every step.</p>
   nb: Nordsamisk
 android:
   config:
-    spellerPackageKey: https://pahkat.uit.no/main/packages/speller-sme?platform=mobile
-    spellerPath: se.bhfst
+    proofingPackage: main/proofing-se
   primary:
     layers:
       default: |
@@ -7168,8 +7205,7 @@ naming the layout, platform, layer and line.</p>
 <div class="paragraph">
 <p>Every key whose output is a top-level entry of the layout&#8217;s <code>transforms</code> is
 a dead key, on every layer. What it composes is written to the app, in
-<code>assets/layouts/&lt;tag&gt;.json</code>, only when the layout has an <code>android.config</code>
-section; without one, its keys are still dead but compose nothing.</p>
+<code>assets/layouts/&lt;tag&gt;.json</code>:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -7179,9 +7215,9 @@ section; without one, its keys are still dead but compose nothing.</p>
       "a": "á"
     }
   },
-  "speller": {
-    "path": "se.bhfst",
-    "package_url": "https://pahkat.uit.no/main/packages/speller-sme?platform=mobile"
+  "proofing": {
+    "package": "main/proofing-se",
+    "path": "share/divvun/proofing/se.drb"
   }
 }</code></pre>
 </div>
@@ -7193,22 +7229,13 @@ deeper transform, in any layout of the bundle, stops the build (see
 </div>
 </div>
 <div class="sect3">
-<h4 id="_speller">Speller</h4>
+<h4 id="_spelling">Spelling</h4>
 <div class="paragraph">
-<p><code>android.config</code> names the layout&#8217;s speller, which the app downloads with
-Pahkat:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p><code>spellerPath</code> - the speller file the keyboard uses, such as <code>se.bhfst</code>;
-required in <code>config</code></p>
-</li>
-<li>
-<p><code>spellerPackageKey</code> - the URL of the speller&#8217;s package; optional, but it
-must be a valid URL</p>
-</li>
-</ul>
+<p><code>android.config.proofingPackage</code> names the proofing package the app installs
+with Pahkat and spells with (<a href="#layouts-proofing">Proofing package</a>). kbdgen writes the package
+and the path of the bundle in it to <code>assets/layouts/&lt;tag&gt;.json</code> as
+<code>proofing</code>, shown above. <code>proofing</code> is <code>null</code> in a layout without a
+<code>proofingPackage</code>, whose keyboard has no spelling.</p>
 </div>
 </div>
 </div>
@@ -7259,9 +7286,8 @@ English) and <code>en</code> and <code>nb</code> in <code>project.yaml</code> <c
 </div>
 </div>
 <div class="paragraph">
-<p><code>app/src/main/assets/</code> holds <code>layouts/se.json</code>. The native libraries in
-<code>app/src/main/jniLibs</code> and <code>app/local.gradle</code> are ignored by git, so they
-are not listed.</p>
+<p><code>app/src/main/assets/</code> holds <code>layouts/se.json</code>. <code>app/local.gradle</code> is ignored
+by git, so it is not listed.</p>
 </div>
 <div class="paragraph">
 <p>Gradle leaves the APK in <code>repo/app/build/outputs/apk/release/</code>; without a
@@ -7278,8 +7304,8 @@ first: kbdgen replaces what it wrote the last time instead of adding to it.
 Generating any number of times with one bundle leaves the checkout exactly
 as generating once does, so <code>git status</code> lists the files above and
 <code>git diff</code> shows the same changes. <code>android build</code> keeps the existing
-checkout and downloads the native libraries again; <code>android generate</code> is
-quicker when only the bundle changed.</p>
+checkout as it is, so it does not bring in changes to the app; use an empty
+output directory for those.</p>
 </div>
 <div class="paragraph">
 <p>The checkout follows the bundle:</p>
@@ -7383,12 +7409,12 @@ composes nothing.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">See <a href="#android-names">Names</a>.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;tag&gt;: android.config has no spellerPath</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">A <code>config</code> section needs <code>spellerPath</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>…/&lt;tag&gt;.yaml: android.config.spellerPath: write `proofingPackage: main/proofing-&lt;tag&gt;` in place of …</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The layout names a speller the old way; see <a href="#layouts-proofing">Proofing package</a>.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;tag&gt;: android.config.spellerPackageKey &lt;value&gt; is not a valid URL</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Fix the URL.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>android.config.proofingPackage: "&lt;value&gt;" is not a proofing package; …</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Write <code>main/proofing-&lt;tag&gt;</code>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;tag&gt;: android.&lt;platform&gt;.layers.&lt;layer&gt;, line &lt;n&gt;: the longpress entry for &lt;key&gt; is empty</code></p></td>
@@ -7398,15 +7424,6 @@ composes nothing.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>open &lt;output&gt;/repo/app/src/main/res/xml/method.xml</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>android generate</code> ran without a checkout; run <code>android build</code> or
 <code>android clone</code> first.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>list the releases of divvun/divvunspell</code>, followed by the HTTP error</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The GitHub API refused the request, usually because of its rate limit.
-Wait and run <code>android build</code> again.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>no android-jnilibs asset found in any release for divvun/divvunspell</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">No published release has the native libraries.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>`convert` could not be started; install ImageMagick and make sure `convert` is on PATH</code></p></td>

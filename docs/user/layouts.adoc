@@ -813,11 +813,9 @@ targets:
     locale: fi
     xkbLayout: fi
   iOS:
-    spellerPackageKey: https://pahkat.uit.no/main/packages/speller-sme?platform=mobile
-    spellerPath: se.bhfst
+    proofingPackage: main/proofing-se
   android:
-    spellerPackageKey: https://pahkat.uit.no/main/packages/speller-sme?platform=mobile
-    spellerPath: se.bhfst
+    proofingPackage: main/proofing-se
 ----
 
 [cols="1,3",options="header"]
@@ -846,10 +844,38 @@ their English name.
 |The input method's language (default `en-US`) and the XKB layout ChromeOS
 pairs it with (default `us`).
 
-|`iOS`, `android`: `spellerPackageKey`, `spellerPath`
-|The speller to install with the keyboard.
+|`iOS`, `android`: `proofingPackage`
+|The proofing package the keyboard spells with; see <<layouts-proofing>>.
 |===
 
+[[layouts-proofing]]
+==== Proofing package
+The iOS and Android keyboards spell with the same proofing bundle as the
+desktop programs. `proofingPackage` names the package that holds it, which
+the app installs with Pahkat: `main/proofing-<tag>`. kbdgen derives the
+bundle's path in the package, `share/divvun/proofing/<tag>.drb`, and gives
+the app both. Without a `proofingPackage` the keyboard has no spelling.
+
+`<tag>` is the tag of the _language_, not of the layout, and comes from the
+language's `lang-*` repository: its two-letter code if it has one, else its
+three-letter code. `lang-sme` gives `main/proofing-se`, `lang-smj` gives
+`main/proofing-smj`, which the layouts `smj-NO` and `smj-SE` share, and
+`lang-crk` gives `main/proofing-crk`. kbdgen checks the form of the name, not
+that the package exists.
+
+Older layouts name a speller with `spellerPackageKey` and `spellerPath`
+instead. kbdgen refuses to load them, for every target:
+
+....
+Error: …/layouts/se.yaml: iOS.config.spellerPackageKey: write `proofingPackage: main/proofing-<tag>` in place of spellerPackageKey and spellerPath, with the tag of the language's proofing package, such as main/proofing-se for North Sámi
+....
+
+Replace the two lines with one, in both `iOS` and `android`. When the file is
+one that `kbdgen fetch` copied from another bundle, change it there, then
+delete the copy before fetching again: `kbdgen fetch` loads the bundle first,
+so an old copy stops it.
+
+==== Windows keyboard options
 The Windows keyboard options look like this:
 
 [source,yaml]
@@ -1062,9 +1088,7 @@ targets:
     locale: fi
     xkbLayout: fi
   iOS:
-    spellerPackageKey: https://pahkat.uit.no/main/packages/speller-sme?platform=mobile
-    spellerPath: se.bhfst
+    proofingPackage: main/proofing-se
   android:
-    spellerPackageKey: https://pahkat.uit.no/main/packages/speller-sme?platform=mobile
-    spellerPath: se.bhfst
+    proofingPackage: main/proofing-se
 ----

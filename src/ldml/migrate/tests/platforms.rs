@@ -1,6 +1,8 @@
 //! `ldml.migrate.platforms`, `ldml.migrate.dead-keys` and
 //! `ldml.migrate.fields` on small v3 layouts.
 
+use anyhow::Context as _;
+
 use super::*;
 
 fn layer_rows(m: &Migration, variant: &str, key: &str) -> Vec<Vec<String>> {
@@ -121,7 +123,7 @@ fn macos_space_entries_become_variant_space() {
 
 const IOS: &str = r#"iOS:
   config:
-    spellerPath: se.bhfst
+    proofingPackage: main/proofing-se
   primary:
     layers:
       default: |
@@ -171,8 +173,8 @@ fn ios_platforms_become_sizes_with_south_flicks() {
     assert!(tablet.get("alt").is_none());
     assert_eq!(tablet["symbols-1"].as_str(), Some("1 2 3\n"));
     assert_eq!(
-        v["targets"]["iOS"]["spellerPath"].as_str(),
-        Some("se.bhfst")
+        v["targets"]["iOS"]["proofingPackage"].as_str(),
+        Some("main/proofing-se")
     );
 }
 
@@ -319,7 +321,7 @@ fn dead_keys_follow_each_platform_rule() {
     assert_eq!(touch["tablet"]["layers"]["base"].as_str(), Some("\\d{´}\n"));
 }
 
-// [spec:kbdgen:sem:ldml.migrate.fields+1/test]
+// [spec:kbdgen:sem:ldml.migrate.fields+2/test]
 #[test]
 fn fields_carry_over_with_escapes_decoded() {
     let m = migrate(&format!(
@@ -341,7 +343,7 @@ fn fields_carry_over_with_escapes_decoded() {
     assert!(v.get("impliedLayers").is_none() && v.get("normalization").is_none());
 }
 
-// [spec:kbdgen:sem:ldml.migrate.fields+1/test]
+// [spec:kbdgen:sem:ldml.migrate.fields+2/test]
 #[test]
 fn windows_keyboard_options_v3_never_read_are_dropped() {
     let m = migrate(&format!(
@@ -367,7 +369,34 @@ fn windows_keyboard_options_v3_never_read_are_dropped() {
     );
 }
 
-// [spec:kbdgen:sem:ldml.migrate.fields+1/test]
+// [spec:kbdgen:req:layout.proofing.speller-keys/test]
+// [spec:kbdgen:sem:ldml.migrate.fields+2/test]
+#[test]
+fn speller_keys_stop_the_migration() -> anyhow::Result<()> {
+    fn migration_error() -> Option<String> {
+        let yaml = IOS.replace("proofingPackage: main/proofing-se", "spellerPath: se.bhfst");
+        migrate_text(
+            Path::new("layouts/se.yaml"),
+            "se",
+            &format!("displayNames:\n  se: Davvisámegiella\n{yaml}"),
+        )
+        .err()
+        .map(|error| error.to_string())
+    }
+    fn check(migration_error: Option<String>) -> anyhow::Result<()> {
+        let error = migration_error.context("the layout migrated")?;
+        anyhow::ensure!(
+            error.contains(
+                "iOS.config.spellerPath: write `proofingPackage: main/proofing-<tag>` in place of"
+            ),
+            "{error}"
+        );
+        Ok(())
+    }
+    check(migration_error())
+}
+
+// [spec:kbdgen:sem:ldml.migrate.fields+2/test]
 #[test]
 fn null_config_is_omitted_silently() {
     let m = migrate(&format!(
@@ -382,7 +411,7 @@ fn null_config_is_omitted_silently() {
     );
 }
 
-// [spec:kbdgen:sem:ldml.migrate.fields+1/test]
+// [spec:kbdgen:sem:ldml.migrate.fields+2/test]
 #[test]
 fn no_key_tokens_stay_no_key() {
     let keys = KEYS.replacen("§", "\\u{0}", 1);

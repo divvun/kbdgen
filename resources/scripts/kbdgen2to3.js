@@ -10,6 +10,16 @@ const { displayNames, modes, deadKeys, longpress, transforms, strings, decimal, 
 
 const newDoc = {}
 
+// A version 3 layout names a proofing package, whose tag a speller's URL
+// does not give, so that is left to the author.
+function reportSpeller(section, { spellerPackageKey, spellerPath }) {
+    if (spellerPackageKey != null || spellerPath != null) {
+        console.error(
+            `${filename}: the speller is not converted; add \`proofingPackage: main/proofing-<tag>\` to ${section}.config`,
+        )
+    }
+}
+
 newDoc.displayNames = displayNames
 newDoc.decimal = decimal
 
@@ -23,12 +33,7 @@ if (modes.android != null) {
 
     newDoc.android.primary.layers = modes.android
     if (targets.android != null) {
-        if (targets.android.spellerPackageKey != null) {
-            newDoc.android.config.spellerPackageKey = targets.android.spellerPackageKey
-        }
-        if (targets.android.spellerPath != null) {
-            newDoc.android.config.spellerPath = targets.android.spellerPath
-        }
+        reportSpeller("android", targets.android)
         if (targets.android.styles != null) {
             const { shift, backspace } = targets.android.styles.phone.actions
             // TODO: handle tablet
@@ -113,14 +118,9 @@ if (modes.ios != null) {
         }, {})
     }
 
-    if (targets.ios != null && targets.ios.spellerPackageKey != null) {
-        newDoc.iOS.config.spellerPackageKey = targets.ios.spellerPackageKey
+    if (targets.ios != null) {
+        reportSpeller("iOS", targets.ios)
     }
-
-    if (targets.ios != null && targets.ios.spellerPath != null) {
-        newDoc.iOS.config.spellerPath = targets.ios.spellerPath
-    }
-
 
     if (modes["ipad-9in"] != null) {
         newDoc.iOS["iPad-9in"].layers = modes["ipad-9in"]

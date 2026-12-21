@@ -405,7 +405,7 @@ UTS #35 Part 7; `docs/spec/{layout,bundle,kbdl}.md`.
 
 ## Targets
 
-> [spec:kbdgen:def:ldml.yaml.targets]
+> [spec:kbdgen:def:ldml.yaml.targets+1]
 > `targets` holds a layout's own platform configuration. In v3 this was
 > `<platform>.config`.
 >
@@ -413,7 +413,7 @@ UTS #35 Part 7; `docs/spec/{layout,bundle,kbdl}.md`.
 > |---|---|---|
 > | `windows` | `locale`, `id`, `shiftLock` (bool), `lrmRlm` (bool), `keyNames` (an entry name of `kbdl.key-names` → name) | `kbdl.metadata.bundle`, model `windows` |
 > | `chromeOS` | `locale`, `xkbLayout` | ChromeOS manifest |
-> | `iOS`, `android` | `spellerPackageKey`, `spellerPath` | speller packaging |
+> | `iOS`, `android` | `proofingPackage` | the proofing bundle to install (`layout.proofing`) |
 >
 > An unknown `keyNames` entry name is an error. These fields reach XML as
 > `kbdgen:windows`, `kbdgen:windowsKeyName` and `kbdgen:target`.

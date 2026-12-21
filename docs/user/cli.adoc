@@ -141,8 +141,7 @@ sorted. Runs no build step.
 Store Connect through fastlane.
 
 |`android build`
-|Runs `clone`, downloads the divvunspell and pahkat libraries from their
-GitHub releases into the app, then runs `generate`.
+|Runs `clone`, then `generate`.
 
 |`android clone`
 |Clones giellakbd-android into `OUT/repo`. An existing `OUT/repo` is reused.

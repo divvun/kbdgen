@@ -1008,8 +1008,7 @@ directly; macOS has no <code>BuildSteps</code>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>android build</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CloneGiellaKbd</code>, <code>DownloadDependencies</code>, <code>GenerateAndroid</code>
-(<code>AndroidBuild</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CloneGiellaKbd</code>, <code>GenerateAndroid</code> (<code>AndroidBuild</code>)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ios build</code></p></td>
@@ -3193,8 +3192,8 @@ canonicalises the output directory, then runs:</p>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>android build</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AndroidBuild::build_full</code>: <code>CloneGiellaKbd</code>, <code>DownloadDependencies</code>,
-<code>GenerateAndroid</code>, in order, stopping at the first error</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AndroidBuild::build_full</code>: <code>CloneGiellaKbd</code>, then <code>GenerateAndroid</code>,
+stopping at the first error</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>android clone</code></p></td>
@@ -3225,18 +3224,13 @@ The checkout is <code>{out}/repo</code> (<code>REPOSITORY_FOLDER</code>), and mo
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>mod.rs</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AndroidBuild</code>, the step list, and <code>DownloadDependencies</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AndroidBuild</code> and its step list.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>clone_giellakbd.rs</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Runs <code>git clone <a href="https://github.com/divvun/giellakbd-android" class="bare">https://github.com/divvun/giellakbd-android</a> repo</code> in
 <code>{out}</code>. A failed clone is not an error when <code>{out}/repo</code> is already a
 directory: later steps use that checkout as it is.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>dependencies.rs</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Fetches the native libraries (below) and unpacks them with <code>tar -xzf</code>
-into <code>app/src/main</code>, where the archives' <code>jniLibs/&lt;abi&gt;/</code> land.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>generate_android.rs</code></p></td>
@@ -3248,7 +3242,9 @@ the Gradle build.</p></td>
 <div class="paragraph">
 <p>The layout model is in <code>src/bundle/layout/</code>: <code>AndroidTarget</code> (<code>config</code>,
 <code>primary</code>, <code>tablet-600</code>), <code>AndroidPlatform</code>, <code>AndroidConfig</code> and
-<code>android::AndroidKbdLayer</code> (<code>default</code>, <code>shift</code>). <code>longpress</code> and
+<code>android::AndroidKbdLayer</code> (<code>default</code>, <code>shift</code>). <code>config</code> holds a
+<code>proofing::ProofingPackage</code>, which checks the package&#8217;s name and derives the
+bundle&#8217;s path from it (<code>layout.proofing</code>). <code>longpress</code> and
 <code>transforms</code> are top-level fields of <code>Layout</code>. <code>targets/android.yaml</code> is
 <code>bundle::target::Android</code>.</p>
 </div>
@@ -3257,28 +3253,15 @@ the Gradle build.</p></td>
 <h3 id="_toolchain">Toolchain</h3>
 <div class="paragraph">
 <p>Each external tool is started with <code>std::process::Command</code> and its output
-captured; a non-zero exit becomes an error carrying the command&#8217;s stderr.</p>
+captured; a non-zero exit becomes an error carrying the command&#8217;s stderr.
+kbdgen downloads no libraries itself: the app&#8217;s Gradle build declares every
+dependency, native ones included, and its <code>minSdk</code> and ABIs
+(<code>android.dependencies</code>).</p>
 </div>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
 <p><strong>git</strong> - the clone, above.</p>
-</li>
-<li>
-<p><strong>GitHub REST API</strong> - <code>dependencies.rs</code> sends an unauthenticated
-<code>GET https://api.github.com/repos/{org}/{repo}/releases?per_page=100</code>
-(<code>User-Agent: kbdgen-rust-client</code>) with <code>reqwest</code>, skips drafts and
-prereleases, and takes the first asset whose name contains the filter,
-case-insensitively, from the newest release that has one. It walks the
-releases rather than asking for <code>latest</code> because these repositories cut
-several release trains, and the newest release may not carry the asset.
-For <code>divvun/divvunspell</code> the filter is <code>android-jnilibs</code>; for
-<code>divvun/pahkat</code> it is <code>android</code>. In a run on 2026-11-17 they matched
-<code>libdivvunspell-android-jniLibs-v1.0.0-beta.6.tgz</code> and
-<code>libpahkat-android-v2.3.1.tgz</code>.</p>
-</li>
-<li>
-<p><strong>tar</strong> - <code>tar -xzf &lt;download&gt; -C app/src/main</code>.</p>
 </li>
 <li>
 <p><strong>ImageMagick</strong> - only when the bundle has <code>resources/android/icon.png</code>:
@@ -3342,7 +3325,8 @@ lowercase, <code>(</code> and <code>)</code> dropped, anything outside <code>[a-
 </li>
 <li>
 <p>Writes <code>assets/layouts/{tag}.json</code> (<code>assets_layout</code>): the transforms and
-the speller with <code>android.config</code>, else <code>{"transforms": {}, "speller": null}</code>.</p>
+the package and path of <code>android.config.proofingPackage</code> as <code>proofing</code>,
+which is <code>null</code> without one.</p>
 </li>
 <li>
 <p>Writes the rows and row keys of <code>primary</code> to <code>res/xml</code> and of

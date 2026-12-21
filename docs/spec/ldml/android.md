@@ -7,9 +7,9 @@ These rules specify the adapter that work will add.
 The Android target writes static resources into a clone of
 `giellakbd-android` (`docs/spec/android.md`): per layout, the rows and row
 keys XML for phone and tablet, and `assets/layouts/{tag}.json` with the
-dead-key table and speller. For a v4 layout, these are derived from the
-`android` host document of its compiled layout (`ldml.model.layout`) by the
-adapter below. The app does not run the engine yet (`ldml.crate.ffi` is
+dead-key table and proofing package. For a v4 layout, these are derived
+from the `android` host document of its compiled layout
+(`ldml.model.layout`) by the adapter below. The app does not run the engine yet (`ldml.crate.ffi` is
 deferred), so whatever the static resources cannot express is lost on
 Android until it does.
 
@@ -24,9 +24,9 @@ template for an adapter; the AOSP LatinIME `KeySpecParser` and
 
 ## Input
 
-> [spec:kbdgen:def:ldml.android.input]
+> [spec:kbdgen:def:ldml.android.input+1]
 > An *Android layout input* has the layout's tag, its `displayNames`, an
-> optional speller `{path, package_url}`, a dead-key table (dead key →
+> optional proofing package `{package, path}`, a dead-key table (dead key →
 > ordered `{next: output}`), a `preserve_case` flag, and a *phone* and an
 > optional *tablet* sheet. A sheet has a `default` and an optional `shift`
 > layer, each a list of rows. A row is a list of cells. A cell is
@@ -146,13 +146,9 @@ template for an adapter; the AOSP LatinIME `KeySpecParser` and
 > the same dead identity are fatal, as in `ldml.kbdl.values`. Dead keys no
 > android cell reaches are absent; v3 wrote every top-level transform.
 
-> [spec:kbdgen:req:ldml.android.speller]
-> `targets.android.spellerPath` and `spellerPackageKey` MUST give the
-> input's speller: absent both, the speller is `null`; a `spellerPackageKey`
-> without `spellerPath`, or one that is not a URL, is fatal. Divergence:
-> the dead-key table is written whether or not a speller is configured.
-> v3 wrote `{}` without `android.config`, which left `deadKey` keys typing
-> nothing (`android.transforms`).
+> [spec:kbdgen:req:ldml.android.proofing]
+> `targets.android.proofingPackage` MUST give the input's proofing package
+> and its bundle path (`layout.proofing`); without it, `proofing` is `null`.
 
 ## Reporting
 
@@ -183,15 +179,15 @@ template for an adapter; the AOSP LatinIME `KeySpecParser` and
 
 ## Target integration
 
-> [spec:kbdgen:req:ldml.android.target]
+> [spec:kbdgen:req:ldml.android.target+1]
 > `target android` MUST build each v4 layout through the adapter and each
 > v3 layout as before, in bundle layout order, into one writer run.
 > Everything outside the input follows `docs/spec/android.md` unchanged:
 > the clone, dependencies, `method.xml`, `spellchecker.xml`, strings,
 > icons and Gradle. For a v4 layout the tag and `displayNames` come from
-> the compiled layout. Where `android.*` panics (no `en` display name, a
-> bad speller URL), the v4 path fails with an error naming the layout. This
-> replaces the `android` clause of `ldml.yaml.coexistence`.
+> the compiled layout. A layout without an `en` display name fails with an
+> error naming it, as in `android.layout-xml.name`. This replaces the
+> `android` clause of `ldml.yaml.coexistence`.
 
 ## Tests
 
@@ -209,17 +205,17 @@ template for an adapter; the AOSP LatinIME `KeySpecParser` and
 > `assets/layouts` files MUST equal checked-in golden files byte for byte.
 > The adapter's warnings and classification are part of the golden.
 
-> [spec:kbdgen:req:ldml.android.test.differential]
+> [spec:kbdgen:req:ldml.android.test.differential+1]
 > For each v3 fixture with an `android` section, migrated in memory, the
 > writer's files from the v3 input and from the adapter's input MUST be
 > byte-identical, except for differences each explained by one of:
 > a reported defect (M03, M10, M14, M16, M17); an automatic display
 > (`ldml.yaml.displays.auto`); `ldml.android.key-spec` escaping; a
-> dropped role (`ldml.android.cells`); the `" "` entry or entry order of
-> the dead-key table; or `ldml.android.speller`'s divergence. Unexplained
-> differences fail the test, as in `ldml.migrate.equivalence`. The
-> fixtures are `vro` and a synthetic v3 layout with dead keys on both
-> sheets, number-row long press, `lut` and a speller.
+> dropped role (`ldml.android.cells`); or the `" "` entry or entry order of
+> the dead-key table. Unexplained differences fail the test, as in
+> `ldml.migrate.equivalence`. The fixtures are `vro` and a synthetic v3
+> layout with dead keys on both sheets, number-row long press, `lut` and a
+> proofing package.
 
 ## Open questions
 

@@ -762,11 +762,11 @@ fn lowering_is_deterministic_export_form() {
     }
 }
 
-// [spec:kbdgen:def:ldml.yaml.targets/test]
+// [spec:kbdgen:def:ldml.yaml.targets+1/test]
 #[test]
 fn targets_reach_the_model() {
     let yaml = sme(&format!(
-        "targets: {{windows: {{locale: se-Latn, shiftLock: true, keyNames: {{Caps Lock: Stuorrabustávat}}}}, iOS: {{spellerPath: x.zhfst}}}}\n{}",
+        "targets: {{windows: {{locale: se-Latn, shiftLock: true, keyNames: {{Caps Lock: Stuorrabustávat}}}}, iOS: {{proofingPackage: main/proofing-se}}}}\n{}",
         hardware(&[("none", QWERTY)])
     ));
     let resolved = kbd_ldml::resolve(&document("sme", &yaml, Host::Windows)).unwrap();
@@ -783,7 +783,7 @@ fn targets_reach_the_model() {
         targets,
         [
             ("windows", "locale", "se-Latn"),
-            ("iOS", "spellerPath", "x.zhfst")
+            ("iOS", "proofingPackage", "main/proofing-se")
         ]
     );
 }

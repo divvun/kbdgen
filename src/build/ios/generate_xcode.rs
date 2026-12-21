@@ -18,7 +18,12 @@ use crate::{
             xcode_structures::*,
         },
     },
-    bundle::{KbdgenBundle, layout::IOsTarget, project::Project, target::iOS},
+    bundle::{
+        KbdgenBundle,
+        layout::{IOsTarget, proofing::ProofingPackage},
+        project::Project,
+        target::iOS,
+    },
 };
 
 const REPOSITORY: &str = "repo";
@@ -51,7 +56,7 @@ fn write_plist<T: serde::Serialize>(path: &Path, value: &T) -> Result<()> {
     plist::to_file_xml(path, value).with_context(|| format!("write {}", path.display()))
 }
 
-// [spec:kbdgen:req:xcode.targets.keyboard-plist+2]
+// [spec:kbdgen:req:xcode.targets.keyboard-plist+3]
 fn keyboard_plist(
     template: &KeyboardInfoPlist,
     target: &iOS,
@@ -63,14 +68,9 @@ fn keyboard_plist(
 ) -> Result<KeyboardInfoPlist> {
     let mut plist = template.clone();
 
-    let speller = &ios_layout.config;
-    if let (Some(key), Some(path)) = (&speller.speller_package_key, &speller.speller_path) {
-        plist.divvun_speller_package_key = Some(key.clone());
-        plist.divvun_speller_path = Some(path.clone());
-    } else {
-        plist.divvun_speller_package_key = None;
-        plist.divvun_speller_path = None;
-    }
+    let proofing = ios_layout.config.proofing_package.as_ref();
+    plist.divvun_proofing_package = proofing.map(ProofingPackage::id);
+    plist.divvun_proofing_path = proofing.map(ProofingPackage::bundle_path);
 
     if let Some(email) = contact_email {
         plist.divvun_contact_email = email;
@@ -370,8 +370,8 @@ mod tests {
 
     fn template(queries_schemes: &[&str]) -> KeyboardInfoPlist {
         serde_json::from_value(serde_json::json!({
-            "DivvunSpellerPath": "template.bhfst",
-            "DivvunSpellerPackageKey": "template",
+            "DivvunProofingPackage": "main/proofing-template",
+            "DivvunProofingPath": "template.drb",
             "DivvunContactEmail": "template@example.com",
             "CFBundleDevelopmentRegion": "en",
             "CFBundleDisplayName": "Template",
@@ -408,11 +408,10 @@ mod tests {
         .unwrap()
     }
 
-    fn ios_layout(speller_package_key: Option<&str>) -> IOsTarget {
+    fn ios_layout(proofing_package: Option<&str>) -> IOsTarget {
         IOsTarget {
             config: IOsConfig {
-                speller_package_key: speller_package_key.map(str::to_string),
-                speller_path: Some("se.bhfst".to_string()),
+                proofing_package: proofing_package.map(|id| id.to_string().try_into().unwrap()),
             },
             primary: None,
             i_pad_9in: None,
@@ -421,7 +420,7 @@ mod tests {
         }
     }
 
-    // [spec:kbdgen:req:xcode.targets.keyboard-plist+2/test]
+    // [spec:kbdgen:req:xcode.targets.keyboard-plist+3/test]
     #[test]
     fn keyboard_plist_fills_in_the_layout() {
         let se: LanguageTag = "se".parse().unwrap();
@@ -429,7 +428,7 @@ mod tests {
         let plist = keyboard_plist(
             &template(&["template"]),
             &target(),
-            &ios_layout(Some("se")),
+            &ios_layout(Some("main/proofing-se")),
             3,
             &se,
             "Northern Sami",
@@ -437,8 +436,14 @@ mod tests {
         )
         .unwrap();
 
-        assert_eq!(plist.divvun_speller_package_key.as_deref(), Some("se"));
-        assert_eq!(plist.divvun_speller_path.as_deref(), Some("se.bhfst"));
+        assert_eq!(
+            plist.divvun_proofing_package.as_deref(),
+            Some("main/proofing-se")
+        );
+        assert_eq!(
+            plist.divvun_proofing_path.as_deref(),
+            Some("share/divvun/proofing/se.drb")
+        );
         assert_eq!(plist.divvun_contact_email, "se@example.com");
         assert_eq!(plist.cf_bundle_display_name, "Northern Sami");
         assert_eq!(plist.cf_bundle_short_version_string, "2.1");
@@ -464,12 +469,12 @@ mod tests {
             None,
         )
         .unwrap();
-        assert_eq!(unchanged.divvun_speller_package_key, None);
-        assert_eq!(unchanged.divvun_speller_path, None);
+        assert_eq!(unchanged.divvun_proofing_package, None);
+        assert_eq!(unchanged.divvun_proofing_path, None);
         assert_eq!(unchanged.divvun_contact_email, "template@example.com");
     }
 
-    // [spec:kbdgen:req:xcode.targets.keyboard-plist+2/test]
+    // [spec:kbdgen:req:xcode.targets.keyboard-plist+3/test]
     #[test]
     fn keyboard_plist_needs_a_queries_scheme_to_replace() {
         let se: LanguageTag = "se".parse().unwrap();

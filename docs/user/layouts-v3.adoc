@@ -113,17 +113,17 @@ from a layer name to a string of keys.
 |`iOS`
 |`primary` (iPhone), `iPad-9in`, `iPad-12in`, each optional
 |`default`, `shift`, `caps`, `alt`, `alt+shift`, `symbols-1`, `symbols-2`
-|`config` (`spellerPackageKey`, `spellerPath`), `deadKeys`
+|`config` (`proofingPackage`), `deadKeys`
 
 |`android`
 |`primary` (phone) and `tablet-600`, both required
 |`default`, `shift`
-|`config` (`spellerPackageKey`, `spellerPath`)
+|`config` (`proofingPackage`)
 |===
 
 A layer name not in the list is an error. On Windows and ChromeOS, `alt` is
 AltGr; on macOS it is Option. The `config` fields mean what the same fields
-of format 4's `targets` mean (<<layouts-targets>>).
+of format 4's `targets` mean (<<layouts-targets>>, <<layouts-proofing>>).
 
 [[layouts-v3-desktop]]
 ==== Desktop layers
@@ -207,8 +207,7 @@ written `+\s{…}+`, with an optional width after a colon, in key widths:
 ----
 iOS:
   config:
-    spellerPackageKey: https://pahkat.uit.no/main/packages/speller-sme?platform=mobile
-    spellerPath: se.bhfst
+    proofingPackage: main/proofing-se
   primary:
     layers:
       default: |
@@ -229,8 +228,7 @@ iOS:
         \s{shiftSymbols} \s{spacer:0.25} . , ? ! ' \s{spacer:0.25} \s{backspace}
 android:
   config:
-    spellerPackageKey: https://pahkat.uit.no/main/packages/speller-sme?platform=mobile
-    spellerPath: se.bhfst
+    proofingPackage: main/proofing-se
   primary:
     layers:
       default: |

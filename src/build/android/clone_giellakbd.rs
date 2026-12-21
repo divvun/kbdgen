@@ -11,7 +11,7 @@ const REPOSITORY_URL: &str = "https://github.com/divvun/giellakbd-android";
 
 pub struct CloneGiellaKbd;
 
-// [spec:kbdgen:req:android.dependencies+1]
+// [spec:kbdgen:req:android.dependencies+2]
 #[async_trait(?Send)]
 impl BuildStep for CloneGiellaKbd {
     async fn build(&self, _bundle: &KbdgenBundle, output_path: &Path) -> Result<()> {
@@ -48,7 +48,7 @@ mod tests {
     use super::*;
     use crate::bundle::{fixture, read_kbdgen_bundle};
 
-    // [spec:kbdgen:req:android.dependencies+1/test]
+    // [spec:kbdgen:req:android.dependencies+2/test]
     #[tokio::test]
     async fn a_failed_clone_over_an_existing_checkout_reuses_it() {
         let root = tempfile::tempdir().unwrap();

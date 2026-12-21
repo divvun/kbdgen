@@ -1174,10 +1174,10 @@ children (
 
                     {
                         id targets.android.toolchain
-                        title "giellakbd clone and android-jnilibs download"
+                        title "Clone of giellakbd-android"
                         kind @feat
                         implements {
-                            main ([spec:kbdgen:req:android.dependencies] [spec:kbdgen:req:android.dependencies.jnilibs])
+                            main ([spec:kbdgen:req:android.dependencies])
                         }
                         deps (input.bundle)
                     }
@@ -1619,6 +1619,24 @@ children (
                         author "brendan@necessary.nu"
                         kind @decision
                         text "Operator 2026-11-18: priority pinned to 2 so the Linux target is built next, ahead of the P3 backlog (ldml.port.ios, quality.clippy, the Android/iOS/macOS golden tests)."
+                    }
+                )
+            }
+
+            {
+                id targets.proofing
+                title "Mobile layouts name a proofing package instead of a speller, and the apps bring their own native libraries"
+                kind @feat
+                implements {
+                    main ([spec:kbdgen:def:layout.proofing] [spec:kbdgen:req:layout.proofing.speller-keys])
+                }
+                deps (input.layout targets.android.toolchain targets.ios.xcode)
+                log (
+                    {
+                        at 2026-12-21T22:03:14.836933Z
+                        author "brendan@necessary.nu"
+                        kind @status
+                        text "Todo → Doing (nplan start)"
                     }
                 )
             }
@@ -2124,7 +2142,6 @@ children (
                                 [spec:kbdgen:req:ldml.android.classify]
                                 [spec:kbdgen:req:ldml.android.dropped]
                                 [spec:kbdgen:req:ldml.android.preserve-case]
-                                [spec:kbdgen:req:ldml.android.speller]
                                 [spec:kbdgen:req:ldml.android.target]
                                 [spec:kbdgen:req:ldml.android.test.differential]
                                 [spec:kbdgen:req:ldml.android.test.golden]
@@ -2137,6 +2154,7 @@ children (
                                 [spec:kbdgen:sem:ldml.android.sizes]
                                 [spec:kbdgen:sem:ldml.android.widths]
                                 [spec:kbdgen:syn:ldml.android.key-spec]
+                                [spec:kbdgen:req:ldml.android.proofing]
                             )
                         }
                         deps (ldml.spec-errata ldml.yaml-v4)

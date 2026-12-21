@@ -2,9 +2,8 @@
 kbdgen builds an Android keyboard app from
 https://github.com/divvun/giellakbd-android[giellakbd-android], a keyboard
 app based on the Android Open Source Project keyboard. `kbdgen target
-android build` clones the app, downloads its native libraries, writes a
-keyboard into it for every layout with an `android` section, and runs
-Gradle to build a release APK. One app holds all of the bundle's Android
+android build` clones the app, writes a keyboard into it for every layout
+with an `android` section, and runs Gradle to build a release APK. One app holds all of the bundle's Android
 layouts.
 
 [source,sh]
@@ -13,10 +12,10 @@ kbdgen target -b sme.kbdgen -o android-out android build
 ----
 
 === Prerequisites
-* `git` and `tar` on `PATH`.
-* Network access to GitHub: the build clones the app and asks the GitHub
-  API, without authentication, for the native libraries' latest releases.
-  GitHub limits how often an address may do that.
+* `git` on `PATH`.
+* Network access: the build clones the app from GitHub, and Gradle downloads
+  the app's dependencies, native libraries included, from the repositories
+  the app's build names.
 * The Android SDK, found through `ANDROID_HOME` or `sdk.dir` in
   `repo/local.properties`, and a JDK that the app's
   Gradle build accepts; giellakbd-android asks for JDK 17 or newer. Gradle
@@ -33,8 +32,8 @@ the example above.
 |Command |What it does
 
 |`android build`
-|Clones the app as `clone` does, downloads the native libraries, then
-generates as `generate` does. Use this.
+|Clones the app as `clone` does, then generates as `generate` does. Use
+this.
 
 |`android clone`
 |Clones `https://github.com/divvun/giellakbd-android` into
@@ -47,16 +46,11 @@ at <output>/repo`.
 `<output>/repo` and, when there is a `targets/android.yaml`, writes
 `app/local.gradle` and runs Gradle. It needs a
 checkout from an earlier `build` or `clone`, and can run on it again as
-often as needed (see <<android-building-again>>); it does not download the
-native libraries.
+often as needed (see <<android-building-again>>).
 |===
 
-The download step, which only `build` runs, takes `libdivvunspell` from the
-newest release of https://github.com/divvun/divvunspell/releases[divvunspell]
-that has an `android-jnilibs` asset, and `libpahkat_client` from the newest
-release of https://github.com/divvun/pahkat/releases[pahkat] that has an
-`android` asset, skipping drafts and prereleases. Both are unpacked into
-`repo/app/src/main`, where their libraries land in `jniLibs/<abi>/`.
+The app's Gradle build decides the Android versions and processors the app
+runs on; kbdgen does not change them.
 
 === Target configuration
 `targets/android.yaml` configures the app and its signing:
@@ -185,8 +179,7 @@ displayNames:
   nb: Nordsamisk
 android:
   config:
-    spellerPackageKey: https://pahkat.uit.no/main/packages/speller-sme?platform=mobile
-    spellerPath: se.bhfst
+    proofingPackage: main/proofing-se
   primary:
     layers:
       default: |
@@ -258,8 +251,7 @@ naming the layout, platform, layer and line.
 ==== Dead keys
 Every key whose output is a top-level entry of the layout's `transforms` is
 a dead key, on every layer. What it composes is written to the app, in
-`assets/layouts/<tag>.json`, only when the layout has an `android.config`
-section; without one, its keys are still dead but compose nothing.
+`assets/layouts/<tag>.json`:
 
 [source,json]
 ----
@@ -269,9 +261,9 @@ section; without one, its keys are still dead but compose nothing.
       "a": "á"
     }
   },
-  "speller": {
-    "path": "se.bhfst",
-    "package_url": "https://pahkat.uit.no/main/packages/speller-sme?platform=mobile"
+  "proofing": {
+    "package": "main/proofing-se",
+    "path": "share/divvun/proofing/se.drb"
   }
 }
 ----
@@ -280,14 +272,12 @@ Android supports one level of transforms: a dead key followed by one key. A
 deeper transform, in any layout of the bundle, stops the build (see
 <<android-limits>>).
 
-==== Speller
-`android.config` names the layout's speller, which the app downloads with
-Pahkat:
-
-* `spellerPath` - the speller file the keyboard uses, such as `se.bhfst`;
-  required in `config`
-* `spellerPackageKey` - the URL of the speller's package; optional, but it
-  must be a valid URL
+==== Spelling
+`android.config.proofingPackage` names the proofing package the app installs
+with Pahkat and spells with (<<layouts-proofing>>). kbdgen writes the package
+and the path of the bundle in it to `assets/layouts/<tag>.json` as
+`proofing`, shown above. `proofing` is `null` in a layout without a
+`proofingPackage`, whose keyboard has no spelling.
 
 [[android-icon]]
 === Icon
@@ -330,9 +320,8 @@ English) and `en` and `nb` in `project.yaml` `locales`:
 ?? app/src/main/res/xml/rows_northernxsami.xml
 ----
 
-`app/src/main/assets/` holds `layouts/se.json`. The native libraries in
-`app/src/main/jniLibs` and `app/local.gradle` are ignored by git, so they
-are not listed.
+`app/src/main/assets/` holds `layouts/se.json`. `app/local.gradle` is ignored
+by git, so it is not listed.
 
 Gradle leaves the APK in `repo/app/build/outputs/apk/release/`; without a
 keystore it is `app-release-unsigned.apk`. Android installs only signed
@@ -347,8 +336,8 @@ first: kbdgen replaces what it wrote the last time instead of adding to it.
 Generating any number of times with one bundle leaves the checkout exactly
 as generating once does, so `git status` lists the files above and
 `git diff` shows the same changes. `android build` keeps the existing
-checkout and downloads the native libraries again; `android generate` is
-quicker when only the bundle changed.
+checkout as it is, so it does not bring in changes to the app; use an empty
+output directory for those.
 
 The checkout follows the bundle:
 
@@ -408,11 +397,11 @@ Errors, which stop the build:
 |`<tag>: displayNames has no 'en' entry`
 |See <<android-names>>.
 
-|`<tag>: android.config has no spellerPath`
-|A `config` section needs `spellerPath`.
+|`+…/<tag>.yaml: android.config.spellerPath: write `proofingPackage: main/proofing-<tag>` in place of …+`
+|The layout names a speller the old way; see <<layouts-proofing>>.
 
-|`<tag>: android.config.spellerPackageKey <value> is not a valid URL`
-|Fix the URL.
+|`+android.config.proofingPackage: "<value>" is not a proofing package; …+`
+|Write `main/proofing-<tag>`.
 
 |`<tag>: android.<platform>.layers.<layer>, line <n>: the longpress entry for <key> is empty`
 |Give the key at least one long-press key, or remove its entry.
@@ -420,13 +409,6 @@ Errors, which stop the build:
 |`open <output>/repo/app/src/main/res/xml/method.xml`
 |`android generate` ran without a checkout; run `android build` or
 `android clone` first.
-
-|`list the releases of divvun/divvunspell`, followed by the HTTP error
-|The GitHub API refused the request, usually because of its rate limit.
-Wait and run `android build` again.
-
-|`no android-jnilibs asset found in any release for divvun/divvunspell`
-|No published release has the native libraries.
 
 |`+`convert` could not be started; install ImageMagick and make sure `convert` is on PATH+`
 |See <<android-icon>>.

@@ -7,6 +7,7 @@ use android::AndroidKbdLayer;
 use chrome::ChromeOsKbdLayer;
 use ios::IOsKbdLayer;
 use macos::MacOsKbdLayer;
+use proofing::ProofingPackage;
 use windows::WindowsKbdLayer;
 
 use crate::util::split_keys;
@@ -15,6 +16,7 @@ pub mod android;
 pub mod chrome;
 pub mod ios;
 pub mod macos;
+pub mod proofing;
 pub mod windows;
 
 // [spec:kbdgen:def:layout.transforms+1]
@@ -65,7 +67,7 @@ impl Layout {
     }
 }
 
-// [spec:kbdgen:req:layout.schema.targets]
+// [spec:kbdgen:req:layout.schema.targets+1]
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct WindowsTarget {
@@ -80,7 +82,7 @@ pub struct WindowsPrimaryPlatform {
     pub layers: IndexMap<WindowsKbdLayer, String>,
 }
 
-// [spec:kbdgen:req:layout.schema.targets]
+// [spec:kbdgen:req:layout.schema.targets+1]
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ChromeOsTarget {
@@ -95,7 +97,7 @@ pub struct ChromeOsPrimaryPlatform {
     pub layers: IndexMap<ChromeOsKbdLayer, String>,
 }
 
-// [spec:kbdgen:req:layout.schema.targets]
+// [spec:kbdgen:req:layout.schema.targets+1]
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct MacOsTarget {
@@ -111,7 +113,7 @@ pub struct MacOsPrimaryPlatform {
     pub layers: IndexMap<MacOsKbdLayer, String>,
 }
 
-// [spec:kbdgen:req:layout.schema.targets]
+// [spec:kbdgen:req:layout.schema.targets+1]
 #[derive(Debug, Serialize, Deserialize)]
 pub struct IOsTarget {
     #[serde(default)]
@@ -130,7 +132,7 @@ pub struct IOsPlatform {
     pub layers: IndexMap<IOsKbdLayer, String>,
 }
 
-// [spec:kbdgen:req:layout.schema.targets]
+// [spec:kbdgen:req:layout.schema.targets+1]
 #[derive(Debug, Serialize, Deserialize)]
 pub struct AndroidTarget {
     pub config: Option<AndroidConfig>,
@@ -210,19 +212,19 @@ pub struct ChromeConfig {
 #[derive(Debug, Default, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct IOsConfig {
-    pub speller_package_key: Option<String>,
-    pub speller_path: Option<String>,
+    pub proofing_package: Option<ProofingPackage>,
 }
 
 #[derive(Debug, Default, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AndroidConfig {
-    pub speller_package_key: Option<String>,
-    pub speller_path: Option<String>,
+    pub proofing_package: Option<ProofingPackage>,
 }
 
 #[cfg(test)]
 mod tests {
+    use anyhow::ensure;
+
     use super::*;
     use crate::bundle::{Error, KbdgenBundle, fixture, read_kbdgen_bundle};
 
@@ -362,7 +364,7 @@ mod tests {
         assert_yaml_error("keyNames:\n  space: true\n  return: Enter\n");
     }
 
-    // [spec:kbdgen:req:layout.schema.targets/test]
+    // [spec:kbdgen:req:layout.schema.targets+1/test]
     #[test]
     fn empty_blocks_read_as_empty() {
         let layout = layout(
@@ -370,7 +372,7 @@ mod tests {
         );
 
         let i_os = layout.i_os.unwrap();
-        assert!(i_os.config.speller_path.is_none());
+        assert!(i_os.config.proofing_package.is_none());
         assert!(i_os.dead_keys.unwrap()[&ios::IOsKbdLayer::Default].is_empty());
         let mac_os = layout.mac_os.unwrap();
         assert!(mac_os.primary.layers.is_empty() && mac_os.space.is_empty());
@@ -438,7 +440,7 @@ mod tests {
         assert_eq!(leaf(&branch(&transforms["\\u{B4}"])["a"]), "\\u{E1}");
     }
 
-    // [spec:kbdgen:req:layout.schema.targets/test]
+    // [spec:kbdgen:req:layout.schema.targets+1/test]
     #[test]
     fn target_layers_keep_yaml_order() {
         let layout = layout(
@@ -475,7 +477,7 @@ mod tests {
         let i_os = layout.i_os.unwrap();
         assert!(i_os.primary.is_none());
         assert!(i_os.i_pad_12in.is_none());
-        assert!(i_os.config.speller_path.is_none());
+        assert!(i_os.config.proofing_package.is_none());
         let ipad: Vec<String> = i_os.i_pad_9in.unwrap().layers.into_values().collect();
         assert_eq!(ipad, ["s", "d"]);
 
@@ -484,7 +486,129 @@ mod tests {
         assert_eq!(android.tablet_600.layers.len(), 1);
     }
 
-    // [spec:kbdgen:req:layout.schema.targets/test]
+    fn touch_config(section: &str, config: &str) -> String {
+        format!(
+            "{section}:\n  config:\n{config}  primary:\n    layers:\n      default: a\n  tablet-600:\n    layers:\n      default: a\n"
+        )
+    }
+
+    // [spec:kbdgen:def:layout.proofing/test]
+    // [spec:kbdgen:req:layout.schema.targets+1/test]
+    #[test]
+    fn ios_and_android_each_name_a_proofing_package() -> anyhow::Result<()> {
+        struct Packages {
+            ios: Option<ProofingPackage>,
+            android: Option<ProofingPackage>,
+            commented_out: Option<ProofingPackage>,
+        }
+        fn read() -> Packages {
+            let ios = touch_config("iOS", "    proofingPackage: main/proofing-se\n");
+            let android = touch_config("android", "    proofingPackage: main/proofing-smj\n");
+            let both = layout(&(ios + &android));
+            let commented_out = layout(&touch_config("iOS", "#    spellerPath: se.bhfst\n"));
+
+            let package_of = |ios: Option<IOsTarget>| ios.unwrap().config.proofing_package;
+            let android: AndroidTarget = both.android.unwrap();
+            Packages {
+                ios: package_of(both.i_os),
+                android: android.config.unwrap().proofing_package,
+                commented_out: package_of(commented_out.i_os),
+            }
+        }
+        fn check(
+            Packages {
+                ios,
+                android,
+                commented_out,
+            }: Packages,
+        ) -> anyhow::Result<()> {
+            let ios = ios.map(String::from);
+            ensure!(ios.as_deref() == Some("main/proofing-se"), "{ios:?}");
+            let android = android.map(String::from);
+            ensure!(
+                android.as_deref() == Some("main/proofing-smj"),
+                "{android:?}"
+            );
+            ensure!(commented_out.is_none(), "{commented_out:?}");
+            Ok(())
+        }
+        check(read())
+    }
+
+    // [spec:kbdgen:def:layout.proofing/test]
+    #[test]
+    fn other_proofing_package_values_fail_loading() -> anyhow::Result<()> {
+        fn errors() -> Vec<String> {
+            ["iOS", "android"]
+                .map(|section| {
+                    match load(&touch_config(
+                        section,
+                        "    proofingPackage: main/proofing-SE\n",
+                    )) {
+                        Err(Error::Yaml(path, error)) if path.ends_with("layouts/se.yaml") => {
+                            error.to_string()
+                        }
+                        other => panic!("{section}: expected a YAML error, got {other:?}"),
+                    }
+                })
+                .into()
+        }
+        fn check(errors: Vec<String>) -> anyhow::Result<()> {
+            let expected = ["iOS", "android"].map(|section| {
+                format!(
+                    "{section}.config.proofingPackage: \"main/proofing-SE\" is not a proofing package; write main/proofing-<tag>, such as main/proofing-se"
+                )
+            });
+            ensure!(errors == expected, "{errors:#?}");
+            Ok(())
+        }
+        check(errors())
+    }
+
+    // [spec:kbdgen:req:layout.proofing.speller-keys/test]
+    #[test]
+    fn speller_keys_fail_and_say_what_to_write() -> anyhow::Result<()> {
+        fn errors() -> Vec<String> {
+            [
+                ("iOS", "spellerPackageKey: https://example.com/speller-sme"),
+                ("iOS", "spellerPath:"),
+                (
+                    "android",
+                    "spellerPackageKey: https://example.com/speller-sme",
+                ),
+                ("android", "spellerPath: se.bhfst"),
+            ]
+            .map(|(section, line)| {
+                let config = format!("    {line}\n    proofingPackage: main/proofing-se\n");
+                match load(&touch_config(section, &config)) {
+                    Err(error @ Error::SpellerKey { .. }) => error.to_string(),
+                    other => panic!("{section}, {line}: expected SpellerKey, got {other:?}"),
+                }
+            })
+            .into()
+        }
+        fn check(errors: Vec<String>) -> anyhow::Result<()> {
+            let keys = [
+                "iOS.config.spellerPackageKey",
+                "iOS.config.spellerPath",
+                "android.config.spellerPackageKey",
+                "android.config.spellerPath",
+            ];
+            ensure!(errors.len() == keys.len(), "{errors:#?}");
+            for (error, key) in errors.iter().zip(keys) {
+                ensure!(
+                    error.ends_with(&format!(
+                        "layouts/se.yaml: {key}: write `proofingPackage: main/proofing-<tag>` in place of spellerPackageKey and spellerPath, with the tag of the language's proofing package, such as main/proofing-se for North Sámi"
+                    )),
+                    "{error}"
+                );
+            }
+            Ok(())
+        }
+        check(errors())
+    }
+
+    // [spec:kbdgen:req:layout.schema.targets+1/test]
     #[test]
     fn unknown_layer_names_are_errors() {
         for section in [
@@ -498,7 +622,7 @@ mod tests {
         }
     }
 
-    // [spec:kbdgen:req:layout.schema.targets/test]
+    // [spec:kbdgen:req:layout.schema.targets+1/test]
     #[test]
     fn required_platforms_must_be_present() {
         for section in [

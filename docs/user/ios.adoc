@@ -54,8 +54,7 @@ displayNames:
   en: Northern Sami
 iOS:
   config:
-    spellerPackageKey: https://pahkat.uit.no/main/packages/speller-sme?platform=mobile
-    spellerPath: se.bhfst
+    proofingPackage: main/proofing-se
   primary:
     layers:
       default: |
@@ -135,12 +134,23 @@ the app receives the six characters `+\u00AD+` instead.
   composition whose value is itself a mapping makes kbdgen abort. A
   top-level transform that is a string is passed as empty, with a warning.
 
-==== Speller and contact email
+==== Spelling and contact email
 
-When `iOS.config` has both `spellerPackageKey` and `spellerPath`, they are
-written to the keyboard's `Info.plist` as `DivvunSpellerPackageKey` (the
-speller package) and `DivvunSpellerPath` (the speller file in it). With
-either missing, both keys are left out, and the keyboard has no speller.
+`iOS.config.proofingPackage` names the proofing package the app installs with
+Pahkat and spells with (<<layouts-proofing>>). kbdgen writes it to the
+keyboard's `Info.plist` as `DivvunProofingPackage`, with the path of the
+bundle in it as `DivvunProofingPath`:
+
+[source,xml]
+----
+<key>DivvunProofingPackage</key>
+<string>main/proofing-se</string>
+<key>DivvunProofingPath</key>
+<string>share/divvun/proofing/se.drb</string>
+----
+
+Without a `proofingPackage` both keys are left out, and the keyboard has no
+spelling.
 
 The keyboard's contact email is the `email` of `projects/<tag>.yaml`, which
 `kbdgen fetch` writes for layouts fetched from other bundles. Layouts
@@ -429,7 +439,7 @@ The start of the entry for `se` (abridged):
 
 Each keyboard's `Keyboard/<folder>/Info.plist` is the template's
 `Keyboard/Info.plist` with the layout's English display name, the target's
-version and build, the speller, the contact email, the language tag as the
+version and build, the proofing package, the contact email, the language tag as the
 primary language, and the keyboard's position in
 `KeyboardDefinitions.json`.
 
@@ -441,6 +451,9 @@ primary language, and the keyboard's position in
 
 |`+layout sme is a v4 layout (`format: 4`); the ios target cannot build v4 layouts yet+`
 |iOS only builds v3 layouts.
+
+|`+…/<tag>.yaml: iOS.config.spellerPath: write `proofingPackage: main/proofing-<tag>` in place of …+`
+|The layout names a speller the old way; see <<layouts-proofing>>.
 
 |`Some iOS layouts are incomplete: …`
 |Add the listed `keyNames` or `displayNames.en`.

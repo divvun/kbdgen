@@ -17,6 +17,7 @@ use super::error::{At, Result, YamlProblem};
 use super::node::{Fields, boolean, entries, flag_text, list, number_text, string};
 use super::text::{Strings, Syntax, check_escapes, hex_name, output, plain};
 use super::tokens::{Token, candidates, width};
+use crate::bundle::layout::proofing::{ProofingPackage, SPELLER_KEY_FIX, SPELLER_KEYS};
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Info4 {
@@ -651,8 +652,8 @@ fn ldml_ref(value: &Value, at: &At, dir: &Path) -> Result<LdmlRef> {
 const TARGET_FIELDS: [(&str, &[&str]); 4] = [
     ("windows", &["locale", "id"]),
     ("chromeOS", &["locale", "xkbLayout"]),
-    ("iOS", &["spellerPackageKey", "spellerPath"]),
-    ("android", &["spellerPackageKey", "spellerPath"]),
+    ("iOS", &["proofingPackage"]),
+    ("android", &["proofingPackage"]),
 ];
 
 /// The `targets.windows` keyboard options and the LDML file's element
@@ -663,7 +664,21 @@ const WINDOWS_OPTIONS: [(&str, &str); 3] = [
     ("keyNames", "kbdgen:windowsKeyName elements"),
 ];
 
-// [spec:kbdgen:def:ldml.yaml.targets]
+// [spec:kbdgen:def:layout.proofing]
+// [spec:kbdgen:req:layout.proofing.speller-keys]
+/// Checks the proofing package of a `targets.iOS` or `targets.android`
+/// that has one, and refuses the speller keys it replaces.
+fn proofing(target: &mut Fields) -> Result<()> {
+    if let Some((_, at)) = SPELLER_KEYS.iter().find_map(|key| target.take(key)) {
+        return Err(at.error(SPELLER_KEY_FIX));
+    }
+    if let Some((value, at)) = target.take("proofingPackage") {
+        ProofingPackage::try_from(string(value, &at)?.to_string()).map_err(|e| at.error(e))?;
+    }
+    Ok(())
+}
+
+// [spec:kbdgen:def:ldml.yaml.targets+1]
 // [spec:kbdgen:req:ldml.yaml.ldml-ref+3]
 /// `targets`: each host's fields, the `windows` flags, and `keyNames`
 /// entries, each naming an entry of `kbdl.key-names`. A layout with
@@ -676,6 +691,9 @@ fn targets(value: &Value, at: &At, with_ldml: bool) -> Result<Targets4> {
             continue;
         };
         let mut t = Fields::new(v, &a)?;
+        if matches!(host, "iOS" | "android") {
+            proofing(&mut t)?;
+        }
         for name in names {
             if let Some(value) = optional_string(&mut t, name)? {
                 out.entries.push(Target {
