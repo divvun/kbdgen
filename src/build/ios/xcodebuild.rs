@@ -25,20 +25,26 @@ const FASTLANE_JOBS: usize = 12;
 
 pub struct BuildXcarchive;
 
-fn xcodebuild_archive(
-    repository_path: &Path,
-    archive_path: &Path,
-    code_sign_id: &str,
-    team_id: &str,
-) -> Result<()> {
+/// What `xcodebuild` builds: the workspace, which `pod install` writes, or
+/// the project itself when the app takes every dependency as a Swift
+/// package.
+// [spec:kbdgen:req:ios.build-chain+5]
+fn build_container(repository_path: &Path) -> [&'static str; 2] {
+    if repository_path.join("GiellaKeyboard.xcworkspace").exists() {
+        ["-workspace", "GiellaKeyboard.xcworkspace"]
+    } else {
+        ["-project", "GiellaKeyboard.xcodeproj"]
+    }
+}
+
+fn xcodebuild_archive(repository_path: &Path, archive_path: &Path, team_id: &str) -> Result<()> {
     tracing::info!("Archiving {}", archive_path.display());
     let mut xcodebuild = Command::new("xcodebuild")
         .current_dir(repository_path)
         .args(["archive", "-archivePath"])
         .arg(archive_path)
+        .args(build_container(repository_path))
         .args([
-            "-workspace",
-            "GiellaKeyboard.xcworkspace",
             "-configuration",
             "Release",
             "-scheme",
@@ -48,7 +54,6 @@ fn xcodebuild_archive(
         ])
         .arg("-jobs")
         .arg(num_cpus::get().to_string())
-        .arg(format!("CODE_SIGN_IDENTITY={code_sign_id}"))
         .arg(format!("DEVELOPMENT_TEAM={team_id}"))
         .stdout(Stdio::piped())
         .spawn()
@@ -100,7 +105,7 @@ fn xcodebuild_export_ipa(
     Ok(())
 }
 
-// [spec:kbdgen:req:ios.build-chain+4]
+// [spec:kbdgen:req:ios.build-chain+5]
 #[async_trait(?Send)]
 impl BuildStep for BuildXcarchive {
     async fn build(&self, bundle: &KbdgenBundle, output_path: &Path) -> Result<()> {
@@ -109,17 +114,13 @@ impl BuildStep for BuildXcarchive {
             .team_id
             .as_deref()
             .context("targets/ios.yaml has no teamId")?;
-        let code_sign_id = target
-            .code_sign_id
-            .as_deref()
-            .context("targets/ios.yaml has no codeSignId")?;
         let repository_path = output_path.join(REPOSITORY);
 
         let archive_path = output_path.join(format!("{}.xcarchive", target.package_id));
         let ipa_path = output_path.join("ipa");
         let plist_path = repository_path.join("opts.plist");
 
-        xcodebuild_archive(&repository_path, &archive_path, code_sign_id, team_id)?;
+        xcodebuild_archive(&repository_path, &archive_path, team_id)?;
         xcodebuild_export_ipa(&repository_path, &archive_path, &ipa_path, &plist_path)
     }
 }
@@ -194,11 +195,34 @@ async fn load_provisioning_profile(
     plist::from_bytes(&output.stdout).with_context(|| format!("parse {profile}"))
 }
 
-// [spec:kbdgen:req:ios.build-chain+4]
+/// Signs `target_name` with `code_sign_id` and `profile`. The identity has
+/// to be set here, on each target: as an `xcodebuild` argument it would also
+/// apply to the targets of Swift packages, which are signed automatically,
+/// and Xcode refuses to archive a package's resource bundle given both.
+// [spec:kbdgen:req:ios.build-chain+5]
+fn set_signing(
+    pbxproj: &mut Pbxproj,
+    target_name: &str,
+    code_sign_id: &str,
+    profile: &ProvisioningProfile,
+) -> Result<()> {
+    for (key, value) in [
+        ("CODE_SIGN_IDENTITY", code_sign_id),
+        ("CODE_SIGN_IDENTITY[sdk=iphoneos*]", code_sign_id),
+        ("PROVISIONING_PROFILE", &profile.uuid),
+        ("PROVISIONING_PROFILE_SPECIFIER", &profile.name),
+    ] {
+        pbxproj.set_build_setting(target_name, key, value)?;
+    }
+    Ok(())
+}
+
+// [spec:kbdgen:req:ios.build-chain+5]
 async fn embed_profiles(
     bundle: &KbdgenBundle,
     target: &iOS,
     team_id: &str,
+    code_sign_id: &str,
     repository_path: &Path,
 ) -> Result<()> {
     let pbxproj_path = repository_path.join("GiellaKeyboard.xcodeproj/project.pbxproj");
@@ -219,8 +243,7 @@ async fn embed_profiles(
         let profile = load_provisioning_profile(repository_path, &id).await?;
         tracing::debug!("Using profile {} ({}) for {id}", profile.name, profile.uuid);
 
-        pbxproj.set_build_setting(target_name, "PROVISIONING_PROFILE", &profile.uuid)?;
-        pbxproj.set_build_setting(target_name, "PROVISIONING_PROFILE_SPECIFIER", &profile.name)?;
+        set_signing(&mut pbxproj, target_name, code_sign_id, &profile)?;
         plist.provisioning_profiles.insert(id, profile.uuid);
     }
 
@@ -232,7 +255,7 @@ async fn embed_profiles(
     plist::to_file_xml(&opts_path, &plist).with_context(|| format!("write {}", opts_path.display()))
 }
 
-// [spec:kbdgen:req:ios.build-chain+4]
+// [spec:kbdgen:req:ios.build-chain+5]
 #[async_trait(?Send)]
 impl BuildStep for FastlaneProvisioning {
     async fn build(&self, bundle: &KbdgenBundle, output_path: &Path) -> Result<()> {
@@ -245,6 +268,10 @@ impl BuildStep for FastlaneProvisioning {
             .team_id
             .as_deref()
             .context("targets/ios.yaml has no teamId")?;
+        let code_sign_id = target
+            .code_sign_id
+            .as_deref()
+            .context("targets/ios.yaml has no codeSignId")?;
         let repository_path = output_path.join(REPOSITORY);
         let ids = bundle.all_pkg_ids()?;
 
@@ -263,11 +290,11 @@ impl BuildStep for FastlaneProvisioning {
         download_profiles(&repository_path, &env, &ids, team_id, api_key_path).await?;
 
         tracing::info!("Downloaded all signing certificates and provisioning profiles");
-        embed_profiles(bundle, target, team_id, &repository_path).await
+        embed_profiles(bundle, target, team_id, code_sign_id, &repository_path).await
     }
 }
 
-// [spec:kbdgen:req:ios.build-chain+4]
+// [spec:kbdgen:req:ios.build-chain+5]
 async fn download_profiles(
     repository_path: &Path,
     env: &HashMap<&'static str, String>,
@@ -332,7 +359,10 @@ async fn download_profiles(
 mod tests {
     use std::{fs, os::unix::fs::PermissionsExt};
 
+    use anyhow::ensure;
+
     use super::*;
+    use crate::build::ios::pbxproj::Object;
 
     fn fake_fastlane() -> (tempfile::TempDir, HashMap<&'static str, String>) {
         let dir = tempfile::Builder::new()
@@ -372,7 +402,113 @@ esac
         (dir, env)
     }
 
-    // [spec:kbdgen:req:ios.build-chain+4/test]
+    // [spec:kbdgen:req:ios.build-chain+5/test]
+    #[test]
+    fn the_project_is_archived_without_a_workspace() -> Result<()> {
+        struct Containers {
+            without_workspace: [&'static str; 2],
+            with_workspace: [&'static str; 2],
+        }
+        fn choose() -> Containers {
+            let repository = tempfile::tempdir().unwrap();
+            let without_workspace = build_container(repository.path());
+            fs::create_dir(repository.path().join("GiellaKeyboard.xcworkspace")).unwrap();
+            Containers {
+                without_workspace,
+                with_workspace: build_container(repository.path()),
+            }
+        }
+        fn check(
+            Containers {
+                without_workspace,
+                with_workspace,
+            }: Containers,
+        ) -> Result<()> {
+            ensure!(
+                without_workspace == ["-project", "GiellaKeyboard.xcodeproj"],
+                "{without_workspace:?}"
+            );
+            ensure!(
+                with_workspace == ["-workspace", "GiellaKeyboard.xcworkspace"],
+                "{with_workspace:?}"
+            );
+            Ok(())
+        }
+        check(choose())
+    }
+
+    // [spec:kbdgen:req:ios.build-chain+5/test]
+    #[test]
+    fn signing_is_set_on_the_target() -> Result<()> {
+        fn signed_settings() -> Vec<(String, String)> {
+            let mut pbxproj: Pbxproj = serde_json::from_value(serde_json::json!({
+                "archiveVersion": "1",
+                "objectVersion": "54",
+                "classes": {},
+                "rootObject": "P",
+                "objects": {
+                    "T": {
+                        "isa": "PBXNativeTarget",
+                        "name": "se",
+                        "productName": "Keyboard",
+                        "buildConfigurationList": "L",
+                        "buildPhases": [],
+                        "buildRules": [],
+                        "dependencies": [],
+                    },
+                    "L": {
+                        "isa": "XCConfigurationList",
+                        "buildConfigurations": ["C"],
+                        "defaultConfigurationIsVisible": "0",
+                        "defaultConfigurationName": "Release",
+                    },
+                    "C": {
+                        "isa": "XCBuildConfiguration",
+                        "name": "Release",
+                        "buildSettings": {
+                            "CODE_SIGN_IDENTITY": "Apple Development",
+                            "CODE_SIGN_IDENTITY[sdk=iphoneos*]": "iPhone Developer",
+                            "CODE_SIGN_STYLE": "Manual",
+                        },
+                    },
+                },
+            }))
+            .unwrap();
+            let profile = ProvisioningProfile {
+                uuid: "0-1".to_string(),
+                name: "match AppStore se".to_string(),
+            };
+            set_signing(&mut pbxproj, "se", "Apple Distribution: X", &profile).unwrap();
+            pbxproj
+                .objects
+                .into_values()
+                .find_map(|object| match object {
+                    Object::BuildConfiguration(configuration) => Some(configuration.build_settings),
+                    _ => None,
+                })
+                .unwrap()
+                .into_iter()
+                .map(|(key, value)| (key, value.as_str().unwrap().to_string()))
+                .collect()
+        }
+        fn check(settings: Vec<(String, String)>) -> Result<()> {
+            let expected = [
+                ("CODE_SIGN_IDENTITY", "Apple Distribution: X"),
+                ("CODE_SIGN_IDENTITY[sdk=iphoneos*]", "Apple Distribution: X"),
+                ("CODE_SIGN_STYLE", "Manual"),
+                ("PROVISIONING_PROFILE", "0-1"),
+                ("PROVISIONING_PROFILE_SPECIFIER", "match AppStore se"),
+            ];
+            ensure!(
+                settings == expected.map(|(key, value)| (key.into(), value.into())),
+                "{settings:?}"
+            );
+            Ok(())
+        }
+        check(signed_settings())
+    }
+
+    // [spec:kbdgen:req:ios.build-chain+5/test]
     #[tokio::test]
     async fn match_fetches_all_ids_once_before_profile_downloads() {
         let (dir, env) = fake_fastlane();
@@ -404,7 +540,7 @@ esac
         }
     }
 
-    // [spec:kbdgen:req:ios.build-chain+4/test]
+    // [spec:kbdgen:req:ios.build-chain+5/test]
     #[tokio::test]
     async fn failed_match_reports_both_streams_and_starts_no_profile_downloads() {
         let (dir, mut env) = fake_fastlane();
@@ -431,7 +567,7 @@ esac
         }
     }
 
-    // [spec:kbdgen:req:ios.build-chain+4/test]
+    // [spec:kbdgen:req:ios.build-chain+5/test]
     #[tokio::test]
     async fn failed_profile_download_fails_provisioning() {
         let (dir, mut env) = fake_fastlane();

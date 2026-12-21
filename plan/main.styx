@@ -1143,6 +1143,36 @@ children (
                             }
                         )
                     }
+
+                    {
+                        id targets.ios.swift-packages
+                        title "Archive an app whose dependencies are Swift packages: signing identity per target, pods only with a Podfile"
+                        kind @feat
+                        deps (targets.ios.toolchain targets.ios.provisioning)
+                        sealed true
+                        log (
+                            {
+                                at 2026-12-21T22:15:52.722963Z
+                                author "brendan@necessary.nu"
+                                kind @status
+                                text "Todo → Doing (nplan start)"
+                            }
+
+                            {
+                                at 2026-12-21T22:16:04.100751Z
+                                author "brendan@necessary.nu"
+                                kind @note
+                                text "Checked on 2026-12-21 with Xcode 27.3 and stub fastlane and security commands. With CODE_SIGN_IDENTITY as an xcodebuild argument, archiving the template with DeviceKit 5.7.0 as a Swift package fails with \"DeviceKit_DeviceKit has conflicting provisioning settings\"; with it set on each target, only the stub provisioning profiles are refused. The same holds for the current CocoaPods template, whose pod install still runs. A signed archive and export with real profiles has not been run."
+                            }
+
+                            {
+                                at 2026-12-21T22:16:04.458498Z
+                                author "brendan@necessary.nu"
+                                kind @status
+                                text "Doing → Done (nplan complete)"
+                            }
+                        )
+                    }
                 )
             }
 

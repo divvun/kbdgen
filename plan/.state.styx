@@ -1,6 +1,6 @@
 schema_version 8
 
-last_sync_at 2026-12-21T22:03:27.166486Z
+last_sync_at 2026-12-21T22:20:30.667631Z
 
 rule_versions (
     {id kbdgen:def:android.layout-xml, version 0}
@@ -109,7 +109,7 @@ rule_versions (
     {id kbdgen:req:chromeos.icons, version 1}
     {id kbdgen:req:chromeos.locales, version 0}
     {id kbdgen:req:chromeos.manifest, version 2}
-    {id kbdgen:req:ios.build-chain, version 4}
+    {id kbdgen:req:ios.build-chain, version 5}
     {id kbdgen:req:ios.build-chain.init, version 2}
     {id kbdgen:req:ios.layouts, version 0}
     {id kbdgen:req:ios.pkg-ids, version 1}
@@ -449,6 +449,7 @@ derived_priorities (
     {id targets.ios.pbxproj, priority 0, derived_at 2026-10-05T12:48:15.670259Z}
     {id targets.ios.pbxproj-gaps, priority 3, derived_at 2026-10-05T12:48:15.670259Z}
     {id targets.ios.provisioning, priority 3, derived_at 2026-12-01T16:08:40.136696Z}
+    {id targets.ios.swift-packages, priority 8, derived_at 2026-12-21T22:20:30.667631Z}
     {id targets.ios.test-golden, priority 3, derived_at 2026-10-05T12:48:15.670259Z}
     {id targets.ios.toolchain, priority 3, derived_at 2026-10-05T12:48:15.670259Z}
     {id targets.ios.xcode, priority 2, derived_at 2026-10-05T12:48:15.670259Z}
@@ -534,6 +535,7 @@ assertions (
     {id targets.android.icon-resize, kind @complete, author "brendan@necessary.nu", at 2026-11-18T12:36:10.912603Z}
     {id targets.linux.osk.gnome-spike, kind @complete, author "brendan@necessary.nu", at 2026-11-18T14:56:01.546971Z}
     {id targets.ios.provisioning, kind @complete, author "brendan@necessary.nu", at 2026-12-01T16:08:40.0828Z}
+    {id targets.ios.swift-packages, kind @complete, author "brendan@necessary.nu", at 2026-12-21T22:16:04.458498Z}
 )
 
 impl_evidence (
@@ -596,7 +598,7 @@ impl_evidence (
         {id kbdgen:def:keys.iso-order, version 1}
         {id kbdgen:req:keys.iso-order.desktop-layers, version 2}
         {id kbdgen:def:layout.schema, version 1}
-        {id kbdgen:req:layout.schema.targets, version 0}
+        {id kbdgen:req:layout.schema.targets, version 1}
         {id kbdgen:def:layout.transforms, version 1}
         {id kbdgen:req:layout.transforms.dead-key-entries, version 1}
     )}
@@ -611,7 +613,7 @@ impl_evidence (
     ), rule_versions_seen (
         {id kbdgen:req:ldml.kbdl.windows-inputs, version 1}
         {id kbdgen:def:ldml.yaml.native, version 0}
-        {id kbdgen:def:ldml.yaml.targets, version 0}
+        {id kbdgen:def:ldml.yaml.targets, version 1}
     )}
     {id ldml.conformance, covered_rules (
         kbdgen:req:ldml.cli.test
@@ -1211,20 +1213,20 @@ impl_evidence (
         {id kbdgen:def:pbxproj.serialize.fields, version 2}
     )}
     {id targets.ios.toolchain, covered_rules (
+        kbdgen:def:ios.pkg-ids.all
         kbdgen:req:ios.build-chain
         kbdgen:req:ios.build-chain.init
         kbdgen:req:ios.pkg-ids
-        kbdgen:def:ios.pkg-ids.all
     ), covered_claims (
+        {impl_name main, rule kbdgen:def:ios.pkg-ids.all}
         {impl_name main, rule kbdgen:req:ios.build-chain}
         {impl_name main, rule kbdgen:req:ios.build-chain.init}
         {impl_name main, rule kbdgen:req:ios.pkg-ids}
-        {impl_name main, rule kbdgen:def:ios.pkg-ids.all}
     ), rule_versions_seen (
-        {id kbdgen:req:ios.build-chain, version 4}
+        {id kbdgen:def:ios.pkg-ids.all, version 1}
+        {id kbdgen:req:ios.build-chain, version 5}
         {id kbdgen:req:ios.build-chain.init, version 2}
         {id kbdgen:req:ios.pkg-ids, version 1}
-        {id kbdgen:def:ios.pkg-ids.all, version 1}
     )}
     {id targets.ios.xcode, covered_rules (
         kbdgen:req:xcode.localization

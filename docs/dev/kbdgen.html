@@ -3052,28 +3052,47 @@ repo</code> in the output directory. It fails when <code>repo</code> exists.</p>
 icons, and the next step fails.</p>
 </li>
 <li>
-<p><code>FastlaneProvisioning</code>: requires <code>appStoreKeyJson</code> and <code>teamId</code>. For
+<p><code>FastlaneProvisioning</code>: requires <code>appStoreKeyJson</code>, <code>teamId</code> and
+<code>codeSignId</code>. For
 every id of <code>all_pkg_ids</code> it spawns <code>fastlane match appstore</code> and
 <code>fastlane sigh</code> (writing <code>&lt;id&gt;.mobileprovision</code>) as independent tokio
 tasks, at most 12 running at once (a <code>Semaphore</code>), all in <code>repo</code>, and
 awaits them in spawn order. <code>embed_profiles</code> then decodes each profile with
-<code>security cms -D -i</code>, sets <code>PROVISIONING_PROFILE</code> and
-<code>PROVISIONING_PROFILE_SPECIFIER</code> on its target (re-reading and rewriting
-the project), and writes <code>repo/opts.plist</code> for the export.</p>
+<code>security cms -D -i</code>, and <code>set_signing</code> sets <code>PROVISIONING_PROFILE</code>,
+<code>PROVISIONING_PROFILE_SPECIFIER</code> and the signing identity on its target
+(re-reading and rewriting the project), before <code>repo/opts.plist</code> is written
+for the export.</p>
 </li>
 <li>
-<p><code>PodInstall</code>: <code>pod install --repo-update --project-directory=&lt;repo&gt;</code>.</p>
+<p><code>PodInstall</code>: <code>pod install --repo-update --project-directory=&lt;repo&gt;</code>, or
+nothing when the template has no <code>Podfile</code>.</p>
 </li>
 <li>
-<p><code>BuildXcarchive</code>: requires <code>teamId</code> and <code>codeSignId</code>. <code>xcodebuild archive</code>
-with the workspace <code>GiellaKeyboard.xcworkspace</code>, scheme <code>HostingApp</code>,
-configuration <code>Release</code>, destination <code>generic/platform=iOS</code>, one job per
-CPU, and <code>CODE_SIGN_IDENTITY</code>/<code>DEVELOPMENT_TEAM</code> overrides; its stdout is
-piped into <code>xcbeautify</code>. Then <code>xcodebuild -exportArchive</code> into <code>&lt;out&gt;/ipa</code>
+<p><code>BuildXcarchive</code>: requires <code>teamId</code>. <code>xcodebuild archive</code> with the
+workspace <code>GiellaKeyboard.xcworkspace</code> or, when there is none, the project
+(<code>build_container</code>), scheme <code>HostingApp</code>, configuration <code>Release</code>,
+destination <code>generic/platform=iOS</code>, one job per CPU, and a
+<code>DEVELOPMENT_TEAM</code> override; its stdout is piped into <code>xcbeautify</code>. Then <code>xcodebuild -exportArchive</code> into <code>&lt;out&gt;/ipa</code>
 with <code>repo/opts.plist</code>. <code>pod</code>, <code>xcbeautify</code> and the export write to
 kbdgen&#8217;s stderr, so its stdout holds only results.</p>
 </li>
 </ol>
+</div>
+<div class="paragraph">
+<p>The signing identity is a setting of each target rather than an override,
+because an override also reaches the targets of Swift packages. Those are
+signed automatically, and Xcode refuses an explicit identity on a package
+that has a resource bundle: <code>DeviceKit_DeviceKit has conflicting provisioning
+settings</code>.</p>
+</div>
+<div class="paragraph">
+<p>The project model has remote Swift package references and their products
+(<code>pbxproj.model</code>), so the template can link packages into any target;
+<code>duplicate_target</code> gives every keyboard the package products of <code>Keyboard</code>.
+It has neither local package references nor the Xcode 16 project format
+(<code>objectVersion</code> 77, with its synchronized folders), so a template using
+either fails when it is read. A build configuration&#8217;s <code>.xcconfig</code> is dropped
+(<code>pbxproj.serialize.fields</code>), so settings belong in the project itself.</p>
 </div>
 <div class="paragraph">
 <p><code>fastlane_env</code> passes the target&#8217;s credentials to every fastlane run as

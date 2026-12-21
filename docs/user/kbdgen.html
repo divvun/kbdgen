@@ -6137,13 +6137,15 @@ Store Connect.</p>
 <p>macOS with Xcode (<code>xcodebuild</code>). <code>plutil</code> and <code>security</code> ship with macOS.</p>
 </li>
 <li>
-<p><code>git</code>, CocoaPods (<code>pod</code>), fastlane (<code>brew install fastlane</code>), <code>xcbeautify</code>
+<p><code>git</code>, fastlane (<code>brew install fastlane</code>), <code>xcbeautify</code>
 (<code>brew install xcbeautify</code>) and ImageMagick&#8217;s <code>convert</code>
-(<code>brew install imagemagick</code>).</p>
+(<code>brew install imagemagick</code>), and CocoaPods (<code>pod</code>) when the template has a
+<code>Podfile</code>.</p>
 </li>
 <li>
-<p>Network access: the build clones the template from GitHub, and
-<code>pod install --repo-update</code> updates the CocoaPods spec repository.</p>
+<p>Network access: the build clones the template from GitHub, Xcode downloads
+the template&#8217;s Swift packages, and <code>pod install --repo-update</code> updates the
+CocoaPods spec repository.</p>
 </li>
 <li>
 <p>An Apple developer team and App Store Connect access:</p>
@@ -6411,7 +6413,8 @@ and archiving fail without it.</p></td>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>codeSignId</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">for <code>build</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The code signing identity for <code>xcodebuild archive</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The code signing identity of the app and every keyboard. Swift packages
+are left to Xcode&#8217;s automatic signing.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>appStoreKeyJson</code></p></td>
@@ -6595,11 +6598,13 @@ appstore</code> and <code>fastlane sigh</code>, at most twelve at a time, then r
 each provisioning profile in the Xcode project and in <code>repo/opts.plist</code>.</p>
 </li>
 <li>
-<p><strong>Pods</strong>: <code>pod install --repo-update</code> in <code>repo</code>.</p>
+<p><strong>Pods</strong>: <code>pod install --repo-update</code> in <code>repo</code>, when the template has a
+<code>Podfile</code>.</p>
 </li>
 <li>
 <p><strong>Archive</strong>: <code>xcodebuild archive</code> of scheme <code>HostingApp</code> (Release, any iOS
-device) into <code>&lt;packageId&gt;.xcarchive</code>, its log shown through
+device), in the workspace <code>pod install</code> writes or, without pods, in the
+project, into <code>&lt;packageId&gt;.xcarchive</code>, its log shown through
 <code>xcbeautify</code>, then <code>xcodebuild -exportArchive</code> into <code>ipa</code>.</p>
 </li>
 </ol>
@@ -6708,7 +6713,8 @@ no.uit.giella.keyboards.Sami.northern-sami-keyboard</pre>
 </div>
 </div>
 <div class="paragraph">
-<p><code>pod install</code> then adds the CocoaPods workspace that <code>xcodebuild</code> builds.</p>
+<p>When the template has a <code>Podfile</code>, <code>pod install</code> then adds the CocoaPods
+workspace that <code>xcodebuild</code> builds.</p>
 </div>
 <div class="paragraph">
 <p><code>KeyboardDefinitions.json</code> has one entry per layout, in the app&#8217;s order.

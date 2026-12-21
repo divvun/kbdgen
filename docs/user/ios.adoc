@@ -19,11 +19,13 @@ Error: layout sme is a v4 layout (`format: 4`); the ios target cannot build v4 l
 `ios print-pkg-ids` only needs `kbdgen`. `ios build` and `ios init` need:
 
 * macOS with Xcode (`xcodebuild`). `plutil` and `security` ship with macOS.
-* `git`, CocoaPods (`pod`), fastlane (`brew install fastlane`), `xcbeautify`
+* `git`, fastlane (`brew install fastlane`), `xcbeautify`
   (`brew install xcbeautify`) and ImageMagick's `convert`
-  (`brew install imagemagick`).
-* Network access: the build clones the template from GitHub, and
-  `pod install --repo-update` updates the CocoaPods spec repository.
+  (`brew install imagemagick`), and CocoaPods (`pod`) when the template has a
+  `Podfile`.
+* Network access: the build clones the template from GitHub, Xcode downloads
+  the template's Swift packages, and `pod install --repo-update` updates the
+  CocoaPods spec repository.
 * An Apple developer team and App Store Connect access:
 ** for `build`, an App Store Connect API key file and a fastlane match
    repository holding the team's certificates;
@@ -206,7 +208,8 @@ and archiving fail without it.
 
 |`codeSignId`
 |for `build`
-|The code signing identity for `xcodebuild archive`.
+|The code signing identity of the app and every keyboard. Swift packages
+are left to Xcode's automatic signing.
 
 |`appStoreKeyJson`
 |for `build`
@@ -317,9 +320,11 @@ Runs these steps, stopping at the first that fails:
 . *Provisioning*: for every bundle identifier, runs `fastlane match
   appstore` and `fastlane sigh`, at most twelve at a time, then records
   each provisioning profile in the Xcode project and in `repo/opts.plist`.
-. *Pods*: `pod install --repo-update` in `repo`.
+. *Pods*: `pod install --repo-update` in `repo`, when the template has a
+  `Podfile`.
 . *Archive*: `xcodebuild archive` of scheme `HostingApp` (Release, any iOS
-  device) into `<packageId>.xcarchive`, its log shown through
+  device), in the workspace `pod install` writes or, without pods, in the
+  project, into `<packageId>.xcarchive`, its log shown through
   `xcbeautify`, then `xcodebuild -exportArchive` into `ipa`.
 
 The output of `pod` and `xcodebuild` goes to the terminal; when one fails,
@@ -388,7 +393,8 @@ repo/
 └── <id>.mobileprovision                       one per bundle identifier
 ....
 
-`pod install` then adds the CocoaPods workspace that `xcodebuild` builds.
+When the template has a `Podfile`, `pod install` then adds the CocoaPods
+workspace that `xcodebuild` builds.
 
 `KeyboardDefinitions.json` has one entry per layout, in the app's order.
 The start of the entry for `se` (abridged):

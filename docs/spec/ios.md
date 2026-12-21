@@ -78,33 +78,39 @@ signing material with fastlane, and archives the app with `xcodebuild`.
 
 ## Build chain
 
-> [spec:kbdgen:req:ios.build-chain+4]
+> [spec:kbdgen:req:ios.build-chain+5]
 > `ios build` MUST run, per `[spec:kbdgen:sem:pipeline.steps]`: `git clone
 > https://github.com/divvun/giellakbd-ios.git repo` in `<out>`;
 > `ios.keyboard-json`; Xcode generation (`xcode.targets`); provisioning;
 > `pod install --repo-update --project-directory=<out>/repo` (the refresh
-> lets a stale spec index resolve the locked versions); and `xcodebuild
-> archive` (workspace `GiellaKeyboard.xcworkspace`, scheme `HostingApp`,
-> Release, to `<out>/<packageId>.xcarchive`, piped through `xcbeautify`)
-> followed by `xcodebuild -exportArchive` to `<out>/ipa` with
-> `repo/opts.plist`. A command that cannot be started or exits non-zero MUST
-> fail the step with an error naming it: `git`, `fastlane` and `security`
-> run captured, and the error quotes separately labelled tails of both
-> stdout and stderr, omitting empty streams; `pod`, `xcodebuild` and
-> `xcbeautify` stream their output to kbdgen's stderr, never its stdout, and
-> the error points to it. Provisioning requires `teamId` and
-> `appStoreKeyJson`, and archiving `teamId` and `codeSignId`; a missing one
-> is an error. Provisioning first runs one `fastlane match appstore` with
-> every id of `ios.pkg-ids.all` in a comma-separated `--app_identifier`.
-> Only after Match succeeds does it run `fastlane sigh` for every id,
-> writing `<id>.mobileprovision`, with at most 12 running concurrently.
-> The profile tasks are awaited in id order, failing with the first failure;
-> a failed Match run starts no profile downloads.
+> lets a stale spec index resolve the locked versions), skipped when
+> `<out>/repo` has no `Podfile`; and `xcodebuild archive` (scheme
+> `HostingApp`, Release, `DEVELOPMENT_TEAM=<teamId>`, to
+> `<out>/<packageId>.xcarchive`, piped through `xcbeautify`) followed by
+> `xcodebuild -exportArchive` to `<out>/ipa` with `repo/opts.plist`. The
+> archive is of the workspace `GiellaKeyboard.xcworkspace`, or of the project
+> `GiellaKeyboard.xcodeproj` when `<out>/repo` has no such workspace. A
+> command that cannot be started or exits non-zero MUST fail the step with an
+> error naming it: `git`, `fastlane` and `security` run captured, and the
+> error quotes separately labelled tails of both stdout and stderr, omitting
+> empty streams; `pod`, `xcodebuild` and `xcbeautify` stream their output to
+> kbdgen's stderr, never its stdout, and the error points to it. Provisioning
+> requires `teamId`, `codeSignId` and `appStoreKeyJson`, and archiving
+> `teamId`; a missing one is an error. Provisioning first runs one `fastlane
+> match appstore` with every id of `ios.pkg-ids.all` in a comma-separated
+> `--app_identifier`. Only after Match succeeds does it run `fastlane sigh`
+> for every id, writing `<id>.mobileprovision`, with at most 12 running
+> concurrently. The profile tasks are awaited in id order, failing with the
+> first failure; a failed Match run starts no profile downloads.
 > Each profile, decoded by `security cms -D -i <id>.mobileprovision`, then
 > sets its UUID and name as `PROVISIONING_PROFILE`/
-> `PROVISIONING_PROFILE_SPECIFIER` on target `HostingApp` (base id) or the
-> id's last segment, and `repo/opts.plist` records `{teamID, method:
-> app-store, provisioningProfiles: {id: UUID}}`.
+> `PROVISIONING_PROFILE_SPECIFIER`, and `codeSignId` as `CODE_SIGN_IDENTITY`
+> and `CODE_SIGN_IDENTITY[sdk=iphoneos*]`, on target `HostingApp` (base id) or
+> the id's last segment, and `repo/opts.plist` records `{teamID, method:
+> app-store, provisioningProfiles: {id: UUID}}`. The identity MUST NOT be an
+> argument of `xcodebuild`: it would then also apply to the targets of Swift
+> packages, which are signed automatically, and Xcode refuses to archive a
+> package whose resource bundle has both.
 
 > [spec:kbdgen:req:ios.build-chain.init+2]
 > `ios init` MUST run in `<out>`, with the target's fastlane environment:
