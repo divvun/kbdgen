@@ -2,6 +2,8 @@ use std::fmt;
 
 use serde::{Deserialize, Serialize};
 
+use crate::bundle::target::ProofingChannel;
+
 #[derive(Debug)]
 pub struct XcodeHostingInfoStrings {
     pub cf_bundle_name: String,
@@ -41,13 +43,15 @@ pub struct KeyboardInfoPlistExtension {
     pub ns_extension_principal_class: String,
 }
 
-// [spec:kbdgen:req:xcode.targets.keyboard-plist+4]
+// [spec:kbdgen:req:xcode.targets.keyboard-plist+5]
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct KeyboardInfoPlist {
     #[serde(rename = "DivvunProofingPackage")]
     pub divvun_proofing_package: Option<String>,
     #[serde(rename = "DivvunProofingPath")]
     pub divvun_proofing_path: Option<String>,
+    #[serde(rename = "DivvunProofingChannel")]
+    pub divvun_proofing_channel: Option<ProofingChannel>,
     #[serde(rename = "DivvunContactEmail")]
     pub divvun_contact_email: String,
     #[serde(rename = "CFBundleDevelopmentRegion")]
@@ -82,7 +86,7 @@ pub struct KeyboardInfoPlist {
     pub sentry_dsn: Option<String>,
 }
 
-// [spec:kbdgen:req:xcode.targets.hosting-app+2]
+// [spec:kbdgen:req:xcode.targets.hosting-app+3]
 #[derive(Serialize, Deserialize, Debug)]
 pub struct EntitlementsDict {
     #[serde(rename = "com.apple.security.application-groups")]
@@ -101,7 +105,7 @@ pub struct PreferenceSpecifier {
     pub default_value: bool,
 }
 
-// [spec:kbdgen:req:xcode.targets.hosting-app+2]
+// [spec:kbdgen:req:xcode.targets.hosting-app+3]
 #[derive(Serialize, Deserialize, Debug)]
 pub struct SettingsRootDict {
     #[serde(rename = "StringsTable")]
@@ -118,9 +122,11 @@ pub struct BundleSchemes {
     pub cf_bundle_url_schemes: Vec<String>,
 }
 
-// [spec:kbdgen:req:xcode.targets.hosting-app+2]
+// [spec:kbdgen:req:xcode.targets.hosting-app+3]
 #[derive(Serialize, Deserialize, Debug)]
 pub struct HostingPlist {
+    #[serde(rename = "DivvunProofingChannel")]
+    pub divvun_proofing_channel: Option<ProofingChannel>,
     #[serde(rename = "CFBundleDevelopmentRegion")]
     pub cf_bundle_development_region: String,
     #[serde(rename = "CFBundleDisplayName")]

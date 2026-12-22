@@ -1695,6 +1695,24 @@ children (
                     }
                 )
             }
+
+            {
+                id targets.proofing-channel
+                title "A mobile app names the Pahkat channel its proofing packages come from"
+                kind @feat
+                implements {
+                    main ([spec:kbdgen:req:bundle.structure.targets.proofing-channel])
+                }
+                deps (targets.proofing)
+                log (
+                    {
+                        at 2026-12-21T23:57:54.954074Z
+                        author "brendan@necessary.nu"
+                        kind @status
+                        text "Todo → Doing (nplan start)"
+                    }
+                )
+            }
         )
     }
 

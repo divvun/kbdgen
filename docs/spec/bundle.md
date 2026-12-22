@@ -27,7 +27,7 @@ dependency bundles.
 
 ### Target files
 
-> [spec:kbdgen:req:bundle.structure.targets+5]
+> [spec:kbdgen:req:bundle.structure.targets+6]
 > A file in `targets/` is recognised by its stem, exactly `windows`, `ios`,
 > `macos`, `chromeos`, `linux` or `android`; `chrome`, as bundles written for
 > kbdgen 2 name it, configures ChromeOS too, and having both `chrome` and
@@ -44,19 +44,30 @@ dependency bundles.
 > |---|---|---|
 > | `windows` | `appName` `version` `url` `uuid` `build` | — |
 > | `macos` | `codeSignId` `packageId` `bundleName` `version` `build` | — |
-> | `ios` | `packageId` `bundleName` `version`, `build` (unsigned int) | `codeSignId` `teamId` `provisioningProfileId` `sentryDsn` `appStoreKeyJson` `matchGitUrl` `matchPassword` `fastlaneUser` `fastlanePassword` |
+> | `ios` | `packageId` `bundleName` `version`, `build` (unsigned int) | `codeSignId` `teamId` `provisioningProfileId` `sentryDsn` `appStoreKeyJson` `matchGitUrl` `matchPassword` `fastlaneUser` `fastlanePassword` `proofingChannel` |
 > | `chromeos` | `appId` `build` `version` | — |
 > | `linux` | `packageId` `layoutPrefix` `version` | — |
-> | `android` | `packageId` `version`, `build` (unsigned int) | `keyStore` `keyAlias` `playStoreAccount` `playStoreP12` `storePassword` `keyPassword` |
+> | `android` | `packageId` `version`, `build` (unsigned int) | `keyStore` `keyAlias` `playStoreAccount` `playStoreP12` `storePassword` `keyPassword` `proofingChannel` |
 >
 > Windows `version` and `build` form the layout DLLs' file version
 > (`kbdl.resources`); `appName`, `url` and `uuid` are required but unused.
 > Linux `packageId` and `layoutPrefix` name the Linux output, whose build
-> checks their shape (`linux.ids`). Other fields are strings. `windows`,
-> `macos`, `chromeos` and `linux` accept any scalar as a string
+> checks their shape (`linux.ids`). `proofingChannel` is described in
+> `bundle.structure.targets.proofing-channel`. Other fields are strings.
+> `windows`, `macos`, `chromeos` and `linux` accept any scalar as a string
 > (`version: 1.0` → `"1.0"`); `ios` and `android` are parsed via a YAML
 > value, so their strings MUST be YAML strings and their top level MUST be a
 > mapping, else loading fails with an error naming the file.
+
+> [spec:kbdgen:req:bundle.structure.targets.proofing-channel]
+> `proofingChannel` in `ios.yaml` and `android.yaml` names the Pahkat channel
+> the app installs its keyboards' proofing packages (`layout.proofing`) from:
+> `stable`, `testing` or `dev`, spelled exactly so. Without it, or without the
+> target file, the channel is `stable`. Any other value MUST fail loading with
+> an error naming the file, the field and the three channels. The channel
+> reaches the iOS app's and every keyboard's `Info.plist`
+> (`xcode.targets.hosting-app`, `xcode.targets.keyboard-plist`) and the
+> Android layout JSON (`android.transforms`).
 
 > [spec:kbdgen:req:bundle.structure.targets.env+1]
 > When `ios.yaml` or `android.yaml` exists, each variable below that is set

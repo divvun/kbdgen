@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-// [spec:kbdgen:req:bundle.structure.targets+5]
+// [spec:kbdgen:req:bundle.structure.targets+6]
 #[derive(Debug, Default)]
 pub struct Targets {
     pub windows: Option<Windows>,
@@ -31,6 +31,17 @@ pub struct MacOS {
     pub(crate) build: String,
 }
 
+/// The Pahkat channel an app installs its keyboards' proofing packages from.
+// [spec:kbdgen:req:bundle.structure.targets.proofing-channel]
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum ProofingChannel {
+    #[default]
+    Stable,
+    Testing,
+    Dev,
+}
+
 #[allow(non_camel_case_types)]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -46,6 +57,8 @@ pub struct iOS {
     pub(crate) sentry_dsn: Option<String>,
     pub(crate) version: String,
     pub(crate) build: usize,
+    #[serde(default)]
+    pub(crate) proofing_channel: ProofingChannel,
 
     #[serde(default)]
     /// https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file
@@ -96,6 +109,8 @@ pub struct Android {
     pub(crate) package_id: String,
     pub(crate) build: usize,
     pub(crate) version: String,
+    #[serde(default)]
+    pub(crate) proofing_channel: ProofingChannel,
 }
 
 #[cfg(test)]
@@ -103,6 +118,9 @@ mod tests {
     use std::ffi::OsString;
     use std::sync::{Mutex, MutexGuard};
 
+    use anyhow::ensure;
+
+    use super::ProofingChannel;
     use crate::bundle::{Error, KbdgenBundle, fixture, read_kbdgen_bundle};
 
     const WINDOWS: &str = "appName: App\nversion: 1.0\nurl: https://example.com\nuuid: 1234\nbuild: 7\nextra: ignored\n";
@@ -171,7 +189,7 @@ mod tests {
         }
     }
 
-    // [spec:kbdgen:req:bundle.structure.targets+5/test]
+    // [spec:kbdgen:req:bundle.structure.targets+6/test]
     #[test]
     fn recognised_stems_load_and_unknown_are_ignored() {
         let _env = EnvGuard::new();
@@ -212,7 +230,7 @@ mod tests {
         assert_eq!(android.build, 6);
     }
 
-    // [spec:kbdgen:req:bundle.structure.targets+5/test]
+    // [spec:kbdgen:req:bundle.structure.targets+6/test]
     #[test]
     fn absent_target_files_leave_targets_unconfigured() {
         let bundle = load_with_targets(&[("windows", WINDOWS)]).unwrap();
@@ -225,7 +243,83 @@ mod tests {
         assert!(bundle.targets.android.is_none());
     }
 
-    // [spec:kbdgen:req:bundle.structure.targets+5/test]
+    // [spec:kbdgen:req:bundle.structure.targets.proofing-channel/test]
+    #[test]
+    fn mobile_targets_take_a_proofing_channel() -> anyhow::Result<()> {
+        struct Channels {
+            unset: [ProofingChannel; 2],
+            set: Vec<[ProofingChannel; 2]>,
+        }
+        fn read() -> Channels {
+            let channels = |line: &str| {
+                let targets = load_with_targets(&[
+                    ("ios", &format!("{IOS}{line}")),
+                    ("android", &format!("{ANDROID}{line}")),
+                ])
+                .unwrap()
+                .targets;
+                [
+                    targets.ios.unwrap().proofing_channel,
+                    targets.android.unwrap().proofing_channel,
+                ]
+            };
+            Channels {
+                unset: channels(""),
+                set: ["stable", "testing", "dev"]
+                    .map(|name| channels(&format!("proofingChannel: {name}\n")))
+                    .into(),
+            }
+        }
+        fn check(Channels { unset, set }: Channels) -> anyhow::Result<()> {
+            ensure!(unset == [ProofingChannel::Stable; 2], "{unset:?}");
+            let expected = [
+                [ProofingChannel::Stable; 2],
+                [ProofingChannel::Testing; 2],
+                [ProofingChannel::Dev; 2],
+            ];
+            ensure!(set == expected, "{set:?}");
+            Ok(())
+        }
+        let _env = EnvGuard::new();
+        check(read())
+    }
+
+    // [spec:kbdgen:req:bundle.structure.targets.proofing-channel/test]
+    #[test]
+    fn other_proofing_channels_fail_loading() -> anyhow::Result<()> {
+        fn errors() -> Vec<String> {
+            [("ios", IOS), ("android", ANDROID)]
+                .into_iter()
+                .flat_map(|target| ["nightly", "Dev", "''"].map(|channel| (target, channel)))
+                .map(|((name, fields), channel)| {
+                    let yaml = format!("{fields}proofingChannel: {channel}\n");
+                    match load_with_targets(&[(name, &yaml)]) {
+                        Err(Error::Yaml(path, error))
+                            if path.ends_with(format!("targets/{name}.yaml")) =>
+                        {
+                            error.to_string()
+                        }
+                        other => panic!("{name}, {channel}: expected a YAML error, got {other:?}"),
+                    }
+                })
+                .collect()
+        }
+        fn check(errors: Vec<String>) -> anyhow::Result<()> {
+            ensure!(errors.len() == 6, "{errors:#?}");
+            for error in errors {
+                ensure!(
+                    error.starts_with("proofingChannel: unknown variant")
+                        && error.contains("expected one of `stable`, `testing`, `dev`"),
+                    "{error}"
+                );
+            }
+            Ok(())
+        }
+        let _env = EnvGuard::new();
+        check(errors())
+    }
+
+    // [spec:kbdgen:req:bundle.structure.targets+6/test]
     #[test]
     fn chrome_yaml_configures_chromeos_but_not_beside_chromeos_yaml() {
         let bundle = load_with_targets(&[("chrome", CHROMEOS)]).unwrap();
@@ -235,7 +329,7 @@ mod tests {
         assert!(matches!(error, Error::ChromeOsTwice { .. }), "{error}");
     }
 
-    // [spec:kbdgen:req:bundle.structure.targets+5/test]
+    // [spec:kbdgen:req:bundle.structure.targets+6/test]
     #[test]
     fn target_parse_failure_aborts_loading() {
         let _env = EnvGuard::new();
@@ -259,7 +353,7 @@ mod tests {
         }
     }
 
-    // [spec:kbdgen:req:bundle.structure.targets+5/test]
+    // [spec:kbdgen:req:bundle.structure.targets+6/test]
     #[test]
     fn ios_and_android_strings_must_be_yaml_strings() {
         let _env = EnvGuard::new();
@@ -277,7 +371,7 @@ mod tests {
         }
     }
 
-    // [spec:kbdgen:req:bundle.structure.targets+5/test]
+    // [spec:kbdgen:req:bundle.structure.targets+6/test]
     #[test]
     fn windows_target_rejects_layout_keyboard_options() {
         for (field, value) in [
@@ -301,7 +395,7 @@ mod tests {
         assert!(load_with_targets(&[("windows", &yaml)]).is_ok());
     }
 
-    // [spec:kbdgen:req:bundle.structure.targets+5/test]
+    // [spec:kbdgen:req:bundle.structure.targets+6/test]
     #[test]
     fn non_mapping_ios_and_android_targets_are_errors() {
         let _env = EnvGuard::new();

@@ -106,7 +106,8 @@ dependency, native ones included, and its `minSdk` and ABIs
 .. Derives the keyboard name from `displayNames.en` (`keyboard_name`):
    lowercase, `(` and `)` dropped, anything outside `[a-z0-9]` becomes `x`.
 .. Writes `+assets/layouts/{tag}.json+` (`assets_layout`): the transforms and
-   the package of `android.config` with its bundle's path as `proofing`,
+   the package of `android.config` with its bundle's path and the target's
+   channel as `proofing`,
    which is `null` without a `proofingPackage`.
 .. Writes the rows and row keys of `primary` to `res/xml` and of
    `tablet-600` to `res/xml-sw600dp` (`create_and_write_rows_keys_for_layer`),

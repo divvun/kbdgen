@@ -56,7 +56,7 @@ fn write_plist<T: serde::Serialize>(path: &Path, value: &T) -> Result<()> {
     plist::to_file_xml(path, value).with_context(|| format!("write {}", path.display()))
 }
 
-// [spec:kbdgen:req:xcode.targets.keyboard-plist+4]
+// [spec:kbdgen:req:xcode.targets.keyboard-plist+5]
 fn keyboard_plist(
     template: &KeyboardInfoPlist,
     target: &iOS,
@@ -71,6 +71,7 @@ fn keyboard_plist(
     let proofing = ios_layout.config.proofing.as_ref();
     plist.divvun_proofing_package = proofing.map(Proofing::package_id);
     plist.divvun_proofing_path = proofing.map(Proofing::bundle_path);
+    plist.divvun_proofing_channel = Some(target.proofing_channel);
 
     if let Some(email) = contact_email {
         plist.divvun_contact_email = email;
@@ -91,7 +92,7 @@ fn keyboard_plist(
     Ok(plist)
 }
 
-// [spec:kbdgen:req:xcode.targets.hosting-app+2]
+// [spec:kbdgen:req:xcode.targets.hosting-app+3]
 fn generate_hosting_plist(path: &Path, target: &iOS) -> Result<()> {
     let mut plist: HostingPlist = read_plist(path)?;
 
@@ -110,18 +111,19 @@ fn generate_hosting_plist(path: &Path, target: &iOS) -> Result<()> {
         .with_context(|| format!("{} has no LSApplicationQueriesSchemes", path.display()))? =
         target.package_id.clone();
     plist.sentry_dsn = target.sentry_dsn.clone();
+    plist.divvun_proofing_channel = Some(target.proofing_channel);
 
     write_plist(path, &plist)
 }
 
-// [spec:kbdgen:req:xcode.targets.hosting-app+2]
+// [spec:kbdgen:req:xcode.targets.hosting-app+3]
 fn update_entitlements(path: &Path, app_group: &str) -> Result<()> {
     let mut entitlements: EntitlementsDict = read_plist(path)?;
     entitlements.com_apple_security_application_groups = vec![app_group.to_string()];
     write_plist(path, &entitlements)
 }
 
-// [spec:kbdgen:req:xcode.targets.hosting-app+2]
+// [spec:kbdgen:req:xcode.targets.hosting-app+3]
 fn generate_icons(bundle: &KbdgenBundle, hosting_app_path: &Path) -> Result<()> {
     let icon = bundle
         .resources
@@ -366,6 +368,7 @@ impl BuildStep for GenerateXcode {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::bundle::target::ProofingChannel;
 
     fn template(queries_schemes: &[&str]) -> KeyboardInfoPlist {
         serde_json::from_value(serde_json::json!({
@@ -400,6 +403,30 @@ mod tests {
         .unwrap()
     }
 
+    fn hosting_template() -> serde_json::Value {
+        serde_json::json!({
+            "CFBundleDevelopmentRegion": "en",
+            "CFBundleDisplayName": "Template",
+            "CFBundleExecutable": "$(EXECUTABLE_NAME)",
+            "CFBundleIdentifier": "$(PRODUCT_BUNDLE_IDENTIFIER)",
+            "CFBundleInfoDictionaryVersion": "6.0",
+            "CFBundleName": "$(PRODUCT_NAME)",
+            "CFBundlePackageType": "APPL",
+            "CFBundleShortVersionString": "0.0",
+            "CFBundleSignature": "????",
+            "CFBundleURLTypes": [{"CFBundleURLSchemes": ["template"]}],
+            "CFBundleVersion": "0",
+            "ITSAppUsesNonExemptEncryption": false,
+            "LSApplicationQueriesSchemes": ["template"],
+            "LSRequiresIPhoneOS": true,
+            "UIBackgroundModes": ["fetch"],
+            "UILaunchStoryboardName": "LaunchScreen",
+            "UIRequiredDeviceCapabilities": ["arm64"],
+            "UISupportedInterfaceOrientations": ["UIInterfaceOrientationPortrait"],
+            "UIUserInterfaceStyle": "Light"
+        })
+    }
+
     fn target() -> iOS {
         crate::yaml::from_str(
             "packageId: com.example.keyboards\nbundleName: Keyboards\nversion: '2.1'\nbuild: 7\n",
@@ -417,7 +444,7 @@ mod tests {
         }
     }
 
-    // [spec:kbdgen:req:xcode.targets.keyboard-plist+4/test]
+    // [spec:kbdgen:req:xcode.targets.keyboard-plist+5/test]
     #[test]
     fn keyboard_plist_fills_in_the_layout() {
         let se: LanguageTag = "se".parse().unwrap();
@@ -474,7 +501,7 @@ mod tests {
         assert_eq!(unchanged.divvun_contact_email, "template@example.com");
     }
 
-    // [spec:kbdgen:req:xcode.targets.keyboard-plist+4/test]
+    // [spec:kbdgen:req:xcode.targets.keyboard-plist+5/test]
     #[test]
     fn keyboard_plist_needs_a_queries_scheme_to_replace() {
         let se: LanguageTag = "se".parse().unwrap();
@@ -496,7 +523,58 @@ mod tests {
         );
     }
 
-    // [spec:kbdgen:req:xcode.targets.hosting-app+2/test]
+    // [spec:kbdgen:req:bundle.structure.targets.proofing-channel/test]
+    // [spec:kbdgen:req:xcode.targets.hosting-app+3/test]
+    // [spec:kbdgen:req:xcode.targets.keyboard-plist+5/test]
+    #[test]
+    fn both_plists_name_the_proofing_channel() -> Result<()> {
+        struct Written {
+            app: [String; 2],
+            keyboard: [String; 2],
+        }
+        fn write() -> Written {
+            let dir = tempfile::tempdir().unwrap();
+            let channel_in = |path: &Path| {
+                let plist = plist::Value::from_file(path).unwrap();
+                let channel = plist.as_dictionary().unwrap().get("DivvunProofingChannel");
+                channel.unwrap().as_string().unwrap().to_owned()
+            };
+            let targets = [ProofingChannel::Stable, ProofingChannel::Dev].map(|channel| iOS {
+                proofing_channel: channel,
+                ..target()
+            });
+            Written {
+                app: targets.each_ref().map(|target| {
+                    let path = dir.path().join("app.plist");
+                    write_plist(&path, &hosting_template()).unwrap();
+                    generate_hosting_plist(&path, target).unwrap();
+                    channel_in(&path)
+                }),
+                keyboard: targets.each_ref().map(|target| {
+                    let path = dir.path().join("keyboard.plist");
+                    let plist = keyboard_plist(
+                        &template(&["template"]),
+                        target,
+                        &ios_layout(serde_json::json!({})),
+                        0,
+                        &"se".parse().unwrap(),
+                        "Northern Sami",
+                        None,
+                    );
+                    write_plist(&path, &plist.unwrap()).unwrap();
+                    channel_in(&path)
+                }),
+            }
+        }
+        fn check(Written { app, keyboard }: Written) -> Result<()> {
+            anyhow::ensure!(app == ["stable", "dev"], "{app:?}");
+            anyhow::ensure!(keyboard == ["stable", "dev"], "{keyboard:?}");
+            Ok(())
+        }
+        check(write())
+    }
+
+    // [spec:kbdgen:req:xcode.targets.hosting-app+3/test]
     #[test]
     fn icons_need_ios_resources() {
         let bundle = KbdgenBundle::new_test("test".to_string(), Default::default());
@@ -510,7 +588,7 @@ mod tests {
         );
     }
 
-    // [spec:kbdgen:req:xcode.targets.hosting-app+2/test]
+    // [spec:kbdgen:req:xcode.targets.hosting-app+3/test]
     #[test]
     fn icon_sides_are_size_times_scale() {
         assert_eq!(icon_side("83.5x83.5", "2x"), Some(167.0));

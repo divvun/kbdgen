@@ -147,7 +147,7 @@ signing material with fastlane, and archives the app with `xcodebuild`.
 > when the project lacks a target, configuration list, build configuration,
 > product or embed phase they use, or the `Products` group.
 
-> [spec:kbdgen:req:xcode.targets.keyboard-plist+4]
+> [spec:kbdgen:req:xcode.targets.keyboard-plist+5]
 > With an iOS target, each such layout's `repo/Keyboard/<folder>/Info.plist`
 > MUST be produced from template `repo/Keyboard/Info.plist` deserialized as
 > the typed `KeyboardInfoPlist` (xcode_structures.rs; keys outside it are
@@ -155,7 +155,8 @@ signing material with fastlane, and archives the app with `xcodebuild`.
 > `LSApplicationQueriesSchemes` entry, is an error) and written as XML with:
 > `DivvunProofingPackage` and `DivvunProofingPath`, the package of
 > `iOS.config` and the path of the bundle it picks (`layout.proofing`), both
-> omitted without a `proofingPackage`; `DivvunContactEmail` from
+> omitted without a `proofingPackage`; `DivvunProofingChannel` = the target's
+> `proofingChannel`, always; `DivvunContactEmail` from
 > `<bundle>/projects/<tag>.yaml` when it exists and parses as a project
 > (when it exists but cannot be read or parsed, a warning is logged), else
 > unchanged;
@@ -166,13 +167,14 @@ signing material with fastlane, and archives the app with `xcodebuild`.
 > language tag; `DivvunKeyboardIndex` = the layout's 0-based position in
 > `ios.layouts`, which is also its position in the keyboard definitions file.
 
-> [spec:kbdgen:req:xcode.targets.hosting-app+2]
+> [spec:kbdgen:req:xcode.targets.hosting-app+3]
 > With an iOS target, the generator MUST rewrite, via the typed structs of
 > xcode_structures.rs (unknown keys dropped; a file that does not
 > deserialize is an error): `repo/HostingApp/Info.plist` (`HostingPlist`)
 > with `CFBundleDisplayName` = `bundleName`, version and build, `packageId`
 > as first URL scheme and first queries scheme (an error when either list is
-> empty), and `SentryDSN`; `Keyboard/Keyboard.entitlements` and
+> empty), `SentryDSN`, and `DivvunProofingChannel` = `proofingChannel`;
+> `Keyboard/Keyboard.entitlements` and
 > `HostingApp/HostingApp.entitlements` (`EntitlementsDict`) with app groups
 > `["group.<packageId>"]`; and `HostingApp/Settings.bundle/Root.plist`
 > (`SettingsRootDict`) with `ApplicationGroupContainerIdentifier =

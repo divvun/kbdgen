@@ -1,6 +1,6 @@
 schema_version 8
 
-last_sync_at 2026-12-21T23:24:17.585148Z
+last_sync_at 2026-12-22T00:04:33.865697Z
 
 rule_versions (
     {id kbdgen:def:android.layout-xml, version 0}
@@ -29,7 +29,7 @@ rule_versions (
     {id kbdgen:def:layout.schema, version 1}
     {id kbdgen:def:layout.transforms, version 1}
     {id kbdgen:def:ldml.android.adapter, version 0}
-    {id kbdgen:def:ldml.android.input, version 1}
+    {id kbdgen:def:ldml.android.input, version 2}
     {id kbdgen:def:ldml.chromeos.input, version 0}
     {id kbdgen:def:ldml.cli.commands, version 1}
     {id kbdgen:def:ldml.crate.layout, version 3}
@@ -99,12 +99,13 @@ rule_versions (
     {id kbdgen:req:android.metadata, version 2}
     {id kbdgen:req:android.metadata.icons, version 2}
     {id kbdgen:req:android.metadata.strings, version 1}
-    {id kbdgen:req:android.transforms, version 3}
+    {id kbdgen:req:android.transforms, version 4}
     {id kbdgen:req:bundle.fetch, version 1}
     {id kbdgen:req:bundle.layouts, version 2}
     {id kbdgen:req:bundle.layouts.autonym, version 0}
-    {id kbdgen:req:bundle.structure.targets, version 5}
+    {id kbdgen:req:bundle.structure.targets, version 6}
     {id kbdgen:req:bundle.structure.targets.env, version 1}
+    {id kbdgen:req:bundle.structure.targets.proofing-channel, version 0}
     {id kbdgen:req:chromeos.engine, version 0}
     {id kbdgen:req:chromeos.icons, version 1}
     {id kbdgen:req:chromeos.locales, version 0}
@@ -153,7 +154,7 @@ rule_versions (
     {id kbdgen:req:ldml.android.classify, version 0}
     {id kbdgen:req:ldml.android.dropped, version 0}
     {id kbdgen:req:ldml.android.preserve-case, version 0}
-    {id kbdgen:req:ldml.android.proofing, version 1}
+    {id kbdgen:req:ldml.android.proofing, version 2}
     {id kbdgen:req:ldml.android.target, version 1}
     {id kbdgen:req:ldml.android.test.differential, version 1}
     {id kbdgen:req:ldml.android.test.golden, version 0}
@@ -285,8 +286,8 @@ rule_versions (
     {id kbdgen:req:tsf.test.vm, version 2}
     {id kbdgen:req:xcode.localization, version 1}
     {id kbdgen:req:xcode.targets, version 2}
-    {id kbdgen:req:xcode.targets.hosting-app, version 2}
-    {id kbdgen:req:xcode.targets.keyboard-plist, version 4}
+    {id kbdgen:req:xcode.targets.hosting-app, version 3}
+    {id kbdgen:req:xcode.targets.keyboard-plist, version 5}
     {id kbdgen:sem:kbdl.caps, version 0}
     {id kbdgen:sem:kbdl.vk-chars.values, version 0}
     {id kbdgen:sem:keylayout.actions, version 0}
@@ -479,6 +480,7 @@ derived_priorities (
     {id targets.macos.test-golden, priority 3, derived_at 2026-10-05T12:48:15.670259Z}
     {id targets.nested-transforms, priority 3, derived_at 2026-10-05T12:48:15.670259Z}
     {id targets.proofing, priority 6, derived_at 2026-12-21T22:03:27.166486Z}
+    {id targets.proofing-channel, priority 7, derived_at 2026-12-22T00:04:33.865697Z}
     {id targets.proofing-variants, priority 7, derived_at 2026-12-21T23:24:17.585148Z}
     {id targets.svg, priority 3, derived_at 2026-10-05T12:48:15.670259Z}
     {id targets.windows.dll-build, priority 3, derived_at 2026-10-05T13:56:44.342691Z}
@@ -542,31 +544,31 @@ assertions (
 
 impl_evidence (
     {id input.bundle, covered_rules (
-        kbdgen:req:bundle.fetch
-        kbdgen:req:bundle.layouts
-        kbdgen:req:bundle.layouts.autonym
         kbdgen:def:bundle.project
         kbdgen:def:bundle.resources
         kbdgen:def:bundle.structure
+        kbdgen:req:bundle.fetch
+        kbdgen:req:bundle.layouts
+        kbdgen:req:bundle.layouts.autonym
         kbdgen:req:bundle.structure.targets
         kbdgen:req:bundle.structure.targets.env
     ), covered_claims (
-        {impl_name main, rule kbdgen:req:bundle.fetch}
-        {impl_name main, rule kbdgen:req:bundle.layouts}
-        {impl_name main, rule kbdgen:req:bundle.layouts.autonym}
         {impl_name main, rule kbdgen:def:bundle.project}
         {impl_name main, rule kbdgen:def:bundle.resources}
         {impl_name main, rule kbdgen:def:bundle.structure}
+        {impl_name main, rule kbdgen:req:bundle.fetch}
+        {impl_name main, rule kbdgen:req:bundle.layouts}
+        {impl_name main, rule kbdgen:req:bundle.layouts.autonym}
         {impl_name main, rule kbdgen:req:bundle.structure.targets}
         {impl_name main, rule kbdgen:req:bundle.structure.targets.env}
     ), rule_versions_seen (
-        {id kbdgen:req:bundle.fetch, version 1}
-        {id kbdgen:req:bundle.layouts, version 2}
-        {id kbdgen:req:bundle.layouts.autonym, version 0}
         {id kbdgen:def:bundle.project, version 0}
         {id kbdgen:def:bundle.resources, version 3}
         {id kbdgen:def:bundle.structure, version 0}
-        {id kbdgen:req:bundle.structure.targets, version 5}
+        {id kbdgen:req:bundle.fetch, version 1}
+        {id kbdgen:req:bundle.layouts, version 2}
+        {id kbdgen:req:bundle.layouts.autonym, version 0}
+        {id kbdgen:req:bundle.structure.targets, version 6}
         {id kbdgen:req:bundle.structure.targets.env, version 1}
     )}
     {id input.cli, covered_rules (
@@ -600,7 +602,7 @@ impl_evidence (
         {id kbdgen:def:keys.iso-order, version 1}
         {id kbdgen:req:keys.iso-order.desktop-layers, version 2}
         {id kbdgen:def:layout.schema, version 1}
-        {id kbdgen:req:layout.schema.targets, version 1}
+        {id kbdgen:req:layout.schema.targets, version 2}
         {id kbdgen:def:layout.transforms, version 1}
         {id kbdgen:req:layout.transforms.dead-key-entries, version 1}
     )}
@@ -615,7 +617,7 @@ impl_evidence (
     ), rule_versions_seen (
         {id kbdgen:req:ldml.kbdl.windows-inputs, version 1}
         {id kbdgen:def:ldml.yaml.native, version 0}
-        {id kbdgen:def:ldml.yaml.targets, version 1}
+        {id kbdgen:def:ldml.yaml.targets, version 2}
     )}
     {id ldml.conformance, covered_rules (
         kbdgen:req:ldml.cli.test
@@ -1243,8 +1245,8 @@ impl_evidence (
     ), rule_versions_seen (
         {id kbdgen:req:xcode.localization, version 1}
         {id kbdgen:req:xcode.targets, version 2}
-        {id kbdgen:req:xcode.targets.hosting-app, version 2}
-        {id kbdgen:req:xcode.targets.keyboard-plist, version 4}
+        {id kbdgen:req:xcode.targets.hosting-app, version 3}
+        {id kbdgen:req:xcode.targets.keyboard-plist, version 5}
     )}
     {id targets.linux.acceptance}
     {id targets.linux.ibus.component, covered_rules (
@@ -1519,6 +1521,13 @@ impl_evidence (
     ), rule_versions_seen (
         {id kbdgen:def:layout.proofing, version 1}
         {id kbdgen:req:layout.proofing.speller-keys, version 1}
+    )}
+    {id targets.proofing-channel, covered_rules (
+        kbdgen:req:bundle.structure.targets.proofing-channel
+    ), covered_claims (
+        {impl_name main, rule kbdgen:req:bundle.structure.targets.proofing-channel}
+    ), rule_versions_seen (
+        {id kbdgen:req:bundle.structure.targets.proofing-channel, version 0}
     )}
     {id targets.proofing-variants, covered_rules (
         kbdgen:req:layout.proofing.tag

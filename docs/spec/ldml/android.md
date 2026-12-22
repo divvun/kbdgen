@@ -24,10 +24,10 @@ template for an adapter; the AOSP LatinIME `KeySpecParser` and
 
 ## Input
 
-> [spec:kbdgen:def:ldml.android.input+1]
+> [spec:kbdgen:def:ldml.android.input+2]
 > An *Android layout input* has the layout's tag, its `displayNames`, an
-> optional proofing package `{package, path}`, a dead-key table (dead key →
-> ordered `{next: output}`), a `preserve_case` flag, and a *phone* and an
+> optional proofing package `{package, path, channel}`, a dead-key table
+> (dead key → ordered `{next: output}`), a `preserve_case` flag, and a *phone* and an
 > optional *tablet* sheet. A sheet has a `default` and an optional `shift`
 > layer, each a list of rows. A row is a list of cells. A cell is
 > `Shift`, `Backspace`, `Role` (another role key, drawn as nothing),
@@ -146,10 +146,11 @@ template for an adapter; the AOSP LatinIME `KeySpecParser` and
 > the same dead identity are fatal, as in `ldml.kbdl.values`. Dead keys no
 > android cell reaches are absent; v3 wrote every top-level transform.
 
-> [spec:kbdgen:req:ldml.android.proofing+1]
+> [spec:kbdgen:req:ldml.android.proofing+2]
 > `targets.android` MUST give the input's proofing package and the path of
-> the bundle it picks (`layout.proofing`); without a `proofingPackage`,
-> `proofing` is `null`.
+> the bundle it picks (`layout.proofing`), and `targets/android.yaml` the
+> channel (`bundle.structure.targets.proofing-channel`); without a
+> `proofingPackage`, `proofing` is `null`.
 
 ## Reporting
 

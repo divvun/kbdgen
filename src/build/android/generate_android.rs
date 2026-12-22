@@ -17,7 +17,7 @@ use xmlem::{Document, Element, NewElement, Selector};
 use crate::bundle::layout::Transform;
 use crate::bundle::layout::proofing::MobileConfig;
 use crate::bundle::project::LocaleProjectDescription;
-use crate::bundle::target;
+use crate::bundle::target::{self, ProofingChannel};
 use crate::{
     build::BuildStep,
     bundle::{KbdgenBundle, layout::android::AndroidKbdLayer},
@@ -42,7 +42,7 @@ const SHIFT_ROWKEYS_TAG: &str = "case";
 
 const LONGPRESS_JOIN_CHARACTER: &str = ",";
 
-// [spec:kbdgen:req:android.transforms+3]
+// [spec:kbdgen:req:android.transforms+4]
 #[derive(Debug, Default, Serialize)]
 pub struct AndroidLayout {
     pub transforms: IndexMap<String, IndexMap<String, String>>,
@@ -53,6 +53,7 @@ pub struct AndroidLayout {
 pub struct AndroidProofing {
     pub package: String,
     pub path: String,
+    pub channel: ProofingChannel,
 }
 
 pub struct GenerateAndroid;
@@ -109,6 +110,14 @@ impl BuildStep for GenerateAndroid {
             .chain(previous_spellers.iter().map(String::as_str))
             .collect();
 
+        // [spec:kbdgen:req:bundle.structure.targets.proofing-channel]
+        let proofing_channel = bundle
+            .targets
+            .android
+            .as_ref()
+            .map(|target| target.proofing_channel)
+            .unwrap_or_default();
+
         let mut generated_tags = HashSet::new();
         let mut generated_keyboards = HashSet::new();
         let mut subtype_strings: IndexMap<PathBuf, IndexMap<String, String>> = IndexMap::new();
@@ -133,7 +142,8 @@ impl BuildStep for GenerateAndroid {
             let keyboard_name = keyboard_name(default_display_name);
             tracing::info!("Generating Android keyboard {keyboard_name} for {language_tag}");
 
-            let assets_layout = assets_layout(android_target.config.as_ref(), transforms);
+            let assets_layout =
+                assets_layout(android_target.config.as_ref(), transforms, proofing_channel);
             write_file(
                 &assets_layouts_path.join(format!("{language_tag}.json")),
                 serde_json::to_string_pretty(&assets_layout)?,
@@ -275,10 +285,11 @@ impl BuildStep for GenerateAndroid {
 }
 
 /// The `assets/layouts/{tag}.json` content.
-// [spec:kbdgen:req:android.transforms+3]
+// [spec:kbdgen:req:android.transforms+4]
 fn assets_layout(
     config: Option<&MobileConfig>,
     transforms: IndexMap<String, IndexMap<String, String>>,
+    channel: ProofingChannel,
 ) -> AndroidLayout {
     let proofing = config.and_then(|config| config.proofing.as_ref());
     AndroidLayout {
@@ -286,6 +297,7 @@ fn assets_layout(
         proofing: proofing.map(|proofing| AndroidProofing {
             package: proofing.package_id(),
             path: proofing.bundle_path(),
+            channel,
         }),
     }
 }
@@ -306,7 +318,7 @@ fn values_locales(resources_path: &Path) -> Result<HashSet<String>> {
 }
 
 /// `{dead key: {next key: output}}` for a layout's transforms.
-// [spec:kbdgen:req:android.transforms+3]
+// [spec:kbdgen:req:android.transforms+4]
 // [spec:kbdgen:req:layout.transforms.dead-key-entries+1]
 fn flatten_transforms(
     language_tag: &LanguageTag,
@@ -1221,7 +1233,7 @@ mod tests {
         );
     }
 
-    // [spec:kbdgen:req:android.transforms+3/test]
+    // [spec:kbdgen:req:android.transforms+4/test]
     #[test]
     fn assets_layout_keeps_transforms_without_a_package() -> Result<()> {
         struct Written {
@@ -1238,7 +1250,12 @@ mod tests {
                     "´".to_owned(),
                     IndexMap::from([("a".to_owned(), "á".to_owned())]),
                 )]);
-                serde_json::to_value(assets_layout(config.as_ref(), transforms)).unwrap()
+                serde_json::to_value(assets_layout(
+                    config.as_ref(),
+                    transforms,
+                    ProofingChannel::Dev,
+                ))
+                .unwrap()
             };
             Written {
                 with_package: json_of(Some(json!({"proofingPackage": "main/proofing-se"}))),
@@ -1263,6 +1280,7 @@ mod tests {
                 "proofing": {
                     "package": "main/proofing-se",
                     "path": "share/divvun/proofing/se.drb",
+                    "channel": "dev",
                 },
             });
             anyhow::ensure!(with_package == package, "{with_package}");
@@ -1271,6 +1289,7 @@ mod tests {
                 "proofing": {
                     "package": "main/proofing-crk",
                     "path": "share/divvun/proofing/crk-Cans.drb",
+                    "channel": "dev",
                 },
             });
             anyhow::ensure!(with_a_variant == variant, "{with_a_variant}");

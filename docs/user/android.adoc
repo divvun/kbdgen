@@ -104,6 +104,12 @@ Environment variables in it are not expanded.
 |`playStoreP12`
 |no
 |Written to `local.gradle` as `playCredentials`.
+
+|`proofingChannel`
+|no
+|The Pahkat channel the app installs proofing packages from: `stable` (the
+default), `testing` or `dev`. Written to each layout's
+`assets/layouts/<tag>.json`, not to `local.gradle`.
 |===
 
 Other fields are ignored. Strings must be YAML strings and `build` a
@@ -263,7 +269,8 @@ a dead key, on every layer. What it composes is written to the app, in
   },
   "proofing": {
     "package": "main/proofing-se",
-    "path": "share/divvun/proofing/se.drb"
+    "path": "share/divvun/proofing/se.drb",
+    "channel": "stable"
   }
 }
 ----
@@ -275,10 +282,10 @@ deeper transform, in any layout of the bundle, stops the build (see
 ==== Spelling
 `android.config.proofingPackage` names the proofing package the app installs
 with Pahkat and spells with, and `proofingTag` a variant in it
-(<<layouts-proofing>>). kbdgen writes the package
-and the path of the bundle in it to `assets/layouts/<tag>.json` as
-`proofing`, shown above. `proofing` is `null` in a layout without a
-`proofingPackage`, whose keyboard has no spelling.
+(<<layouts-proofing>>). kbdgen writes the package,
+the path of the bundle in it and the target's `proofingChannel` to
+`assets/layouts/<tag>.json` as `proofing`, shown above. `proofing` is `null`
+in a layout without a `proofingPackage`, whose keyboard has no spelling.
 
 [[android-icon]]
 === Icon

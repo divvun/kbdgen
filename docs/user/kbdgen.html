@@ -524,7 +524,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <ul class="sectlevel2">
 <li><a href="#_prerequisites_3">Prerequisites</a></li>
 <li><a href="#_layouts_2">Layouts</a></li>
-<li><a href="#_target_configuration_3">Target configuration</a></li>
+<li><a href="#ios-target-configuration">Target configuration</a></li>
 <li><a href="#_commands_2">Commands</a></li>
 <li><a href="#ios-package-ids">Package identifiers</a></li>
 <li><a href="#_output_2">Output</a></li>
@@ -535,7 +535,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <ul class="sectlevel2">
 <li><a href="#_prerequisites_4">Prerequisites</a></li>
 <li><a href="#_commands_3">Commands</a></li>
-<li><a href="#_target_configuration_4">Target configuration</a></li>
+<li><a href="#_target_configuration_3">Target configuration</a></li>
 <li><a href="#_keyboard_layouts_2">Keyboard layouts</a></li>
 <li><a href="#android-icon">Icon</a></li>
 <li><a href="#_output_3">Output</a></li>
@@ -546,7 +546,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_chromeos">ChromeOS</a>
 <ul class="sectlevel2">
 <li><a href="#_prerequisites_5">Prerequisites</a></li>
-<li><a href="#_target_configuration_5">Target configuration</a></li>
+<li><a href="#_target_configuration_4">Target configuration</a></li>
 <li><a href="#_keyboard_layouts_3">Keyboard layouts</a></li>
 <li><a href="#_icon">Icon</a></li>
 <li><a href="#_output_4">Output</a></li>
@@ -560,7 +560,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_linux">Linux</a>
 <ul class="sectlevel2">
 <li><a href="#_prerequisites_6">Prerequisites</a></li>
-<li><a href="#_target_configuration_6">Target configuration</a></li>
+<li><a href="#_target_configuration_5">Target configuration</a></li>
 <li><a href="#linux-layouts">Keyboard layouts</a></li>
 <li><a href="#linux-output">Output</a></li>
 <li><a href="#linux-install">Installing</a></li>
@@ -1378,13 +1378,13 @@ unconfigured; the chapter on each target says what it needs.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>packageId</code>, <code>bundleName</code>, <code>version</code>, <code>build</code> (a whole number)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>codeSignId</code>, <code>teamId</code>, <code>provisioningProfileId</code>, <code>sentryDsn</code>,
 <code>appStoreKeyJson</code>, <code>matchGitUrl</code>, <code>matchPassword</code>, <code>fastlaneUser</code>,
-<code>fastlanePassword</code></p></td>
+<code>fastlanePassword</code>, <code>proofingChannel</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>android.yaml</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>packageId</code>, <code>version</code>, <code>build</code> (a whole number)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>keyStore</code>, <code>keyAlias</code>, <code>playStoreAccount</code>, <code>playStoreP12</code>,
-<code>storePassword</code>, <code>keyPassword</code></p></td>
+<code>storePassword</code>, <code>keyPassword</code>, <code>proofingChannel</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>chromeos.yaml</code></p></td>
@@ -6355,12 +6355,15 @@ bundle in it as <code>DivvunProofingPath</code>:</p>
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;key&gt;DivvunProofingPackage&lt;/key&gt;
 &lt;string&gt;main/proofing-se&lt;/string&gt;
 &lt;key&gt;DivvunProofingPath&lt;/key&gt;
-&lt;string&gt;share/divvun/proofing/se.drb&lt;/string&gt;</code></pre>
+&lt;string&gt;share/divvun/proofing/se.drb&lt;/string&gt;
+&lt;key&gt;DivvunProofingChannel&lt;/key&gt;
+&lt;string&gt;stable&lt;/string&gt;</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Without a <code>proofingPackage</code> both keys are left out, and the keyboard has no
-spelling.</p>
+<p><code>DivvunProofingChannel</code> is the app&#8217;s <code>proofingChannel</code> (see
+<a href="#ios-target-configuration">Target configuration</a>). Without a <code>proofingPackage</code> the other two keys
+are left out, and the keyboard has no spelling.</p>
 </div>
 <div class="paragraph">
 <p>The keyboard&#8217;s contact email is the <code>email</code> of <code>projects/&lt;tag&gt;.yaml</code>, which
@@ -6371,7 +6374,7 @@ parsed is ignored with a warning.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_target_configuration_3">Target configuration</h3>
+<h3 id="ios-target-configuration">Target configuration</h3>
 <div class="paragraph">
 <p><code>targets/ios.yaml</code> configures the app:</p>
 </div>
@@ -6463,6 +6466,13 @@ passphrase. Passed to fastlane as <code>MATCH_GIT_URL</code> and <code>MATCH_PAS
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>sentryDsn</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">no</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>SentryDSN</code> of the app and every keyboard; left out when unset.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>proofingChannel</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">no</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Pahkat channel the app installs proofing packages from: <code>stable</code> (the
+default), <code>testing</code> or <code>dev</code>. Written as <code>DivvunProofingChannel</code> to the
+<code>Info.plist</code> of the app and every keyboard.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>provisioningProfileId</code></p></td>
@@ -6726,7 +6736,7 @@ no.uit.giella.keyboards.Sami.northern-sami-keyboard</pre>
 │   ├── nb.lproj/InfoPlist.strings             app name from locale nb
 │   ├── HostingApp.entitlements                app group
 │   ├── Images.xcassets/AppIcon.appiconset/    Contents.json and one PNG per icon size
-│   ├── Info.plist                             name, version, build, URL scheme, Sentry
+│   ├── Info.plist                             name, version, build, URL scheme, Sentry, channel
 │   └── Settings.bundle/Root.plist             app group
 ├── Keyboard/
 │   ├── Keyboard.entitlements                  app group
@@ -6954,7 +6964,7 @@ runs on; kbdgen does not change them.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_target_configuration_4">Target configuration</h3>
+<h3 id="_target_configuration_3">Target configuration</h3>
 <div class="paragraph">
 <p><code>targets/android.yaml</code> configures the app and its signing:</p>
 </div>
@@ -7026,6 +7036,13 @@ Environment variables in it are not expanded.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>playStoreP12</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">no</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Written to <code>local.gradle</code> as <code>playCredentials</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>proofingChannel</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">no</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Pahkat channel the app installs proofing packages from: <code>stable</code> (the
+default), <code>testing</code> or <code>dev</code>. Written to each layout&#8217;s
+<code>assets/layouts/&lt;tag&gt;.json</code>, not to <code>local.gradle</code>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -7247,7 +7264,8 @@ a dead key, on every layer. What it composes is written to the app, in
   },
   "proofing": {
     "package": "main/proofing-se",
-    "path": "share/divvun/proofing/se.drb"
+    "path": "share/divvun/proofing/se.drb",
+    "channel": "stable"
   }
 }</code></pre>
 </div>
@@ -7263,10 +7281,10 @@ deeper transform, in any layout of the bundle, stops the build (see
 <div class="paragraph">
 <p><code>android.config.proofingPackage</code> names the proofing package the app installs
 with Pahkat and spells with, and <code>proofingTag</code> a variant in it
-(<a href="#layouts-proofing">Proofing package</a>). kbdgen writes the package
-and the path of the bundle in it to <code>assets/layouts/&lt;tag&gt;.json</code> as
-<code>proofing</code>, shown above. <code>proofing</code> is <code>null</code> in a layout without a
-<code>proofingPackage</code>, whose keyboard has no spelling.</p>
+(<a href="#layouts-proofing">Proofing package</a>). kbdgen writes the package,
+the path of the bundle in it and the target&#8217;s <code>proofingChannel</code> to
+<code>assets/layouts/&lt;tag&gt;.json</code> as <code>proofing</code>, shown above. <code>proofing</code> is <code>null</code>
+in a layout without a <code>proofingPackage</code>, whose keyboard has no spelling.</p>
 </div>
 </div>
 </div>
@@ -7533,7 +7551,7 @@ kbdgen&#8217;s build compiles the engine for it:</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_target_configuration_5">Target configuration</h3>
+<h3 id="_target_configuration_4">Target configuration</h3>
 <div class="paragraph">
 <p><code>targets/chromeos.yaml</code> is required (older bundles name it
 <code>targets/chrome.yaml</code>, which works too); without it the build stops with
@@ -8069,7 +8087,7 @@ libxkbcommon 1.13 or later and xkeyboard-config 2.45 or later, which Fedora
 </div>
 </div>
 <div class="sect2">
-<h3 id="_target_configuration_6">Target configuration</h3>
+<h3 id="_target_configuration_5">Target configuration</h3>
 <div class="paragraph">
 <p><code>targets/linux.yaml</code> is required; without it the build stops with
 <code>targets/linux.yaml is missing</code>. Any scalar is read as a string, so

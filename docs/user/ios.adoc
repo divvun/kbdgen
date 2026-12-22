@@ -150,16 +150,20 @@ bundle in it as `DivvunProofingPath`:
 <string>main/proofing-se</string>
 <key>DivvunProofingPath</key>
 <string>share/divvun/proofing/se.drb</string>
+<key>DivvunProofingChannel</key>
+<string>stable</string>
 ----
 
-Without a `proofingPackage` both keys are left out, and the keyboard has no
-spelling.
+`DivvunProofingChannel` is the app's `proofingChannel` (see
+<<ios-target-configuration>>). Without a `proofingPackage` the other two keys
+are left out, and the keyboard has no spelling.
 
 The keyboard's contact email is the `email` of `projects/<tag>.yaml`, which
 `kbdgen fetch` writes for layouts fetched from other bundles. Layouts
 without one keep the template's address. A file that cannot be read or
 parsed is ignored with a warning.
 
+[[ios-target-configuration]]
 === Target configuration
 
 `targets/ios.yaml` configures the app:
@@ -231,6 +235,12 @@ passphrase. Passed to fastlane as `MATCH_GIT_URL` and `MATCH_PASSWORD`.
 |`sentryDsn`
 |no
 |`SentryDSN` of the app and every keyboard; left out when unset.
+
+|`proofingChannel`
+|no
+|The Pahkat channel the app installs proofing packages from: `stable` (the
+default), `testing` or `dev`. Written as `DivvunProofingChannel` to the
+`Info.plist` of the app and every keyboard.
 
 |`provisioningProfileId`
 |no
@@ -384,7 +394,7 @@ repo/
 │   ├── nb.lproj/InfoPlist.strings             app name from locale nb
 │   ├── HostingApp.entitlements                app group
 │   ├── Images.xcassets/AppIcon.appiconset/    Contents.json and one PNG per icon size
-│   ├── Info.plist                             name, version, build, URL scheme, Sentry
+│   ├── Info.plist                             name, version, build, URL scheme, Sentry, channel
 │   └── Settings.bundle/Root.plist             app group
 ├── Keyboard/
 │   ├── Keyboard.entitlements                  app group

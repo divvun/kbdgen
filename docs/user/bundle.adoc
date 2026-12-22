@@ -185,12 +185,12 @@ These are the fields. The target chapters explain what each one does.
 |`packageId`, `bundleName`, `version`, `build` (a whole number)
 |`codeSignId`, `teamId`, `provisioningProfileId`, `sentryDsn`,
 `appStoreKeyJson`, `matchGitUrl`, `matchPassword`, `fastlaneUser`,
-`fastlanePassword`
+`fastlanePassword`, `proofingChannel`
 
 |`android.yaml`
 |`packageId`, `version`, `build` (a whole number)
 |`keyStore`, `keyAlias`, `playStoreAccount`, `playStoreP12`,
-`storePassword`, `keyPassword`
+`storePassword`, `keyPassword`, `proofingChannel`
 
 |`chromeos.yaml`
 |`appId`, `version`, `build`

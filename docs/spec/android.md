@@ -118,16 +118,17 @@ bundle are removed (`[spec:kbdgen:req:android.metadata]`,
 
 ## Transforms
 
-> [spec:kbdgen:req:android.transforms+3]
+> [spec:kbdgen:req:android.transforms+4]
 > Transforms are interpreted per `[spec:kbdgen:req:layout.transforms.dead-key-entries]`.
 > Flattening runs for every layout in the bundle before the `android` check,
 > so a nested transform in a layout that has no `android` section still
 > panics `target android generate`. A top-level leaf still counts as a dead
 > key and gets an empty inner map. For each Android layout, kbdgen MUST
 > write `assets/layouts/{languageTag}.json` as pretty JSON:
-> `{"transforms": {deadKey: {next: output}}, "proofing": {"package": proofingPackage, "path": bundlePath}}`,
-> with the package of `android.config` and the path of the bundle it picks
-> (`[spec:kbdgen:def:layout.proofing]`). `proofing` is `null` when the layout
+> `{"transforms": {deadKey: {next: output}}, "proofing": {"package": proofingPackage, "path": bundlePath, "channel": proofingChannel}}`,
+> with the package of `android.config`, the path of the bundle it picks
+> (`[spec:kbdgen:def:layout.proofing]`) and the target's channel
+> (`[spec:kbdgen:req:bundle.structure.targets.proofing-channel]`). `proofing` is `null` when the layout
 > has no `proofingPackage`; the transforms are written either way.
 
 ## Metadata
