@@ -1,6 +1,6 @@
 schema_version 8
 
-last_sync_at 2026-12-22T00:10:53.336172Z
+last_sync_at 2026-12-22T00:19:53.756528Z
 
 rule_versions (
     {id kbdgen:def:android.layout-xml, version 0}
@@ -25,7 +25,7 @@ rule_versions (
     {id kbdgen:def:keylayout.document.name, version 0}
     {id kbdgen:def:keylayout.keymaps.iso-codes, version 0}
     {id kbdgen:def:keys.iso-order, version 1}
-    {id kbdgen:def:layout.proofing, version 1}
+    {id kbdgen:def:layout.proofing, version 2}
     {id kbdgen:def:layout.schema, version 1}
     {id kbdgen:def:layout.transforms, version 1}
     {id kbdgen:def:ldml.android.adapter, version 0}
@@ -147,8 +147,8 @@ rule_versions (
     {id kbdgen:req:keylayout.keymaps.tokens, version 0}
     {id kbdgen:req:keylayout.transforms, version 1}
     {id kbdgen:req:keys.iso-order.desktop-layers, version 2}
-    {id kbdgen:req:layout.proofing.speller-keys, version 1}
-    {id kbdgen:req:layout.proofing.tag, version 0}
+    {id kbdgen:req:layout.proofing.speller-keys, version 2}
+    {id kbdgen:req:layout.proofing.tag, version 1}
     {id kbdgen:req:layout.schema.targets, version 2}
     {id kbdgen:req:layout.transforms.dead-key-entries, version 1}
     {id kbdgen:req:ldml.android.classify, version 0}
@@ -482,6 +482,7 @@ derived_priorities (
     {id targets.nested-transforms, priority 3, derived_at 2026-10-05T12:48:15.670259Z}
     {id targets.proofing, priority 6, derived_at 2026-12-21T22:03:27.166486Z}
     {id targets.proofing-channel, priority 7, derived_at 2026-12-22T00:04:33.865697Z}
+    {id targets.proofing-names, priority 8, derived_at 2026-12-22T00:19:53.756528Z}
     {id targets.proofing-variants, priority 7, derived_at 2026-12-21T23:24:17.585148Z}
     {id targets.svg, priority 3, derived_at 2026-10-05T12:48:15.670259Z}
     {id targets.windows.dll-build, priority 3, derived_at 2026-10-05T13:56:44.342691Z}
@@ -542,6 +543,7 @@ assertions (
     {id targets.ios.provisioning, kind @complete, author "brendan@necessary.nu", at 2026-12-01T16:08:40.0828Z}
     {id targets.ios.swift-packages, kind @complete, author "brendan@necessary.nu", at 2026-12-21T22:16:04.458498Z}
     {id input.no-resources, kind @complete, author "brendan@necessary.nu", at 2026-12-22T00:10:52.912003Z}
+    {id targets.proofing-names, kind @complete, author "brendan@necessary.nu", at 2026-12-22T00:19:52.624823Z}
 )
 
 impl_evidence (
@@ -566,7 +568,7 @@ impl_evidence (
     ), rule_versions_seen (
         {id kbdgen:def:bundle.project, version 0}
         {id kbdgen:def:bundle.resources, version 3}
-        {id kbdgen:def:bundle.structure, version 0}
+        {id kbdgen:def:bundle.structure, version 1}
         {id kbdgen:req:bundle.fetch, version 1}
         {id kbdgen:req:bundle.layouts, version 2}
         {id kbdgen:req:bundle.layouts.autonym, version 0}
@@ -1247,7 +1249,7 @@ impl_evidence (
     ), rule_versions_seen (
         {id kbdgen:req:xcode.localization, version 1}
         {id kbdgen:req:xcode.targets, version 2}
-        {id kbdgen:req:xcode.targets.hosting-app, version 3}
+        {id kbdgen:req:xcode.targets.hosting-app, version 4}
         {id kbdgen:req:xcode.targets.keyboard-plist, version 5}
     )}
     {id targets.linux.acceptance}
@@ -1521,8 +1523,8 @@ impl_evidence (
         {impl_name main, rule kbdgen:def:layout.proofing}
         {impl_name main, rule kbdgen:req:layout.proofing.speller-keys}
     ), rule_versions_seen (
-        {id kbdgen:def:layout.proofing, version 1}
-        {id kbdgen:req:layout.proofing.speller-keys, version 1}
+        {id kbdgen:def:layout.proofing, version 2}
+        {id kbdgen:req:layout.proofing.speller-keys, version 2}
     )}
     {id targets.proofing-channel, covered_rules (
         kbdgen:req:bundle.structure.targets.proofing-channel
@@ -1536,7 +1538,7 @@ impl_evidence (
     ), covered_claims (
         {impl_name main, rule kbdgen:req:layout.proofing.tag}
     ), rule_versions_seen (
-        {id kbdgen:req:layout.proofing.tag, version 0}
+        {id kbdgen:req:layout.proofing.tag, version 1}
     )}
     {id targets.windows.dll-build, covered_rules (
         kbdgen:req:kbdl.build

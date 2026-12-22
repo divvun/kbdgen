@@ -38,37 +38,43 @@ order that desktop generators map layer tokens onto.
 
 ## Proofing package
 
-> [spec:kbdgen:def:layout.proofing+1]
-> `iOS.config.proofingPackage` and `android.config.proofingPackage`, and in
-> a v4 layout `targets.iOS.proofingPackage` and
-> `targets.android.proofingPackage` (`ldml.yaml.targets`), name the Pahkat
-> package that holds the proofing bundle the keyboard spells with. The value
-> is the YAML string `main/proofing-<tag>`, where `<tag>` is a well-formed
-> language tag in its normalised form (`se`, `et-x-plamk`). The bundle's path
-> in the installed package is `share/divvun/proofing/<tag>.drb`, or that of
-> the variant `proofingTag` names (`layout.proofing.tag`). Any other value
-> fails loading with an error naming the file, the field and the form to
-> write. kbdgen does not check that the package exists or holds the bundle.
+> [spec:kbdgen:def:layout.proofing+2]
+> `proofingPackage` and `proofingTag`, two YAML strings in `iOS.config` and
+> `android.config`, and in a v4 layout in `targets.iOS` and
+> `targets.android` (`ldml.yaml.targets`), name the proofing bundle the
+> keyboard spells with. `proofingPackage` is the Pahkat package that holds
+> it: `main/proofing-<language>`, where `<language>` is the name of the
+> language's `lang-*` repository after `lang-` (`sme`, `est-x-utee`).
+> `proofingTag` is the bundle's name in that package, the language tag of
+> its speller (`se`, `et-x-utee`). The bundle's path in the installed package
+> is `share/divvun/proofing/<proofingTag>.drb`. kbdgen uses both names as
+> written and derives neither from the other, since a repository has a
+> three-letter code where a language tag may have two.
+>
+> `<language>` MUST be a well-formed language tag in its normalised form
+> whose first subtag has three letters; any other `proofingPackage`,
+> `main/proofing-se` among them, fails loading with an error naming the
+> file, the field and the form to write. kbdgen does not check that the
+> package exists or holds the bundle.
 
-> [spec:kbdgen:req:layout.proofing.tag]
+> [spec:kbdgen:req:layout.proofing.tag+1]
 > A package holds one bundle per speller of its language: `main/proofing-crk`
-> holds `crk.drb`, `crk-Cans.drb` and `crk-x-macron.drb`. The optional
-> `proofingTag`, a YAML string beside `proofingPackage`, picks one: the
-> bundle's path is then `share/divvun/proofing/<proofingTag>.drb`. Loading
-> MUST fail, with an error naming the file and the key, when `proofingTag` is
-> not a well-formed language tag, so that the path cannot leave the folder,
-> or when its subtags before `-x-` are not in their normalised form
-> (`crk-cans`). The private-use subtags are used as written (`fkv-x-Jok`),
-> since the bundles' names keep their case. Loading MUST also fail when there
-> is a `proofingTag` and no `proofingPackage`.
+> holds `crk.drb`, `crk-Cans.drb` and `crk-x-macron.drb`. So `proofingPackage`
+> and `proofingTag` MUST come together: with only one of them, loading fails
+> with an error naming the file and the missing key. Loading MUST also fail,
+> naming the file and the key, when `proofingTag` is not a well-formed
+> language tag, so that the path cannot leave the folder, or when its subtags
+> before `-x-` are not in their normalised form (`crk-cans`). The private-use
+> subtags are used as written (`fkv-x-Jok`), since the bundles' names keep
+> their case.
 
-> [spec:kbdgen:req:layout.proofing.speller-keys+1]
+> [spec:kbdgen:req:layout.proofing.speller-keys+2]
 > A layout with `spellerPackageKey` or `spellerPath` where
-> `proofingPackage` goes MUST fail loading, whatever the key's value and
-> whichever target is built, and MUST NOT be migrated (`ldml.migrate.fields`).
-> The error names the file and the key's path, and says to write
-> `proofingPackage: main/proofing-<tag>` in place of both keys and to add
-> `proofingTag` for a variant.
+> `proofingPackage` and `proofingTag` go MUST fail loading, whatever the
+> key's value and whichever target is built, and MUST NOT be migrated
+> (`ldml.migrate.fields`). The error names the file and the key's path, and
+> says to write `proofingPackage` and `proofingTag` in place of both keys, and
+> how each is named.
 
 ## Transforms
 

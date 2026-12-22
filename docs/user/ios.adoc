@@ -56,7 +56,8 @@ displayNames:
   en: Northern Sami
 iOS:
   config:
-    proofingPackage: main/proofing-se
+    proofingPackage: main/proofing-sme
+    proofingTag: se
   primary:
     layers:
       default: |
@@ -139,7 +140,7 @@ the app receives the six characters `+\u00AD+` instead.
 ==== Spelling and contact email
 
 `iOS.config.proofingPackage` names the proofing package the app installs with
-Pahkat and spells with, and `proofingTag` a variant in it
+Pahkat, and `proofingTag` the bundle in it that the keyboard spells with
 (<<layouts-proofing>>). kbdgen writes the package to the
 keyboard's `Info.plist` as `DivvunProofingPackage`, with the path of the
 bundle in it as `DivvunProofingPath`:
@@ -147,7 +148,7 @@ bundle in it as `DivvunProofingPath`:
 [source,xml]
 ----
 <key>DivvunProofingPackage</key>
-<string>main/proofing-se</string>
+<string>main/proofing-sme</string>
 <key>DivvunProofingPath</key>
 <string>share/divvun/proofing/se.drb</string>
 <key>DivvunProofingChannel</key>
@@ -468,7 +469,7 @@ primary language, and the keyboard's position in
 |`+layout sme is a v4 layout (`format: 4`); the ios target cannot build v4 layouts yet+`
 |iOS only builds v3 layouts.
 
-|`+…/<tag>.yaml: iOS.config.spellerPath: write `proofingPackage: main/proofing-<tag>` in place of …+`
+|`+…/<tag>.yaml: iOS.config.spellerPath: write `proofingPackage: main/proofing-<language>`, …+`
 |The layout names a speller the old way; see <<layouts-proofing>>.
 
 |`Some iOS layouts are incomplete: …`

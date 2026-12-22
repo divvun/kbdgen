@@ -185,7 +185,8 @@ displayNames:
   nb: Nordsamisk
 android:
   config:
-    proofingPackage: main/proofing-se
+    proofingPackage: main/proofing-sme
+    proofingTag: se
   primary:
     layers:
       default: |
@@ -268,7 +269,7 @@ a dead key, on every layer. What it composes is written to the app, in
     }
   },
   "proofing": {
-    "package": "main/proofing-se",
+    "package": "main/proofing-sme",
     "path": "share/divvun/proofing/se.drb",
     "channel": "stable"
   }
@@ -281,7 +282,7 @@ deeper transform, in any layout of the bundle, stops the build (see
 
 ==== Spelling
 `android.config.proofingPackage` names the proofing package the app installs
-with Pahkat and spells with, and `proofingTag` a variant in it
+with Pahkat, and `proofingTag` the bundle in it that the keyboard spells with
 (<<layouts-proofing>>). kbdgen writes the package,
 the path of the bundle in it and the target's `proofingChannel` to
 `assets/layouts/<tag>.json` as `proofing`, shown above. `proofing` is `null`
@@ -405,17 +406,17 @@ Errors, which stop the build:
 |`<tag>: displayNames has no 'en' entry`
 |See <<android-names>>.
 
-|`+…/<tag>.yaml: android.config.spellerPath: write `proofingPackage: main/proofing-<tag>` in place of …+`
+|`+…/<tag>.yaml: android.config.spellerPath: write `proofingPackage: main/proofing-<language>`, …+`
 |The layout names a speller the old way; see <<layouts-proofing>>.
 
 |`+android.config.proofingPackage: "<value>" is not a proofing package; …+`
-|Write `main/proofing-<tag>`.
+|Name the package as the language's `lang-*` repository: `main/proofing-sme`.
 
 |`+android.config.proofingTag: "<value>" is not the tag of a proofing bundle; …+`
-|Write the bundle's name without `.drb`, such as `crk-Cans`.
+|Write the bundle's name without `.drb`, such as `se` or `crk-Cans`.
 
-|`android.config: proofingTag needs a proofingPackage: …`
-|Add the `proofingPackage` that holds the variant.
+|`android.config: proofingPackage needs a proofingTag, …`, `android.config: proofingTag needs a proofingPackage, …`
+|Add the missing key; the two go together.
 
 |`<tag>: android.<platform>.layers.<layer>, line <n>: the longpress entry for <key> is empty`
 |Give the key at least one long-press key, or remove its entry.

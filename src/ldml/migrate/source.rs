@@ -476,7 +476,7 @@ pub fn read(value: &Value, defects: &mut Defects) -> Result<Option<Source3>, Rea
         );
         return Ok(None);
     }
-    // [spec:kbdgen:req:layout.proofing.speller-keys+1]
+    // [spec:kbdgen:req:layout.proofing.speller-keys+2]
     if let Some(key) = speller_key(value) {
         return Err(format!("{key}: {SPELLER_KEY_FIX}"));
     }

@@ -1736,6 +1736,36 @@ children (
                     }
                 )
             }
+
+            {
+                id targets.proofing-names
+                title "A proofing package has its repository's name, and a layout names the bundle in it too"
+                kind @feat
+                deps (targets.proofing targets.proofing-variants)
+                sealed true
+                log (
+                    {
+                        at 2026-12-22T00:16:47.605901Z
+                        author "brendan@necessary.nu"
+                        kind @status
+                        text "Todo → Doing (nplan start)"
+                    }
+
+                    {
+                        at 2026-12-22T00:16:48.122944Z
+                        author "brendan@necessary.nu"
+                        kind @decision
+                        text "Decided for the whole proofing programme on 2026-12-22: Pahkat packages are named after the lang-* repository with nothing converted (main/proofing-sme), and files keep the BCP 47 tag (se.drb). Only CI turns one into the other, so a layout gives both names and kbdgen derives neither. All 166 lang-* repositories on that day started with a three-letter code, so kbdgen refuses a package whose first subtag has any other length: main/proofing-se would load and never be found on the phone."
+                    }
+
+                    {
+                        at 2026-12-22T00:19:52.624823Z
+                        author "brendan@necessary.nu"
+                        kind @status
+                        text "Doing → Done (nplan complete)"
+                    }
+                )
+            }
         )
     }
 

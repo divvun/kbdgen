@@ -813,9 +813,11 @@ targets:
     locale: fi
     xkbLayout: fi
   iOS:
-    proofingPackage: main/proofing-se
+    proofingPackage: main/proofing-sme
+    proofingTag: se
   android:
-    proofingPackage: main/proofing-se
+    proofingPackage: main/proofing-sme
+    proofingTag: se
 ----
 
 [cols="1,3",options="header"]
@@ -845,56 +847,63 @@ their English name.
 pairs it with (default `us`).
 
 |`iOS`, `android`: `proofingPackage`, `proofingTag`
-|The proofing package the keyboard spells with, and the variant in it; see
+|The proofing package and the bundle in it that the keyboard spells with; see
 <<layouts-proofing>>.
 |===
 
 [[layouts-proofing]]
 ==== Proofing package
-The iOS and Android keyboards spell with the same proofing bundle as the
-desktop programs. `proofingPackage` names the package that holds it, which
-the app installs with Pahkat: `main/proofing-<tag>`. kbdgen derives the
-bundle's path in the package, `share/divvun/proofing/<tag>.drb`, and gives
-the app both. Without a `proofingPackage` the keyboard has no spelling.
+The iOS and Android keyboards spell with the same proofing bundles as the
+desktop programs. Two keys, which go together, name the bundle:
 
-`<tag>` is the tag of the _language_, not of the layout, and comes from the
-language's `lang-*` repository: its two-letter code if it has one, else its
-three-letter code. `lang-sme` gives `main/proofing-se`, `lang-smj` gives
-`main/proofing-smj`, which the layouts `smj-NO` and `smj-SE` share, and
-`lang-crk` gives `main/proofing-crk`.
+* `proofingPackage` - the package that holds it, which the app installs with
+  Pahkat: `main/proofing-` and the name of the language's `lang-*` repository
+  after `lang-`. `lang-sme` gives `main/proofing-sme`.
+* `proofingTag` - the bundle in that package, by its file name without
+  `.drb`, which is the language tag of the speller: `se` for `se.drb`.
 
-A language with several spellers has them all in its one package.
+kbdgen gives the app the package and the bundle's path in it,
+`share/divvun/proofing/se.drb`. Without the two keys the keyboard has no
+spelling.
+
+The two names often differ. A repository is named with a three-letter code,
+while a language tag has the two-letter one where there is one:
+
+[cols="1,2,1",options="header"]
+|===
+|Layout |`proofingPackage` |`proofingTag`
+
+|`se` |`main/proofing-sme` |`se`
+|`fo` |`main/proofing-fao` |`fo`
+|`smj-NO`, `smj-SE` |`main/proofing-smj` |`smj`
+|`crk` |`main/proofing-crk` |`crk`
+|`crk-Cans` |`main/proofing-crk` |`crk-Cans`
+|`nn-Runr` |`main/proofing-nno` |`nn-Runr`
+|===
+
+Nor is `proofingTag` always the layout's own tag: `smj-NO` and `smj-SE` share
+one speller. A language with several spellers has them all in its one package.
 `main/proofing-crk` holds `crk.drb` for Plains Cree in Latin letters,
 `crk-Cans.drb` for syllabics and `crk-x-macron.drb` for Latin letters with
-macrons. Without more, a keyboard uses the bundle named as the package,
-`crk.drb`. `proofingTag` picks another, by its file name without `.drb`:
+macrons.
 
-[source,yaml]
-----
-iOS:
-  config:
-    proofingPackage: main/proofing-crk
-    proofingTag: crk-Cans
-----
-
-The keyboard then spells with `share/divvun/proofing/crk-Cans.drb`.
-`proofingTag` needs a `proofingPackage` and must be a language tag, written
-exactly as in the file name. kbdgen checks the form of both names, not that
-the package exists or holds the bundle.
+With only one of the keys, or with a package named by the language tag
+(`main/proofing-se`), kbdgen stops with an error. It does not check that the
+package exists or holds the bundle.
 
 Older layouts name a speller with `spellerPackageKey` and `spellerPath`
 instead. kbdgen refuses to load them, for every target:
 
 ....
-Error: …/layouts/se.yaml: iOS.config.spellerPackageKey: write `proofingPackage: main/proofing-<tag>` in place of spellerPackageKey and spellerPath, with the tag of the language's proofing package, such as main/proofing-se for North Sámi, and add `proofingTag` for a variant in it, such as crk-Cans
+Error: …/layouts/se.yaml: iOS.config.spellerPackageKey: write `proofingPackage: main/proofing-<language>`, named as the language's lang-* repository, and `proofingTag: <tag>`, named as the bundle in that package, in place of spellerPackageKey and spellerPath, such as main/proofing-sme and se for North Sámi
 ....
 
-Replace the two lines with `proofingPackage`, and `proofingTag` if the old
-`spellerPath` named a variant (`crk-Cans.bhfst`), in both `iOS` and
-`android`. When the file is
-one that `kbdgen fetch` copied from another bundle, change it there, then
-delete the copy before fetching again: `kbdgen fetch` loads the bundle first,
-so an old copy stops it.
+Replace the two lines with the two new ones, in both `iOS` and `android`. The
+old keys usually give the names: `…/speller-sme?platform=mobile` and
+`se.bhfst` become `main/proofing-sme` and `se`. When the file is one that
+`kbdgen fetch` copied from another bundle, change it there, then delete the
+copy before fetching again: `kbdgen fetch` loads the bundle first, so an old
+copy stops it.
 
 ==== Windows keyboard options
 The Windows keyboard options look like this:
@@ -1109,7 +1118,9 @@ targets:
     locale: fi
     xkbLayout: fi
   iOS:
-    proofingPackage: main/proofing-se
+    proofingPackage: main/proofing-sme
+    proofingTag: se
   android:
-    proofingPackage: main/proofing-se
+    proofingPackage: main/proofing-sme
+    proofingTag: se
 ----

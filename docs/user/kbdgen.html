@@ -2891,9 +2891,11 @@ to the whole bundle:</p>
     locale: fi
     xkbLayout: fi
   iOS:
-    proofingPackage: main/proofing-se
+    proofingPackage: main/proofing-sme
+    proofingTag: se
   android:
-    proofingPackage: main/proofing-se</code></pre>
+    proofingPackage: main/proofing-sme
+    proofingTag: se</code></pre>
 </div>
 </div>
 <table class="tableblock frame-all grid-all stretch">
@@ -2938,7 +2940,7 @@ pairs it with (default <code>us</code>).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>iOS</code>, <code>android</code>: <code>proofingPackage</code>, <code>proofingTag</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The proofing package the keyboard spells with, and the variant in it; see
+<td class="tableblock halign-left valign-top"><p class="tableblock">The proofing package and the bundle in it that the keyboard spells with; see
 <a href="#layouts-proofing">Proofing package</a>.</p></td>
 </tr>
 </tbody>
@@ -2946,39 +2948,88 @@ pairs it with (default <code>us</code>).</p></td>
 <div class="sect3">
 <h4 id="layouts-proofing">Proofing package</h4>
 <div class="paragraph">
-<p>The iOS and Android keyboards spell with the same proofing bundle as the
-desktop programs. <code>proofingPackage</code> names the package that holds it, which
-the app installs with Pahkat: <code>main/proofing-&lt;tag&gt;</code>. kbdgen derives the
-bundle&#8217;s path in the package, <code>share/divvun/proofing/&lt;tag&gt;.drb</code>, and gives
-the app both. Without a <code>proofingPackage</code> the keyboard has no spelling.</p>
+<p>The iOS and Android keyboards spell with the same proofing bundles as the
+desktop programs. Two keys, which go together, name the bundle:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>proofingPackage</code> - the package that holds it, which the app installs with
+Pahkat: <code>main/proofing-</code> and the name of the language&#8217;s <code>lang-*</code> repository
+after <code>lang-</code>. <code>lang-sme</code> gives <code>main/proofing-sme</code>.</p>
+</li>
+<li>
+<p><code>proofingTag</code> - the bundle in that package, by its file name without
+<code>.drb</code>, which is the language tag of the speller: <code>se</code> for <code>se.drb</code>.</p>
+</li>
+</ul>
 </div>
 <div class="paragraph">
-<p><code>&lt;tag&gt;</code> is the tag of the <em>language</em>, not of the layout, and comes from the
-language&#8217;s <code>lang-*</code> repository: its two-letter code if it has one, else its
-three-letter code. <code>lang-sme</code> gives <code>main/proofing-se</code>, <code>lang-smj</code> gives
-<code>main/proofing-smj</code>, which the layouts <code>smj-NO</code> and <code>smj-SE</code> share, and
-<code>lang-crk</code> gives <code>main/proofing-crk</code>.</p>
+<p>kbdgen gives the app the package and the bundle&#8217;s path in it,
+<code>share/divvun/proofing/se.drb</code>. Without the two keys the keyboard has no
+spelling.</p>
 </div>
 <div class="paragraph">
-<p>A language with several spellers has them all in its one package.
+<p>The two names often differ. A repository is named with a three-letter code,
+while a language tag has the two-letter one where there is one:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 50%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Layout</th>
+<th class="tableblock halign-left valign-top"><code>proofingPackage</code></th>
+<th class="tableblock halign-left valign-top"><code>proofingTag</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>se</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main/proofing-sme</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>se</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>fo</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main/proofing-fao</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>fo</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>smj-NO</code>, <code>smj-SE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main/proofing-smj</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>smj</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>crk</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main/proofing-crk</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>crk</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>crk-Cans</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main/proofing-crk</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>crk-Cans</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>nn-Runr</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main/proofing-nno</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>nn-Runr</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Nor is <code>proofingTag</code> always the layout&#8217;s own tag: <code>smj-NO</code> and <code>smj-SE</code> share
+one speller. A language with several spellers has them all in its one package.
 <code>main/proofing-crk</code> holds <code>crk.drb</code> for Plains Cree in Latin letters,
 <code>crk-Cans.drb</code> for syllabics and <code>crk-x-macron.drb</code> for Latin letters with
-macrons. Without more, a keyboard uses the bundle named as the package,
-<code>crk.drb</code>. <code>proofingTag</code> picks another, by its file name without <code>.drb</code>:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-yaml" data-lang="yaml">iOS:
-  config:
-    proofingPackage: main/proofing-crk
-    proofingTag: crk-Cans</code></pre>
-</div>
+macrons.</p>
 </div>
 <div class="paragraph">
-<p>The keyboard then spells with <code>share/divvun/proofing/crk-Cans.drb</code>.
-<code>proofingTag</code> needs a <code>proofingPackage</code> and must be a language tag, written
-exactly as in the file name. kbdgen checks the form of both names, not that
-the package exists or holds the bundle.</p>
+<p>With only one of the keys, or with a package named by the language tag
+(<code>main/proofing-se</code>), kbdgen stops with an error. It does not check that the
+package exists or holds the bundle.</p>
 </div>
 <div class="paragraph">
 <p>Older layouts name a speller with <code>spellerPackageKey</code> and <code>spellerPath</code>
@@ -2986,16 +3037,16 @@ instead. kbdgen refuses to load them, for every target:</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>Error: …/layouts/se.yaml: iOS.config.spellerPackageKey: write `proofingPackage: main/proofing-&lt;tag&gt;` in place of spellerPackageKey and spellerPath, with the tag of the language's proofing package, such as main/proofing-se for North Sámi, and add `proofingTag` for a variant in it, such as crk-Cans</pre>
+<pre>Error: …/layouts/se.yaml: iOS.config.spellerPackageKey: write `proofingPackage: main/proofing-&lt;language&gt;`, named as the language's lang-* repository, and `proofingTag: &lt;tag&gt;`, named as the bundle in that package, in place of spellerPackageKey and spellerPath, such as main/proofing-sme and se for North Sámi</pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Replace the two lines with <code>proofingPackage</code>, and <code>proofingTag</code> if the old
-<code>spellerPath</code> named a variant (<code>crk-Cans.bhfst</code>), in both <code>iOS</code> and
-<code>android</code>. When the file is
-one that <code>kbdgen fetch</code> copied from another bundle, change it there, then
-delete the copy before fetching again: <code>kbdgen fetch</code> loads the bundle first,
-so an old copy stops it.</p>
+<p>Replace the two lines with the two new ones, in both <code>iOS</code> and <code>android</code>. The
+old keys usually give the names: <code>…/speller-sme?platform=mobile</code> and
+<code>se.bhfst</code> become <code>main/proofing-sme</code> and <code>se</code>. When the file is one that
+<code>kbdgen fetch</code> copied from another bundle, change it there, then delete the
+copy before fetching again: <code>kbdgen fetch</code> loads the bundle first, so an old
+copy stops it.</p>
 </div>
 </div>
 <div class="sect3">
@@ -3256,9 +3307,11 @@ targets:
     locale: fi
     xkbLayout: fi
   iOS:
-    proofingPackage: main/proofing-se
+    proofingPackage: main/proofing-sme
+    proofingTag: se
   android:
-    proofingPackage: main/proofing-se</code></pre>
+    proofingPackage: main/proofing-sme
+    proofingTag: se</code></pre>
 </div>
 </div>
 </div>
@@ -3553,7 +3606,8 @@ written <code>\s{…}</code>, with an optional width after a colon, in key width
 <div class="content">
 <pre class="highlight"><code class="language-yaml" data-lang="yaml">iOS:
   config:
-    proofingPackage: main/proofing-se
+    proofingPackage: main/proofing-sme
+    proofingTag: se
   primary:
     layers:
       default: |
@@ -3574,7 +3628,8 @@ written <code>\s{…}</code>, with an optional width after a colon, in key width
         \s{shiftSymbols} \s{spacer:0.25} . , ? ! ' \s{spacer:0.25} \s{backspace}
 android:
   config:
-    proofingPackage: main/proofing-se
+    proofingPackage: main/proofing-sme
+    proofingTag: se
   primary:
     layers:
       default: |
@@ -6217,7 +6272,8 @@ then by language tag; this is their order in <code>KeyboardDefinitions.json</cod
   en: Northern Sami
 iOS:
   config:
-    proofingPackage: main/proofing-se
+    proofingPackage: main/proofing-sme
+    proofingTag: se
   primary:
     layers:
       default: |
@@ -6346,7 +6402,7 @@ top-level transform that is a string is passed as empty, with a warning.</p>
 <h4 id="_spelling_and_contact_email">Spelling and contact email</h4>
 <div class="paragraph">
 <p><code>iOS.config.proofingPackage</code> names the proofing package the app installs with
-Pahkat and spells with, and <code>proofingTag</code> a variant in it
+Pahkat, and <code>proofingTag</code> the bundle in it that the keyboard spells with
 (<a href="#layouts-proofing">Proofing package</a>). kbdgen writes the package to the
 keyboard&#8217;s <code>Info.plist</code> as <code>DivvunProofingPackage</code>, with the path of the
 bundle in it as <code>DivvunProofingPath</code>:</p>
@@ -6354,7 +6410,7 @@ bundle in it as <code>DivvunProofingPath</code>:</p>
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;key&gt;DivvunProofingPackage&lt;/key&gt;
-&lt;string&gt;main/proofing-se&lt;/string&gt;
+&lt;string&gt;main/proofing-sme&lt;/string&gt;
 &lt;key&gt;DivvunProofingPath&lt;/key&gt;
 &lt;string&gt;share/divvun/proofing/se.drb&lt;/string&gt;
 &lt;key&gt;DivvunProofingChannel&lt;/key&gt;
@@ -6825,7 +6881,7 @@ primary language, and the keyboard&#8217;s position in
 <td class="tableblock halign-left valign-top"><p class="tableblock">iOS only builds v3 layouts.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>…/&lt;tag&gt;.yaml: iOS.config.spellerPath: write `proofingPackage: main/proofing-&lt;tag&gt;` in place of …</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>…/&lt;tag&gt;.yaml: iOS.config.spellerPath: write `proofingPackage: main/proofing-&lt;language&gt;`, …</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">The layout names a speller the old way; see <a href="#layouts-proofing">Proofing package</a>.</p></td>
 </tr>
 <tr>
@@ -7157,7 +7213,8 @@ an android section</code> and still runs every step.</p>
   nb: Nordsamisk
 android:
   config:
-    proofingPackage: main/proofing-se
+    proofingPackage: main/proofing-sme
+    proofingTag: se
   primary:
     layers:
       default: |
@@ -7263,7 +7320,7 @@ a dead key, on every layer. What it composes is written to the app, in
     }
   },
   "proofing": {
-    "package": "main/proofing-se",
+    "package": "main/proofing-sme",
     "path": "share/divvun/proofing/se.drb",
     "channel": "stable"
   }
@@ -7280,7 +7337,7 @@ deeper transform, in any layout of the bundle, stops the build (see
 <h4 id="_spelling">Spelling</h4>
 <div class="paragraph">
 <p><code>android.config.proofingPackage</code> names the proofing package the app installs
-with Pahkat and spells with, and <code>proofingTag</code> a variant in it
+with Pahkat, and <code>proofingTag</code> the bundle in it that the keyboard spells with
 (<a href="#layouts-proofing">Proofing package</a>). kbdgen writes the package,
 the path of the bundle in it and the target&#8217;s <code>proofingChannel</code> to
 <code>assets/layouts/&lt;tag&gt;.json</code> as <code>proofing</code>, shown above. <code>proofing</code> is <code>null</code>
@@ -7458,20 +7515,20 @@ composes nothing.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">See <a href="#android-names">Names</a>.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>…/&lt;tag&gt;.yaml: android.config.spellerPath: write `proofingPackage: main/proofing-&lt;tag&gt;` in place of …</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>…/&lt;tag&gt;.yaml: android.config.spellerPath: write `proofingPackage: main/proofing-&lt;language&gt;`, …</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">The layout names a speller the old way; see <a href="#layouts-proofing">Proofing package</a>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>android.config.proofingPackage: "&lt;value&gt;" is not a proofing package; …</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Write <code>main/proofing-&lt;tag&gt;</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name the package as the language&#8217;s <code>lang-*</code> repository: <code>main/proofing-sme</code>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>android.config.proofingTag: "&lt;value&gt;" is not the tag of a proofing bundle; …</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Write the bundle&#8217;s name without <code>.drb</code>, such as <code>crk-Cans</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Write the bundle&#8217;s name without <code>.drb</code>, such as <code>se</code> or <code>crk-Cans</code>.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>android.config: proofingTag needs a proofingPackage: …</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Add the <code>proofingPackage</code> that holds the variant.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>android.config: proofingPackage needs a proofingTag, …</code>, <code>android.config: proofingTag needs a proofingPackage, …</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add the missing key; the two go together.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;tag&gt;: android.&lt;platform&gt;.layers.&lt;layer&gt;, line &lt;n&gt;: the longpress entry for &lt;key&gt; is empty</code></p></td>

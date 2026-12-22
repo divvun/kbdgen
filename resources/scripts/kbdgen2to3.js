@@ -10,12 +10,13 @@ const { displayNames, modes, deadKeys, longpress, transforms, strings, decimal, 
 
 const newDoc = {}
 
-// A version 3 layout names a proofing package, whose tag a speller's URL
-// does not give, so that is left to the author.
+// A version 3 layout names a proofing package and a bundle in it. A
+// speller's keys do not always give their names, so they are left to the
+// author.
 function reportSpeller(section, { spellerPackageKey, spellerPath }) {
     if (spellerPackageKey != null || spellerPath != null) {
         console.error(
-            `${filename}: the speller is not converted; add \`proofingPackage: main/proofing-<tag>\`, and \`proofingTag\` for a variant, to ${section}.config`,
+            `${filename}: the speller is not converted; add \`proofingPackage: main/proofing-<language>\` and \`proofingTag: <tag>\` to ${section}.config`,
         )
     }
 }

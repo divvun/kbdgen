@@ -270,7 +270,7 @@ fn load_layout(path: &Path) -> Result<Loaded, Error> {
         })?
         .insert("languageTag".to_owned(), Value::String(tag.to_string()));
 
-    // [spec:kbdgen:req:layout.proofing.speller-keys+1]
+    // [spec:kbdgen:req:layout.proofing.speller-keys+2]
     if let Some(key) = speller_key(&tree) {
         return Err(Error::SpellerKey {
             path: path.to_path_buf(),

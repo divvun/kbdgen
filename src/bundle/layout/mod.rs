@@ -480,7 +480,7 @@ mod tests {
         )
     }
 
-    // [spec:kbdgen:def:layout.proofing+1/test]
+    // [spec:kbdgen:def:layout.proofing+2/test]
     // [spec:kbdgen:req:layout.schema.targets+2/test]
     #[test]
     fn ios_and_android_each_name_a_proofing_package() -> anyhow::Result<()> {
@@ -494,7 +494,10 @@ mod tests {
                 "iOS",
                 "    proofingPackage: main/proofing-crk\n    proofingTag: crk-Cans\n",
             );
-            let android = touch_config("android", "    proofingPackage: main/proofing-smj\n");
+            let android = touch_config(
+                "android",
+                "    proofingPackage: main/proofing-sme\n    proofingTag: se\n",
+            );
             let both = layout(&(ios + &android));
             let commented_out = layout(&touch_config("iOS", "#    spellerPath: se.bhfst\n"));
 
@@ -517,7 +520,7 @@ mod tests {
                 "{ios:?}"
             );
             ensure!(
-                android.as_deref() == Some("share/divvun/proofing/smj.drb"),
+                android.as_deref() == Some("share/divvun/proofing/se.drb"),
                 "{android:?}"
             );
             ensure!(commented_out.is_none(), "{commented_out:?}");
@@ -526,13 +529,14 @@ mod tests {
         check(read())
     }
 
-    // [spec:kbdgen:def:layout.proofing+1/test]
-    // [spec:kbdgen:req:layout.proofing.tag/test]
+    // [spec:kbdgen:def:layout.proofing+2/test]
+    // [spec:kbdgen:req:layout.proofing.tag+1/test]
     #[test]
     fn other_proofing_package_values_fail_loading() -> anyhow::Result<()> {
         fn errors() -> Vec<String> {
             [
-                "proofingPackage: main/proofing-SE",
+                "proofingPackage: main/proofing-se\n    proofingTag: se",
+                "proofingPackage: main/proofing-sme",
                 "proofingPackage: main/proofing-crk\n    proofingTag: ../crk",
                 "proofingTag: crk-Cans",
             ]
@@ -550,9 +554,10 @@ mod tests {
         }
         fn check(errors: Vec<String>) -> anyhow::Result<()> {
             let expected: Vec<String> = [
-                ".proofingPackage: \"main/proofing-SE\" is not a proofing package; write main/proofing-<tag>, such as main/proofing-se",
-                ".proofingTag: \"../crk\" is not the tag of a proofing bundle; write one such as crk-Cans",
-                ": proofingTag needs a proofingPackage: it names one of the bundles in that package",
+                ".proofingPackage: \"main/proofing-se\" is not a proofing package; write main/proofing-<language>, named as the language's lang-* repository, such as main/proofing-sme for lang-sme",
+                ": proofingPackage needs a proofingTag, the bundle in that package, such as se in main/proofing-sme",
+                ".proofingTag: \"../crk\" is not the tag of a proofing bundle; write one such as se or crk-Cans",
+                ": proofingTag needs a proofingPackage, the package that holds the bundle, such as main/proofing-sme for se",
             ]
             .into_iter()
             .flat_map(|error| ["iOS", "android"].map(|section| format!("{section}.config{error}")))
@@ -563,7 +568,7 @@ mod tests {
         check(errors())
     }
 
-    // [spec:kbdgen:req:layout.proofing.speller-keys+1/test]
+    // [spec:kbdgen:req:layout.proofing.speller-keys+2/test]
     #[test]
     fn speller_keys_fail_and_say_what_to_write() -> anyhow::Result<()> {
         fn errors() -> Vec<String> {
@@ -577,7 +582,9 @@ mod tests {
                 ("android", "spellerPath: se.bhfst"),
             ]
             .map(|(section, line)| {
-                let config = format!("    {line}\n    proofingPackage: main/proofing-se\n");
+                let config = format!(
+                    "    {line}\n    proofingPackage: main/proofing-sme\n    proofingTag: se\n"
+                );
                 match load(&touch_config(section, &config)) {
                     Err(error @ Error::SpellerKey { .. }) => error.to_string(),
                     other => panic!("{section}, {line}: expected SpellerKey, got {other:?}"),
@@ -596,7 +603,7 @@ mod tests {
             for (error, key) in errors.iter().zip(keys) {
                 ensure!(
                     error.ends_with(&format!(
-                        "layouts/se.yaml: {key}: write `proofingPackage: main/proofing-<tag>` in place of spellerPackageKey and spellerPath, with the tag of the language's proofing package, such as main/proofing-se for North Sámi, and add `proofingTag` for a variant in it, such as crk-Cans"
+                        "layouts/se.yaml: {key}: write `proofingPackage: main/proofing-<language>`, named as the language's lang-* repository, and `proofingTag: <tag>`, named as the bundle in that package, in place of spellerPackageKey and spellerPath, such as main/proofing-sme and se for North Sámi"
                     )),
                     "{error}"
                 );

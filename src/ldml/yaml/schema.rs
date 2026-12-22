@@ -18,7 +18,8 @@ use super::node::{Fields, boolean, entries, flag_text, list, number_text, string
 use super::text::{Strings, Syntax, check_escapes, hex_name, output, plain};
 use super::tokens::{Token, candidates, width};
 use crate::bundle::layout::proofing::{
-    ProofingPackage, ProofingTag, SPELLER_KEY_FIX, SPELLER_KEYS, TAG_WITHOUT_PACKAGE,
+    PACKAGE_WITHOUT_TAG, ProofingPackage, ProofingTag, SPELLER_KEY_FIX, SPELLER_KEYS,
+    TAG_WITHOUT_PACKAGE,
 };
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -666,9 +667,9 @@ const WINDOWS_OPTIONS: [(&str, &str); 3] = [
     ("keyNames", "kbdgen:windowsKeyName elements"),
 ];
 
-// [spec:kbdgen:def:layout.proofing+1]
-// [spec:kbdgen:req:layout.proofing.tag]
-// [spec:kbdgen:req:layout.proofing.speller-keys+1]
+// [spec:kbdgen:def:layout.proofing+2]
+// [spec:kbdgen:req:layout.proofing.tag+1]
+// [spec:kbdgen:req:layout.proofing.speller-keys+2]
 /// Checks the proofing package and tag of a `targets.iOS` or
 /// `targets.android`, and refuses the speller keys they replace.
 fn proofing(target: &mut Fields) -> Result<()> {
@@ -679,13 +680,15 @@ fn proofing(target: &mut Fields) -> Result<()> {
     if let Some((value, at)) = &package {
         ProofingPackage::try_from(string(value, at)?.to_string()).map_err(|e| at.error(e))?;
     }
-    if let Some((value, at)) = target.take("proofingTag") {
-        ProofingTag::try_from(string(value, &at)?.to_string()).map_err(|e| at.error(e))?;
-        if package.is_none() {
-            return Err(at.error(TAG_WITHOUT_PACKAGE));
-        }
+    let tag = target.take("proofingTag");
+    if let Some((value, at)) = &tag {
+        ProofingTag::try_from(string(value, at)?.to_string()).map_err(|e| at.error(e))?;
     }
-    Ok(())
+    match (package, tag) {
+        (Some((_, at)), None) => Err(at.error(PACKAGE_WITHOUT_TAG)),
+        (None, Some((_, at))) => Err(at.error(TAG_WITHOUT_PACKAGE)),
+        _ => Ok(()),
+    }
 }
 
 // [spec:kbdgen:def:ldml.yaml.targets+2]

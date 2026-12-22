@@ -140,7 +140,7 @@ fn native_layers_take_ordinary_tokens() {
 #[test]
 fn targets_reach_the_kbdgen_namespace() {
     let yaml = sme(&format!(
-        "targets:\n  windows: {{locale: se-Latn-NO, id: sme-x, shiftLock: true, lrmRlm: true, keyNames: {{Right Alt: AltGr}}}}\n  chromeOS: {{locale: se, xkbLayout: no}}\n  android: {{proofingPackage: main/proofing-se}}\n{}",
+        "targets:\n  windows: {{locale: se-Latn-NO, id: sme-x, shiftLock: true, lrmRlm: true, keyNames: {{Right Alt: AltGr}}}}\n  chromeOS: {{locale: se, xkbLayout: no}}\n  android: {{proofingPackage: main/proofing-sme, proofingTag: se}}\n{}",
         hardware(&[("none", QWERTY)])
     ));
     let xml = xml("sme", &yaml, Host::Windows);
@@ -149,7 +149,8 @@ fn targets_reach_the_kbdgen_namespace() {
         r#"<kbdgen:windowsKeyName key="Right Alt" name="AltGr" />"#,
         r#"<kbdgen:target host="windows" name="id" value="sme-x" />"#,
         r#"<kbdgen:target host="chromeOS" name="xkbLayout" value="no" />"#,
-        r#"<kbdgen:target host="android" name="proofingPackage" value="main/proofing-se" />"#,
+        r#"<kbdgen:target host="android" name="proofingPackage" value="main/proofing-sme" />"#,
+        r#"<kbdgen:target host="android" name="proofingTag" value="se" />"#,
     ] {
         assert!(xml.contains(needle), "{needle}: {xml}");
     }
@@ -157,7 +158,7 @@ fn targets_reach_the_kbdgen_namespace() {
     let kb = &resolved.keyboard;
     assert!(kb.windows.shift_lock && kb.windows.lrm_rlm);
     assert_eq!(kb.windows.key_names["Right Alt"], "AltGr");
-    assert_eq!(resolved.extensions.targets.len(), 5);
+    assert_eq!(resolved.extensions.targets.len(), 6);
     let err = error(&sme("targets: {windows: {keyNames: {Hyper: H}}}\n"));
     assert!(
         err.ends_with("targets.windows.keyNames.Hyper: Hyper is not a Windows key name"),
@@ -170,9 +171,9 @@ fn targets_reach_the_kbdgen_namespace() {
     );
 }
 
-// [spec:kbdgen:def:layout.proofing+1/test]
-// [spec:kbdgen:req:layout.proofing.tag/test]
-// [spec:kbdgen:req:layout.proofing.speller-keys+1/test]
+// [spec:kbdgen:def:layout.proofing+2/test]
+// [spec:kbdgen:req:layout.proofing.tag+1/test]
+// [spec:kbdgen:req:layout.proofing.speller-keys+2/test]
 // [spec:kbdgen:def:ldml.yaml.targets+2/test]
 #[test]
 fn touch_targets_take_only_a_proofing_package() -> anyhow::Result<()> {
@@ -183,6 +184,7 @@ fn touch_targets_take_only_a_proofing_package() -> anyhow::Result<()> {
             "iOS: {proofingPackage: se}",
             "android: {proofingPackage: se}",
             "iOS: {proofingPackage: main/proofing-crk, proofingTag: ../crk}",
+            "iOS: {proofingPackage: main/proofing-sme}",
             "android: {proofingTag: crk-Cans}",
             "windows: {spellerPath: x}",
         ]
@@ -191,11 +193,12 @@ fn touch_targets_take_only_a_proofing_package() -> anyhow::Result<()> {
     }
     fn check(errors: Vec<String>) -> anyhow::Result<()> {
         let expected = [
-            "targets.iOS.spellerPackageKey: write `proofingPackage: main/proofing-<tag>` in place of",
-            "targets.android.spellerPath: write `proofingPackage: main/proofing-<tag>` in place of",
+            "targets.iOS.spellerPackageKey: write `proofingPackage: main/proofing-<language>`",
+            "targets.android.spellerPath: write `proofingPackage: main/proofing-<language>`",
             "targets.iOS.proofingPackage: \"se\" is not a proofing package",
             "targets.android.proofingPackage: \"se\" is not a proofing package",
             "targets.iOS.proofingTag: \"../crk\" is not the tag of a proofing bundle",
+            "targets.iOS.proofingPackage: proofingPackage needs a proofingTag",
             "targets.android.proofingTag: proofingTag needs a proofingPackage",
             "targets.windows.spellerPath: unknown field spellerPath",
         ];

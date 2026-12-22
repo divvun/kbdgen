@@ -1258,7 +1258,10 @@ mod tests {
                 .unwrap()
             };
             Written {
-                with_package: json_of(Some(json!({"proofingPackage": "main/proofing-se"}))),
+                with_package: json_of(Some(json!({
+                    "proofingPackage": "main/proofing-sme",
+                    "proofingTag": "se",
+                }))),
                 with_a_variant: json_of(Some(json!({
                     "proofingPackage": "main/proofing-crk",
                     "proofingTag": "crk-Cans",
@@ -1278,7 +1281,7 @@ mod tests {
             let package = json!({
                 "transforms": {"´": {"a": "á"}},
                 "proofing": {
-                    "package": "main/proofing-se",
+                    "package": "main/proofing-sme",
                     "path": "share/divvun/proofing/se.drb",
                     "channel": "dev",
                 },
@@ -1431,7 +1434,9 @@ mod tests {
         for (tag, name) in display_names {
             yaml.push_str(&format!("  {tag}: {name}\n"));
         }
-        yaml.push_str("android:\n  config:\n    proofingPackage: main/proofing-se\n");
+        yaml.push_str(
+            "android:\n  config:\n    proofingPackage: main/proofing-sme\n    proofingTag: se\n",
+        );
         for platform in ["primary", "tablet-600"] {
             yaml.push_str(&format!("  {platform}:\n    layers:\n      default: |\n"));
             for line in default_layer.lines() {

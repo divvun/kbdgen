@@ -58,7 +58,8 @@ The layout model is in `src/bundle/layout/`: `AndroidTarget` (`config`,
 `primary`, `tablet-600`), `AndroidPlatform` and
 `android::AndroidKbdLayer` (`default`, `shift`). `config` is a
 `proofing::MobileConfig`, which iOS shares. It checks `proofingPackage` and
-`proofingTag` and derives the bundle's path from them (`layout.proofing`). `longpress` and
+`proofingTag`, which go together, and gives the bundle's path
+(`layout.proofing`). `longpress` and
 `transforms` are top-level fields of `Layout`. `targets/android.yaml` is
 `bundle::target::Android`.
 

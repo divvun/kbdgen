@@ -207,7 +207,8 @@ written `+\s{…}+`, with an optional width after a colon, in key widths:
 ----
 iOS:
   config:
-    proofingPackage: main/proofing-se
+    proofingPackage: main/proofing-sme
+    proofingTag: se
   primary:
     layers:
       default: |
@@ -228,7 +229,8 @@ iOS:
         \s{shiftSymbols} \s{spacer:0.25} . , ? ! ' \s{spacer:0.25} \s{backspace}
 android:
   config:
-    proofingPackage: main/proofing-se
+    proofingPackage: main/proofing-sme
+    proofingTag: se
   primary:
     layers:
       default: |

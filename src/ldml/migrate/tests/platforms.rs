@@ -374,7 +374,7 @@ fn windows_keyboard_options_v3_never_read_are_dropped() {
     );
 }
 
-// [spec:kbdgen:req:layout.proofing.speller-keys+1/test]
+// [spec:kbdgen:req:layout.proofing.speller-keys+2/test]
 // [spec:kbdgen:sem:ldml.migrate.fields+3/test]
 #[test]
 fn speller_keys_stop_the_migration() -> anyhow::Result<()> {
@@ -395,7 +395,7 @@ fn speller_keys_stop_the_migration() -> anyhow::Result<()> {
         let error = migration_error.context("the layout migrated")?;
         anyhow::ensure!(
             error.contains(
-                "iOS.config.spellerPath: write `proofingPackage: main/proofing-<tag>` in place of"
+                "iOS.config.spellerPath: write `proofingPackage: main/proofing-<language>`"
             ),
             "{error}"
         );
