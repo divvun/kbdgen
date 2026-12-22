@@ -1,13 +1,13 @@
 schema_version 8
 
-last_sync_at 2026-12-22T00:04:33.865697Z
+last_sync_at 2026-12-22T00:10:53.336172Z
 
 rule_versions (
     {id kbdgen:def:android.layout-xml, version 0}
     {id kbdgen:def:android.layout-xml.name, version 1}
     {id kbdgen:def:bundle.project, version 0}
     {id kbdgen:def:bundle.resources, version 3}
-    {id kbdgen:def:bundle.structure, version 0}
+    {id kbdgen:def:bundle.structure, version 1}
     {id kbdgen:def:chromeos.extension, version 0}
     {id kbdgen:def:cli.commands, version 3}
     {id kbdgen:def:ios.keyboard-json, version 1}
@@ -286,7 +286,7 @@ rule_versions (
     {id kbdgen:req:tsf.test.vm, version 2}
     {id kbdgen:req:xcode.localization, version 1}
     {id kbdgen:req:xcode.targets, version 2}
-    {id kbdgen:req:xcode.targets.hosting-app, version 3}
+    {id kbdgen:req:xcode.targets.hosting-app, version 4}
     {id kbdgen:req:xcode.targets.keyboard-plist, version 5}
     {id kbdgen:sem:kbdl.caps, version 0}
     {id kbdgen:sem:kbdl.vk-chars.values, version 0}
@@ -414,6 +414,7 @@ derived_priorities (
     {id input.fetch-tls, priority 2, derived_at 2026-11-18T12:46:46.576107Z}
     {id input.layout, priority 0, derived_at 2026-10-05T12:48:15.670259Z}
     {id input.layout-order, priority 2, derived_at 2026-10-05T12:48:15.670259Z}
+    {id input.no-resources, priority 2, derived_at 2026-12-22T00:10:53.336172Z}
     {id input.test-bundle, priority 2, derived_at 2026-10-05T12:48:15.670259Z}
     {id input.windows-layers, priority 2, derived_at 2026-10-05T13:56:44.342691Z}
     {id ldml.conformance, priority 3, derived_at 2026-10-05T16:49:50.96484Z}
@@ -540,6 +541,7 @@ assertions (
     {id targets.linux.osk.gnome-spike, kind @complete, author "brendan@necessary.nu", at 2026-11-18T14:56:01.546971Z}
     {id targets.ios.provisioning, kind @complete, author "brendan@necessary.nu", at 2026-12-01T16:08:40.0828Z}
     {id targets.ios.swift-packages, kind @complete, author "brendan@necessary.nu", at 2026-12-21T22:16:04.458498Z}
+    {id input.no-resources, kind @complete, author "brendan@necessary.nu", at 2026-12-22T00:10:52.912003Z}
 )
 
 impl_evidence (

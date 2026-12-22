@@ -1150,7 +1150,7 @@ bundles; <a href="https://github.com/giellalt/keyboard-sme">keyboard-sme</a> hol
 │   ├── windows.yaml
 │   ├── macos.yaml
 │   └── ios.yaml
-├── resources/          icons and other files, one directory per target
+├── resources/          optional: icons, one directory per target
 │   ├── macos/
 │   │   ├── icon.png
 │   │   └── icon.se-NO.png
@@ -1161,10 +1161,11 @@ bundles; <a href="https://github.com/giellalt/keyboard-sme">keyboard-sme</a> hol
 </div>
 </div>
 <div class="paragraph">
-<p><code>project.yaml</code> and the directories <code>layouts/</code>, <code>targets/</code> and <code>resources/</code>
-must all exist, even when a directory is empty. If one is missing or cannot
-be read, <code>kbdgen target</code> and <code>kbdgen fetch</code> stop with an error before doing
-anything else.</p>
+<p><code>project.yaml</code> and the directories <code>layouts/</code> and <code>targets/</code> must exist, even
+when a directory is empty. If one is missing or cannot be read, <code>kbdgen
+target</code> and <code>kbdgen fetch</code> stop with an error before doing anything else. A
+missing <code>resources/</code> is the same as an empty one; only the iOS app needs a
+file from it, its icon.</p>
 </div>
 <div class="ulist">
 <ul>
@@ -6534,8 +6535,7 @@ to an empty string.</p>
 </table>
 <div class="paragraph">
 <p>The app icon is <code>resources/ios/icon.&lt;ext&gt;</code> (<code>icon.png</code>), and it is
-required: <code>ios build</code> fails without a <code>resources/ios</code> directory or without
-a default icon in it. Per-layout icons (<code>icon.&lt;tag&gt;.&lt;ext&gt;</code>) are ignored on
+required: <code>ios build</code> fails without it. Per-layout icons (<code>icon.&lt;tag&gt;.&lt;ext&gt;</code>) are ignored on
 iOS. The icon is resized to every size the template&#8217;s app icon set lists,
 centred on a transparent square, so use a square image of at least
 1024 pixels.</p>
@@ -6841,8 +6841,8 @@ primary language, and the keyboard&#8217;s position in
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ios init</code> needs <code>locales.en</code> in <code>project.yaml</code>.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>the bundle has no resources/ios directory</code>, <code>resources/ios has no default icon (icon.png)</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Add <code>resources/ios/icon.png</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>the app has no icon: …/resources/ios/icon.png is missing (icon.&lt;ext&gt; also works)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add the file named.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>targets/ios.yaml has no appStoreKeyJson</code>, <code>… has no teamId</code>, <code>… has no codeSignId</code></p></td>

@@ -25,7 +25,7 @@ sme.kbdgen/
 │   ├── windows.yaml
 │   ├── macos.yaml
 │   └── ios.yaml
-├── resources/          icons and other files, one directory per target
+├── resources/          optional: icons, one directory per target
 │   ├── macos/
 │   │   ├── icon.png
 │   │   └── icon.se-NO.png
@@ -35,10 +35,11 @@ sme.kbdgen/
 └── tests/              optional: typing tests for kbdgen ldml test
 ----
 
-`project.yaml` and the directories `layouts/`, `targets/` and `resources/`
-must all exist, even when a directory is empty. If one is missing or cannot
-be read, `kbdgen target` and `kbdgen fetch` stop with an error before doing
-anything else.
+`project.yaml` and the directories `layouts/` and `targets/` must exist, even
+when a directory is empty. If one is missing or cannot be read, `kbdgen
+target` and `kbdgen fetch` stop with an error before doing anything else. A
+missing `resources/` is the same as an empty one; only the iOS app needs a
+file from it, its icon.
 
 * In `layouts/` and `targets/`, kbdgen reads only files whose extension is
   exactly `.yaml`. It skips everything else without a word, including

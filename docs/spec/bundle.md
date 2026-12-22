@@ -6,12 +6,13 @@ dependency bundles.
 
 ## Structure
 
-> [spec:kbdgen:def:bundle.structure]
+> [spec:kbdgen:def:bundle.structure+1]
 > A bundle is a directory, conventionally `<name>.kbdgen`, holding
 > `project.yaml` and the directories `layouts/`, `targets/` and `resources/`.
 > Loading canonicalises the path, then reads those four in that order; any
 > missing or unreadable one aborts with an I/O error (for `project.yaml` the
-> error names the bundle path). The bundle name is the file stem of the
+> error names the bundle path), except that a missing `resources/` is the
+> same as an empty one, since git keeps no empty directory. The bundle name is the file stem of the
 > canonical path (`sme.kbdgen` → `sme`). In `layouts/` and `targets/` only
 > regular files with extension exactly `yaml` are read; others (including
 > `.yml`) are skipped. An optional `projects/` directory is ignored by loading;

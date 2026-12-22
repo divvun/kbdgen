@@ -266,8 +266,7 @@ to an empty string.
 |===
 
 The app icon is `resources/ios/icon.<ext>` (`icon.png`), and it is
-required: `ios build` fails without a `resources/ios` directory or without
-a default icon in it. Per-layout icons (`icon.<tag>.<ext>`) are ignored on
+required: `ios build` fails without it. Per-layout icons (`icon.<tag>.<ext>`) are ignored on
 iOS. The icon is resized to every size the template's app icon set lists,
 centred on a transparent square, so use a square image of at least
 1024 pixels.
@@ -481,8 +480,8 @@ primary language, and the keyboard's position in
 |`+project.yaml has no `en` locale to name the app+`
 |`ios init` needs `locales.en` in `project.yaml`.
 
-|`the bundle has no resources/ios directory`, `resources/ios has no default icon (icon.png)`
-|Add `resources/ios/icon.png`.
+|`the app has no icon: …/resources/ios/icon.png is missing (icon.<ext> also works)`
+|Add the file named.
 
 |`targets/ios.yaml has no appStoreKeyJson`, `… has no teamId`, `… has no codeSignId`
 |Set the field, or its environment variable.

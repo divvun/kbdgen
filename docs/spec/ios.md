@@ -167,7 +167,7 @@ signing material with fastlane, and archives the app with `xcodebuild`.
 > language tag; `DivvunKeyboardIndex` = the layout's 0-based position in
 > `ios.layouts`, which is also its position in the keyboard definitions file.
 
-> [spec:kbdgen:req:xcode.targets.hosting-app+3]
+> [spec:kbdgen:req:xcode.targets.hosting-app+4]
 > With an iOS target, the generator MUST rewrite, via the typed structs of
 > xcode_structures.rs (unknown keys dropped; a file that does not
 > deserialize is an error): `repo/HostingApp/Info.plist` (`HostingPlist`)
@@ -184,9 +184,10 @@ signing material with fastlane, and archives the app with `xcodebuild`.
 > pixels, N = first `size` number × the `scale` number before its `x`, via
 > `convert -resize NxN -background transparent -gravity center -extent NxN`
 > into `<idiom>-<size>@<scale>.png`, recording it as `filename`. A missing
-> `resources/ios` or icon, an unreadable `Contents.json`, `size` or `scale`,
-> or a `convert` that cannot be started or exits non-zero MUST be an error;
-> for `convert` it names the command and quotes the tail of its stderr.
+> icon, an unreadable `Contents.json`, `size` or `scale`, or a `convert` that
+> cannot be started or exits non-zero MUST be an error; for the icon it names
+> `<bundle>/resources/ios/icon.png`, and for `convert` it names the command
+> and quotes the tail of its stderr.
 
 > [spec:kbdgen:req:xcode.localization+1]
 > With an iOS target, for each project locale (`en` written `Base`), the

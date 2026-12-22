@@ -92,7 +92,7 @@ fn keyboard_plist(
     Ok(plist)
 }
 
-// [spec:kbdgen:req:xcode.targets.hosting-app+3]
+// [spec:kbdgen:req:xcode.targets.hosting-app+4]
 fn generate_hosting_plist(path: &Path, target: &iOS) -> Result<()> {
     let mut plist: HostingPlist = read_plist(path)?;
 
@@ -116,23 +116,27 @@ fn generate_hosting_plist(path: &Path, target: &iOS) -> Result<()> {
     write_plist(path, &plist)
 }
 
-// [spec:kbdgen:req:xcode.targets.hosting-app+3]
+// [spec:kbdgen:req:xcode.targets.hosting-app+4]
 fn update_entitlements(path: &Path, app_group: &str) -> Result<()> {
     let mut entitlements: EntitlementsDict = read_plist(path)?;
     entitlements.com_apple_security_application_groups = vec![app_group.to_string()];
     write_plist(path, &entitlements)
 }
 
-// [spec:kbdgen:req:xcode.targets.hosting-app+3]
+// [spec:kbdgen:req:xcode.targets.hosting-app+4]
 fn generate_icons(bundle: &KbdgenBundle, hosting_app_path: &Path) -> Result<()> {
     let icon = bundle
         .resources
         .ios
         .as_ref()
-        .context("the bundle has no resources/ios directory")?
-        .icon
-        .as_ref()
-        .context("resources/ios has no default icon (icon.png)")?;
+        .and_then(|resources| resources.icon.as_ref())
+        .with_context(|| {
+            let icon = bundle.path.join("resources/ios/icon.png");
+            format!(
+                "the app has no icon: {} is missing (icon.<ext> also works)",
+                icon.display()
+            )
+        })?;
 
     let appiconset_path = hosting_app_path.join("Images.xcassets/AppIcon.appiconset");
     let contents_path = appiconset_path.join("Contents.json");
@@ -524,7 +528,7 @@ mod tests {
     }
 
     // [spec:kbdgen:req:bundle.structure.targets.proofing-channel/test]
-    // [spec:kbdgen:req:xcode.targets.hosting-app+3/test]
+    // [spec:kbdgen:req:xcode.targets.hosting-app+4/test]
     // [spec:kbdgen:req:xcode.targets.keyboard-plist+5/test]
     #[test]
     fn both_plists_name_the_proofing_channel() -> Result<()> {
@@ -574,21 +578,30 @@ mod tests {
         check(write())
     }
 
-    // [spec:kbdgen:req:xcode.targets.hosting-app+3/test]
+    // [spec:kbdgen:req:xcode.targets.hosting-app+4/test]
     #[test]
-    fn icons_need_ios_resources() {
-        let bundle = KbdgenBundle::new_test("test".to_string(), Default::default());
-        let output = tempfile::tempdir().unwrap();
-
-        let error = generate_icons(&bundle, output.path()).unwrap_err();
-
-        assert_eq!(
-            error.to_string(),
-            "the bundle has no resources/ios directory"
-        );
+    fn a_missing_app_icon_is_named() -> Result<()> {
+        fn errors() -> Vec<String> {
+            let output = tempfile::tempdir().unwrap();
+            let mut bundle = KbdgenBundle::new_test("test".to_string(), Default::default());
+            [None, Some(Default::default())]
+                .map(|ios| {
+                    bundle.resources.ios = ios;
+                    generate_icons(&bundle, output.path())
+                        .unwrap_err()
+                        .to_string()
+                })
+                .into()
+        }
+        fn check(errors: Vec<String>) -> Result<()> {
+            let expected = "the app has no icon: /test/test/resources/ios/icon.png is missing (icon.<ext> also works)";
+            anyhow::ensure!(errors == [expected; 2], "{errors:?}");
+            Ok(())
+        }
+        check(errors())
     }
 
-    // [spec:kbdgen:req:xcode.targets.hosting-app+3/test]
+    // [spec:kbdgen:req:xcode.targets.hosting-app+4/test]
     #[test]
     fn icon_sides_are_size_times_scale() {
         assert_eq!(icon_side("83.5x83.5", "2x"), Some(167.0));

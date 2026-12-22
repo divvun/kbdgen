@@ -125,7 +125,7 @@ impl KbdgenBundle {
         }
     }
 
-    // [spec:kbdgen:def:bundle.structure]
+    // [spec:kbdgen:def:bundle.structure+1]
     pub fn name(&self) -> &str {
         self.path
             .file_stem()
@@ -153,7 +153,7 @@ impl KbdgenBundle {
     }
 }
 
-// [spec:kbdgen:def:bundle.structure]
+// [spec:kbdgen:def:bundle.structure+1]
 pub fn read_kbdgen_bundle(path: &Path) -> Result<KbdgenBundle, Error> {
     let canonical_bundle_path: PathBuf =
         canonicalize(path).map_err(|e| Error::Io(path.to_path_buf(), e))?;
@@ -337,14 +337,21 @@ where
     yaml::from_tree(raw).map_err(|e| Error::Yaml(path.to_path_buf(), e))
 }
 
+// [spec:kbdgen:def:bundle.structure+1]
 // [spec:kbdgen:def:bundle.resources+3]
 fn read_resources(path: &Path) -> Result<Resources, Error> {
     tracing::debug!("Reading resources from {}", path.display());
     let mut resources = Resources::default();
     let mut chromeos_dir: Option<PathBuf> = None;
 
-    let mut dirs = read_dir(path)
-        .map_err(|e| Error::Io(path.to_path_buf(), e))?
+    let entries = match read_dir(path) {
+        Ok(entries) => entries,
+        // Git keeps no empty directory, so a bundle with no resources comes
+        // out of a clone without one.
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(resources),
+        Err(e) => return Err(Error::Io(path.to_path_buf(), e)),
+    };
+    let mut dirs = entries
         .map(|entry| entry.map(|entry| entry.path()))
         .collect::<Result<Vec<_>, _>>()
         .map_err(|e| Error::Io(path.to_path_buf(), e))?;
@@ -717,7 +724,7 @@ mod tests {
         bundle.layouts.0.swap_remove(&tag).unwrap()
     }
 
-    // [spec:kbdgen:def:bundle.structure/test]
+    // [spec:kbdgen:def:bundle.structure+1/test]
     #[test]
     fn missing_project_file_names_bundle_path() {
         let root = tempfile::tempdir().unwrap();
@@ -730,10 +737,10 @@ mod tests {
         assert_eq!(kind, std::io::ErrorKind::NotFound);
     }
 
-    // [spec:kbdgen:def:bundle.structure/test]
+    // [spec:kbdgen:def:bundle.structure+1/test]
     #[test]
     fn missing_bundle_directories_abort_with_io_errors() {
-        for dir in [LAYOUTS_FOLDER, TARGETS_FOLDER, RESOURCES_FOLDER] {
+        for dir in [LAYOUTS_FOLDER, TARGETS_FOLDER] {
             let root = tempfile::tempdir().unwrap();
             let path = minimal_bundle(root.path(), "sme");
             fs::remove_dir_all(path.join(dir)).unwrap();
@@ -745,7 +752,43 @@ mod tests {
         }
     }
 
-    // [spec:kbdgen:def:bundle.structure/test]
+    // [spec:kbdgen:def:bundle.structure+1/test]
+    #[test]
+    fn a_missing_resources_folder_is_empty() -> anyhow::Result<()> {
+        struct Loaded {
+            without_the_folder: String,
+            with_a_file_there: Result<String, std::io::ErrorKind>,
+        }
+        fn load() -> Loaded {
+            let root = tempfile::tempdir().unwrap();
+            let path = minimal_bundle(root.path(), "sme");
+            let resources = path.join(RESOURCES_FOLDER);
+            fs::remove_dir_all(&resources).unwrap();
+            let without_the_folder = read_kbdgen_bundle(&path).unwrap().resources;
+            fs::write(&resources, "").unwrap();
+            Loaded {
+                without_the_folder: format!("{without_the_folder:?}"),
+                with_a_file_there: match read_kbdgen_bundle(&path) {
+                    Ok(bundle) => Ok(format!("{:?}", bundle.resources)),
+                    Err(error) => Err(io_error(Err(error)).1),
+                },
+            }
+        }
+        fn check(
+            Loaded {
+                without_the_folder,
+                with_a_file_there,
+            }: Loaded,
+        ) -> anyhow::Result<()> {
+            let empty = format!("{:?}", Resources::default());
+            anyhow::ensure!(without_the_folder == empty, "{without_the_folder}");
+            anyhow::ensure!(with_a_file_there.is_err(), "{with_a_file_there:?}");
+            Ok(())
+        }
+        check(load())
+    }
+
+    // [spec:kbdgen:def:bundle.structure+1/test]
     #[test]
     fn missing_bundle_path_aborts_with_io_error() {
         let root = tempfile::tempdir().unwrap();
@@ -757,7 +800,7 @@ mod tests {
         assert_eq!(kind, std::io::ErrorKind::NotFound);
     }
 
-    // [spec:kbdgen:def:bundle.structure/test]
+    // [spec:kbdgen:def:bundle.structure+1/test]
     #[test]
     fn bundle_name_is_canonical_path_stem() {
         let root = tempfile::tempdir().unwrap();
@@ -771,7 +814,7 @@ mod tests {
         assert_eq!(bundle.name(), "sme");
     }
 
-    // [spec:kbdgen:def:bundle.structure/test]
+    // [spec:kbdgen:def:bundle.structure+1/test]
     #[test]
     fn only_regular_yaml_files_are_read() {
         let root = tempfile::tempdir().unwrap();

@@ -164,6 +164,29 @@ children (
                     }
                 )
             }
+
+            {
+                id input.no-resources
+                title "Load a bundle that has no resources folder"
+                kind @fix
+                deps (input.bundle)
+                sealed true
+                log (
+                    {
+                        at 2026-12-22T00:07:51.3502Z
+                        author "brendan@necessary.nu"
+                        kind @status
+                        text "Todo → Doing (nplan start)"
+                    }
+
+                    {
+                        at 2026-12-22T00:10:52.912003Z
+                        author "brendan@necessary.nu"
+                        kind @status
+                        text "Doing → Done (nplan complete)"
+                    }
+                )
+            }
         )
     }
 
