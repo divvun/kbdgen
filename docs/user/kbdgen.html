@@ -3032,21 +3032,46 @@ macrons.</p>
 package exists or holds the bundle.</p>
 </div>
 <div class="paragraph">
-<p>Older layouts name a speller with <code>spellerPackageKey</code> and <code>spellerPath</code>
-instead. kbdgen refuses to load them, for every target:</p>
+<p>Older versions of kbdgen read <code>spellerPackageKey</code> and <code>spellerPath</code> instead,
+and ignore the two new keys. The old keys are deprecated: this version accepts
+them, whatever their values, and never uses them. So a layout that older
+versions still build has both pairs, here in format 3 (<a href="#layouts-v3">Format 3 layouts</a>):</p>
 </div>
-<div class="literalblock">
+<div class="listingblock">
 <div class="content">
-<pre>Error: …/layouts/se.yaml: iOS.config.spellerPackageKey: write `proofingPackage: main/proofing-&lt;language&gt;`, named as the language's lang-* repository, and `proofingTag: &lt;tag&gt;`, named as the bundle in that package, in place of spellerPackageKey and spellerPath, such as main/proofing-sme and se for North Sámi</pre>
+<pre class="highlight"><code class="language-yaml" data-lang="yaml">iOS:
+  config:
+    spellerPackageKey: https://pahkat.uit.no/main/packages/speller-sme?platform=mobile
+    spellerPath: se.bhfst
+    proofingPackage: main/proofing-sme
+    proofingTag: se</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Replace the two lines with the two new ones, in both <code>iOS</code> and <code>android</code>. The
-old keys usually give the names: <code>…/speller-sme?platform=mobile</code> and
-<code>se.bhfst</code> become <code>main/proofing-sme</code> and <code>se</code>. When the file is one that
-<code>kbdgen fetch</code> copied from another bundle, change it there, then delete the
-copy before fetching again: <code>kbdgen fetch</code> loads the bundle first, so an old
-copy stops it.</p>
+<p><code>kbdgen target ios</code> and <code>kbdgen target android</code> warn once for each layout that
+has the old keys. With the new keys beside them, they can be deleted once no
+older kbdgen builds the layout:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>WARN kbdgen: se: spellerPackageKey and spellerPath are deprecated and ignored; delete them once no older kbdgen reads this layout</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Without the new keys the layout still builds, but its keyboard has no
+spelling, and the warning says what to add:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>WARN kbdgen: se: spellerPackageKey and spellerPath are deprecated and ignored; without a proofingPackage in iOS.config, the keyboard gets no speller there: write `proofingPackage: main/proofing-&lt;language&gt;`, named as the language's lang-* repository, and `proofingTag: &lt;tag&gt;`, named as the bundle in that package, such as main/proofing-sme and se for North Sámi</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>kbdgen does not work the new names out from the old ones, because they are not
+always alike. Usually they are: <code>…/speller-sme?platform=mobile</code> and <code>se.bhfst</code>
+become <code>main/proofing-sme</code> and <code>se</code>. A format 4 layout with the old keys warns
+whenever it is loaded, and <code>kbdgen ldml migrate</code> leaves them out of the layout
+it writes.</p>
 </div>
 </div>
 <div class="sect3">
@@ -6881,8 +6906,9 @@ primary language, and the keyboard&#8217;s position in
 <td class="tableblock halign-left valign-top"><p class="tableblock">iOS only builds v3 layouts.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>…/&lt;tag&gt;.yaml: iOS.config.spellerPath: write `proofingPackage: main/proofing-&lt;language&gt;`, …</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The layout names a speller the old way; see <a href="#layouts-proofing">Proofing package</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;tag&gt;: spellerPackageKey and spellerPath are deprecated and ignored; …</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The layout has the keys that older versions of kbdgen read; see
+<a href="#layouts-proofing">Proofing package</a>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Some iOS layouts are incomplete: …</code></p></td>
@@ -7478,6 +7504,11 @@ subtype.</p>
 composes nothing.</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;tag&gt;: spellerPackageKey and spellerPath are deprecated and ignored; …</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The layout has the keys that older versions of kbdgen read; see
+<a href="#layouts-proofing">Proofing package</a>.</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>No resources/android/icon.png; keeping the app&#8217;s launcher icon</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">See <a href="#android-icon">Icon</a>.</p></td>
 </tr>
@@ -7513,10 +7544,6 @@ composes nothing.</p></td>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;tag&gt;: displayNames has no 'en' entry</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">See <a href="#android-names">Names</a>.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>…/&lt;tag&gt;.yaml: android.config.spellerPath: write `proofingPackage: main/proofing-&lt;language&gt;`, …</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The layout names a speller the old way; see <a href="#layouts-proofing">Proofing package</a>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>android.config.proofingPackage: "&lt;value&gt;" is not a proofing package; …</code></p></td>

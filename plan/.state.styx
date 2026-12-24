@@ -1,6 +1,6 @@
 schema_version 8
 
-last_sync_at 2026-12-22T00:19:53.756528Z
+last_sync_at 2026-12-24T00:22:02.389349Z
 
 rule_versions (
     {id kbdgen:def:android.layout-xml, version 0}
@@ -147,7 +147,7 @@ rule_versions (
     {id kbdgen:req:keylayout.keymaps.tokens, version 0}
     {id kbdgen:req:keylayout.transforms, version 1}
     {id kbdgen:req:keys.iso-order.desktop-layers, version 2}
-    {id kbdgen:req:layout.proofing.speller-keys, version 2}
+    {id kbdgen:req:layout.proofing.speller-keys, version 3}
     {id kbdgen:req:layout.proofing.tag, version 1}
     {id kbdgen:req:layout.schema.targets, version 2}
     {id kbdgen:req:layout.transforms.dead-key-entries, version 1}
@@ -342,7 +342,7 @@ rule_versions (
     {id kbdgen:sem:ldml.macos.modifiers, version 0}
     {id kbdgen:sem:ldml.macos.semantics, version 0}
     {id kbdgen:sem:ldml.migrate.dead-keys, version 1}
-    {id kbdgen:sem:ldml.migrate.fields, version 3}
+    {id kbdgen:sem:ldml.migrate.fields, version 4}
     {id kbdgen:sem:ldml.migrate.platforms, version 1}
     {id kbdgen:sem:ldml.scope.macos-rules, version 0}
     {id kbdgen:sem:ldml.xml.implied, version 1}
@@ -483,6 +483,7 @@ derived_priorities (
     {id targets.proofing, priority 6, derived_at 2026-12-21T22:03:27.166486Z}
     {id targets.proofing-channel, priority 7, derived_at 2026-12-22T00:04:33.865697Z}
     {id targets.proofing-names, priority 8, derived_at 2026-12-22T00:19:53.756528Z}
+    {id targets.proofing-speller-keys, priority 9, derived_at 2026-12-24T00:22:02.389349Z}
     {id targets.proofing-variants, priority 7, derived_at 2026-12-21T23:24:17.585148Z}
     {id targets.svg, priority 3, derived_at 2026-10-05T12:48:15.670259Z}
     {id targets.windows.dll-build, priority 3, derived_at 2026-10-05T13:56:44.342691Z}
@@ -544,6 +545,7 @@ assertions (
     {id targets.ios.swift-packages, kind @complete, author "brendan@necessary.nu", at 2026-12-21T22:16:04.458498Z}
     {id input.no-resources, kind @complete, author "brendan@necessary.nu", at 2026-12-22T00:10:52.912003Z}
     {id targets.proofing-names, kind @complete, author "brendan@necessary.nu", at 2026-12-22T00:19:52.624823Z}
+    {id targets.proofing-speller-keys, kind @complete, author "brendan@necessary.nu", at 2026-12-24T00:22:02.138538Z}
 )
 
 impl_evidence (
@@ -819,7 +821,7 @@ impl_evidence (
         {id kbdgen:req:ldml.migrate.output, version 1}
         {id kbdgen:req:ldml.migrate.survey, version 0}
         {id kbdgen:sem:ldml.migrate.dead-keys, version 1}
-        {id kbdgen:sem:ldml.migrate.fields, version 3}
+        {id kbdgen:sem:ldml.migrate.fields, version 4}
         {id kbdgen:sem:ldml.migrate.platforms, version 1}
     )}
     {id ldml.model, covered_rules (
@@ -1524,7 +1526,7 @@ impl_evidence (
         {impl_name main, rule kbdgen:req:layout.proofing.speller-keys}
     ), rule_versions_seen (
         {id kbdgen:def:layout.proofing, version 2}
-        {id kbdgen:req:layout.proofing.speller-keys, version 2}
+        {id kbdgen:req:layout.proofing.speller-keys, version 3}
     )}
     {id targets.proofing-channel, covered_rules (
         kbdgen:req:bundle.structure.targets.proofing-channel

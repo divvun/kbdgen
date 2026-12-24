@@ -469,8 +469,9 @@ primary language, and the keyboard's position in
 |`+layout sme is a v4 layout (`format: 4`); the ios target cannot build v4 layouts yet+`
 |iOS only builds v3 layouts.
 
-|`+…/<tag>.yaml: iOS.config.spellerPath: write `proofingPackage: main/proofing-<language>`, …+`
-|The layout names a speller the old way; see <<layouts-proofing>>.
+|`+<tag>: spellerPackageKey and spellerPath are deprecated and ignored; …+`
+|The layout has the keys that older versions of kbdgen read; see
+<<layouts-proofing>>.
 
 |`Some iOS layouts are incomplete: …`
 |Add the listed `keyNames` or `displayNames.en`.

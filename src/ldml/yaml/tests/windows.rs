@@ -173,14 +173,11 @@ fn targets_reach_the_kbdgen_namespace() {
 
 // [spec:kbdgen:def:layout.proofing+2/test]
 // [spec:kbdgen:req:layout.proofing.tag+1/test]
-// [spec:kbdgen:req:layout.proofing.speller-keys+2/test]
 // [spec:kbdgen:def:ldml.yaml.targets+2/test]
 #[test]
 fn touch_targets_take_only_a_proofing_package() -> anyhow::Result<()> {
     fn errors() -> Vec<String> {
         [
-            "iOS: {spellerPackageKey: x}",
-            "android: {spellerPath: x}",
             "iOS: {proofingPackage: se}",
             "android: {proofingPackage: se}",
             "iOS: {proofingPackage: main/proofing-crk, proofingTag: ../crk}",
@@ -193,8 +190,6 @@ fn touch_targets_take_only_a_proofing_package() -> anyhow::Result<()> {
     }
     fn check(errors: Vec<String>) -> anyhow::Result<()> {
         let expected = [
-            "targets.iOS.spellerPackageKey: write `proofingPackage: main/proofing-<language>`",
-            "targets.android.spellerPath: write `proofingPackage: main/proofing-<language>`",
             "targets.iOS.proofingPackage: \"se\" is not a proofing package",
             "targets.android.proofingPackage: \"se\" is not a proofing package",
             "targets.iOS.proofingTag: \"../crk\" is not the tag of a proofing bundle",
@@ -209,4 +204,64 @@ fn touch_targets_take_only_a_proofing_package() -> anyhow::Result<()> {
         Ok(())
     }
     check(errors())
+}
+
+// [spec:kbdgen:req:layout.proofing.speller-keys+3/test]
+// [spec:kbdgen:def:ldml.yaml.targets+2/test]
+#[test]
+fn speller_keys_in_touch_targets_give_one_warning() -> anyhow::Result<()> {
+    struct Loaded {
+        targets: Vec<(String, String)>,
+        warnings: Vec<String>,
+    }
+    fn loaded() -> [Loaded; 3] {
+        let speller = "spellerPackageKey: x, spellerPath: ";
+        let proofing = "proofingPackage: main/proofing-sme, proofingTag: se";
+        [
+            format!("iOS: {{{speller}, {proofing}}}, android: {{{speller}, {proofing}}}"),
+            format!("iOS: {{{speller}}}, android: {{{speller}, {proofing}}}"),
+            format!("iOS: {{{speller}}}, android: {{spellerPath: [1]}}"),
+        ]
+        .map(|targets| {
+            let layout = load_as("sme", &sme(&format!("targets: {{{targets}}}\n"))).unwrap();
+            Loaded {
+                targets: layout
+                    .targets
+                    .entries
+                    .iter()
+                    .map(|t| (t.host.clone(), t.name.clone()))
+                    .collect(),
+                warnings: layout.warnings.iter().map(ToString::to_string).collect(),
+            }
+        })
+    }
+    fn check(loaded: [Loaded; 3]) -> anyhow::Result<()> {
+        let expected = [
+            (
+                4,
+                "targets: spellerPackageKey and spellerPath are deprecated and ignored; delete them",
+            ),
+            (
+                2,
+                "without a proofingPackage in iOS, the keyboard gets no speller there",
+            ),
+            (
+                0,
+                "without a proofingPackage in iOS and android, the keyboard gets no speller there",
+            ),
+        ];
+        for (Loaded { targets, warnings }, (count, warning)) in loaded.iter().zip(expected) {
+            anyhow::ensure!(targets.len() == count, "{targets:?}");
+            anyhow::ensure!(
+                targets.iter().all(|(_, name)| name.starts_with("proofing")),
+                "{targets:?}"
+            );
+            anyhow::ensure!(
+                warnings.len() == 1 && warnings[0].contains(warning),
+                "{warnings:?}"
+            );
+        }
+        Ok(())
+    }
+    check(loaded())
 }

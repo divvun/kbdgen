@@ -68,13 +68,29 @@ order that desktop generators map layer tokens onto.
 > subtags are used as written (`fkv-x-Jok`), since the bundles' names keep
 > their case.
 
-> [spec:kbdgen:req:layout.proofing.speller-keys+2]
-> A layout with `spellerPackageKey` or `spellerPath` where
-> `proofingPackage` and `proofingTag` go MUST fail loading, whatever the
-> key's value and whichever target is built, and MUST NOT be migrated
-> (`ldml.migrate.fields`). The error names the file and the key's path, and
-> says to write `proofingPackage` and `proofingTag` in place of both keys, and
-> how each is named.
+> [spec:kbdgen:req:layout.proofing.speller-keys+3]
+> `spellerPackageKey` and `spellerPath`, which named a speller where
+> `proofingPackage` and `proofingTag` go, are deprecated. Older versions of
+> kbdgen read only those two, so a layout may have both pairs and serve
+> either version. kbdgen MUST accept each of the deprecated keys with any
+> value, null included, whether or not the layout has the new pair. It MUST
+> NOT use them, nor derive the new names from them, since a package and its
+> speller are not always named alike.
+>
+> kbdgen MUST warn once per layout file that has them, not once per key.
+> When every section with a deprecated key also has a `proofingPackage`, the
+> warning says that the deprecated keys are ignored and can be deleted once
+> no older kbdgen reads the layout. Otherwise it names the sections without
+> one and says that the keyboard gets no speller there, and how to write
+> `proofingPackage` and `proofingTag`.
+>
+> - For a v3 layout, `kbdgen target ios` and `kbdgen target android` log the
+>   warning, each about the section it builds. No other command does, since
+>   the keys concern only phones.
+> - A v4 layout warns when it is loaded (`ldml.yaml.strict`), as no phone
+>   target builds one yet (`ldml.yaml.coexistence`).
+> - `kbdgen ldml migrate` writes neither key and reports the warning as M10
+>   (`ldml.migrate.fields`).
 
 ## Transforms
 

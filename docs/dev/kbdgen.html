@@ -3264,9 +3264,10 @@ the Gradle build.</p></td>
 <code>android::AndroidKbdLayer</code> (<code>default</code>, <code>shift</code>). <code>config</code> is a
 <code>proofing::MobileConfig</code>, which iOS shares. It checks <code>proofingPackage</code> and
 <code>proofingTag</code>, which go together, and gives the bundle&#8217;s path
-(<code>layout.proofing</code>). <code>longpress</code> and
-<code>transforms</code> are top-level fields of <code>Layout</code>. <code>targets/android.yaml</code> is
-<code>bundle::target::Android</code>.</p>
+(<code>layout.proofing</code>). It also notes whether the deprecated speller keys are
+there, for the warning about them (<code>layout.proofing.speller-keys</code>).
+<code>longpress</code> and <code>transforms</code> are top-level fields of <code>Layout</code>.
+<code>targets/android.yaml</code> is <code>bundle::target::Android</code>.</p>
 </div>
 </div>
 <div class="sect2">

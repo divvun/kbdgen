@@ -384,6 +384,10 @@ Warnings, after which the build goes on:
 |A top-level transform is a plain string. Its key is still dead, but
 composes nothing.
 
+|`+<tag>: spellerPackageKey and spellerPath are deprecated and ignored; …+`
+|The layout has the keys that older versions of kbdgen read; see
+<<layouts-proofing>>.
+
 |`No resources/android/icon.png; keeping the app's launcher icon`
 |See <<android-icon>>.
 
@@ -405,9 +409,6 @@ Errors, which stop the build:
 
 |`<tag>: displayNames has no 'en' entry`
 |See <<android-names>>.
-
-|`+…/<tag>.yaml: android.config.spellerPath: write `proofingPackage: main/proofing-<language>`, …+`
-|The layout names a speller the old way; see <<layouts-proofing>>.
 
 |`+android.config.proofingPackage: "<value>" is not a proofing package; …+`
 |Name the package as the language's `lang-*` repository: `main/proofing-sme`.

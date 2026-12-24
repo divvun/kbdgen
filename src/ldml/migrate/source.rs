@@ -5,7 +5,7 @@
 use serde_json::Value;
 
 use super::defect::{Code, Defects};
-use crate::bundle::layout::proofing::{SPELLER_KEY_FIX, speller_key};
+use crate::bundle::layout::proofing::{SPELLER_KEYS, SpellerSection, speller_keys_warning};
 
 /// A desktop platform section.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -170,6 +170,7 @@ pub struct TouchSection {
     pub platforms: Vec<TouchPlatform>,
     pub dead_keys: Vec<DeadList>,
     pub config: Vec<(String, String)>,
+    pub has_speller_keys: bool,
 }
 
 /// A transform node: a leaf output or a branch from inputs to nodes.
@@ -322,12 +323,11 @@ fn dead_lists(value: &Value, path: &str) -> Result<Vec<DeadList>, ReadError> {
 /// The carried-over fields of a `config`, the others reported M10. A null
 /// `config` is omitted silently.
 fn config(
-    value: &Value,
+    entries: Vec<(&str, &Value)>,
     path: &str,
     known: &[&str],
     defects: &mut Defects,
 ) -> Result<Vec<(String, String)>, ReadError> {
-    let entries = mapping(value, path)?;
     let mut out = Vec::new();
     for (name, v) in entries {
         if known.contains(&name) {
@@ -374,7 +374,9 @@ fn desktop(
                     })
                     .collect();
             }
-            "config" => section.config = config(v, &at, platform.config_fields(), defects)?,
+            "config" => {
+                section.config = config(mapping(v, &at)?, &at, platform.config_fields(), defects)?;
+            }
             _ => {}
         }
     }
@@ -395,6 +397,7 @@ fn touch(platform: Touch, value: &Value, defects: &mut Defects) -> Result<TouchS
         platforms: Vec::new(),
         dead_keys: Vec::new(),
         config: Vec::new(),
+        has_speller_keys: false,
     };
     for (name, size) in platform.platforms() {
         if let Some((_, v)) = entries.iter().find(|(k, _)| k == name) {
@@ -416,7 +419,12 @@ fn touch(platform: Touch, value: &Value, defects: &mut Defects) -> Result<TouchS
         match *name {
             "deadKeys" => section.dead_keys = dead_lists(v, &at)?,
             "config" => {
-                section.config = config(v, &at, &["proofingPackage", "proofingTag"], defects)?;
+                let (speller, entries): (Vec<_>, Vec<_>) = mapping(v, &at)?
+                    .into_iter()
+                    .partition(|(name, _)| SPELLER_KEYS.contains(name));
+                section.has_speller_keys = !speller.is_empty();
+                section.config =
+                    config(entries, &at, &["proofingPackage", "proofingTag"], defects)?;
             }
             _ => {}
         }
@@ -476,10 +484,6 @@ pub fn read(value: &Value, defects: &mut Defects) -> Result<Option<Source3>, Rea
         );
         return Ok(None);
     }
-    // [spec:kbdgen:req:layout.proofing.speller-keys+2]
-    if let Some(key) = speller_key(value) {
-        return Err(format!("{key}: {SPELLER_KEY_FIX}"));
-    }
     unread(&entries, &TOP_LEVEL, "", defects);
     let field = |name: &str| entries.iter().find(|(k, _)| *k == name).map(|(_, v)| *v);
     let display_names = match field("displayNames") {
@@ -531,7 +535,31 @@ pub fn read(value: &Value, defects: &mut Defects) -> Result<Option<Source3>, Rea
             source.touch.push(touch(platform, v, defects)?);
         }
     }
+    report_speller_keys(&source.touch, defects);
     Ok(Some(source))
+}
+
+/// Reports the speller keys of `sections` once for the whole file.
+// [spec:kbdgen:req:layout.proofing.speller-keys+3]
+// [spec:kbdgen:sem:ldml.migrate.fields+4]
+fn report_speller_keys(sections: &[TouchSection], defects: &mut Defects) {
+    let sections: Vec<SpellerSection> = sections
+        .iter()
+        .filter(|section| section.has_speller_keys)
+        .map(|section| SpellerSection {
+            path: match section.platform {
+                Touch::Ios => "iOS.config",
+                Touch::Android => "android.config",
+            },
+            has_proofing_package: section
+                .config
+                .iter()
+                .any(|(name, _)| name == "proofingPackage"),
+        })
+        .collect();
+    if let Some(warning) = speller_keys_warning(&sections) {
+        defects.add(Code::M10, "", warning);
+    }
 }
 
 /// Whether the block scalar opened on `line` (`key: |`, `key: >-`) starts

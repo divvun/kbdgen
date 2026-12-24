@@ -1766,6 +1766,43 @@ children (
                     }
                 )
             }
+
+            {
+                id targets.proofing-speller-keys
+                title "A layout may keep the deprecated speller keys beside its proofing package"
+                kind @feat
+                deps (targets.proofing-names)
+                sealed true
+                log (
+                    {
+                        at 2026-12-24T00:05:12.487734Z
+                        author "brendan@necessary.nu"
+                        kind @status
+                        text "Todo → Doing (nplan start)"
+                    }
+
+                    {
+                        at 2026-12-24T00:22:01.743375Z
+                        author "brendan@necessary.nu"
+                        kind @decision
+                        text "Operator 2026-12-24: \"we can just keep the old lines for now ... and mark them as deprecated so parsing still works in kbdgen v4\". So spellerPackageKey and spellerPath load again and are never used, and the keyboard-* layouts have both pairs, so that kbdgen and the layouts can be merged in any order. The keys go once nothing older than this kbdgen builds a layout. keyboard-moe and keyboard-yid have only the old pair, since no public lang-* repository builds their spellers."
+                    }
+
+                    {
+                        at 2026-12-24T00:22:01.95266Z
+                        author "brendan@necessary.nu"
+                        kind @note
+                        text "sealed — decomposition asserted complete (nplan seal)"
+                    }
+
+                    {
+                        at 2026-12-24T00:22:02.138538Z
+                        author "brendan@necessary.nu"
+                        kind @status
+                        text "Doing → Done (nplan complete)"
+                    }
+                )
+            }
         )
     }
 

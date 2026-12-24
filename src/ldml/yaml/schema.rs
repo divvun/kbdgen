@@ -18,8 +18,8 @@ use super::node::{Fields, boolean, entries, flag_text, list, number_text, string
 use super::text::{Strings, Syntax, check_escapes, hex_name, output, plain};
 use super::tokens::{Token, candidates, width};
 use crate::bundle::layout::proofing::{
-    PACKAGE_WITHOUT_TAG, ProofingPackage, ProofingTag, SPELLER_KEY_FIX, SPELLER_KEYS,
-    TAG_WITHOUT_PACKAGE,
+    PACKAGE_WITHOUT_TAG, ProofingPackage, ProofingTag, SPELLER_KEYS, SpellerSection,
+    TAG_WITHOUT_PACKAGE, speller_keys_warning,
 };
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -669,13 +669,9 @@ const WINDOWS_OPTIONS: [(&str, &str); 3] = [
 
 // [spec:kbdgen:def:layout.proofing+2]
 // [spec:kbdgen:req:layout.proofing.tag+1]
-// [spec:kbdgen:req:layout.proofing.speller-keys+2]
 /// Checks the proofing package and tag of a `targets.iOS` or
-/// `targets.android`, and refuses the speller keys they replace.
+/// `targets.android`.
 fn proofing(target: &mut Fields) -> Result<()> {
-    if let Some((_, at)) = SPELLER_KEYS.iter().find_map(|key| target.take(key)) {
-        return Err(at.error(SPELLER_KEY_FIX));
-    }
     let package = target.take("proofingPackage");
     if let Some((value, at)) = &package {
         ProofingPackage::try_from(string(value, at)?.to_string()).map_err(|e| at.error(e))?;
@@ -693,12 +689,20 @@ fn proofing(target: &mut Fields) -> Result<()> {
 
 // [spec:kbdgen:def:ldml.yaml.targets+2]
 // [spec:kbdgen:req:ldml.yaml.ldml-ref+3]
+// [spec:kbdgen:req:layout.proofing.speller-keys+3]
 /// `targets`: each host's fields, the `windows` flags, and `keyNames`
 /// entries, each naming an entry of `kbdl.key-names`. A layout with
-/// `ldml:` takes the `windows` keyboard options from its file only.
-fn targets(value: &Value, at: &At, with_ldml: bool) -> Result<Targets4> {
+/// `ldml:` takes the `windows` keyboard options from its file only. The
+/// deprecated speller keys of `iOS` and `android` give one warning.
+fn targets(
+    value: &Value,
+    at: &At,
+    with_ldml: bool,
+    warnings: &mut Vec<YamlProblem>,
+) -> Result<Targets4> {
     let mut f = Fields::new(value, at)?;
     let mut out = Targets4::default();
+    let mut speller_sections = Vec::new();
     for (host, names) in TARGET_FIELDS {
         let Some((v, a)) = f.take(host) else {
             continue;
@@ -706,6 +710,16 @@ fn targets(value: &Value, at: &At, with_ldml: bool) -> Result<Targets4> {
         let mut t = Fields::new(v, &a)?;
         if matches!(host, "iOS" | "android") {
             proofing(&mut t)?;
+            let present = t.names();
+            if SPELLER_KEYS.iter().any(|key| present.contains(key)) {
+                speller_sections.push(SpellerSection {
+                    path: host,
+                    has_proofing_package: present.contains(&"proofingPackage"),
+                });
+            }
+            for key in SPELLER_KEYS {
+                t.take(key);
+            }
         }
         for name in names {
             if let Some(value) = optional_string(&mut t, name)? {
@@ -745,6 +759,7 @@ fn targets(value: &Value, at: &At, with_ldml: bool) -> Result<Targets4> {
         t.finish()?;
     }
     f.finish()?;
+    warnings.extend(speller_keys_warning(&speller_sections).map(|warning| at.warning(warning)));
     Ok(out)
 }
 
@@ -841,6 +856,7 @@ pub fn parse(file: &str, path: &Path, tag: &str, value: &Value) -> Result<Layout
         Some((v, a)) => variables(v, &a, &mut strings)?,
         None => Vec::new(),
     };
+    let mut warnings = Vec::new();
     let mut layout = Layout4 {
         file: file.to_string(),
         dir: dir.clone(),
@@ -914,7 +930,7 @@ pub fn parse(file: &str, path: &Path, tag: &str, value: &Value) -> Result<Layout
             None => Vec::new(),
         },
         targets: match f.take("targets") {
-            Some((v, a)) => targets(v, &a, with_ldml)?,
+            Some((v, a)) => targets(v, &a, with_ldml, &mut warnings)?,
             None => Targets4::default(),
         },
         warnings: Vec::new(),
@@ -936,6 +952,7 @@ pub fn parse(file: &str, path: &Path, tag: &str, value: &Value) -> Result<Layout
     }
     f.finish()?;
     layout.strings = strings;
-    layout.warnings = unused_dead_keys(&layout);
+    warnings.extend(unused_dead_keys(&layout));
+    layout.warnings = warnings;
     Ok(layout)
 }

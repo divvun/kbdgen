@@ -59,9 +59,10 @@ The layout model is in `src/bundle/layout/`: `AndroidTarget` (`config`,
 `android::AndroidKbdLayer` (`default`, `shift`). `config` is a
 `proofing::MobileConfig`, which iOS shares. It checks `proofingPackage` and
 `proofingTag`, which go together, and gives the bundle's path
-(`layout.proofing`). `longpress` and
-`transforms` are top-level fields of `Layout`. `targets/android.yaml` is
-`bundle::target::Android`.
+(`layout.proofing`). It also notes whether the deprecated speller keys are
+there, for the warning about them (`layout.proofing.speller-keys`).
+`longpress` and `transforms` are top-level fields of `Layout`.
+`targets/android.yaml` is `bundle::target::Android`.
 
 === Toolchain
 Each external tool is started with `std::process::Command` and its output

@@ -50,7 +50,7 @@ manual-review table, per-bundle survey) and §6; `docs/spec/{layout,kbdl,macos,i
 > a defect (`kbdl.dead-keys`). A token that only the decoded comparison
 > makes dead becomes dead, reported as M17.
 
-> [spec:kbdgen:sem:ldml.migrate.fields+3]
+> [spec:kbdgen:sem:ldml.migrate.fields+4]
 > The following carry over:
 >
 > - `displayNames` and `decimal` unchanged
@@ -61,8 +61,9 @@ manual-review table, per-bundle survey) and §6; `docs/spec/{layout,kbdl,macos,i
 > - `windows.config` {`locale`, `id`} → `targets.windows`
 > - `chromeOS.config` → `targets.chromeOS`
 > - `iOS.config` and `android.config` {`proofingPackage`, `proofingTag`} →
->   `targets.iOS` and `targets.android`; speller keys in them are an error
->   (`layout.proofing.speller-keys`)
+>   `targets.iOS` and `targets.android`; the deprecated speller keys in them
+>   are dropped, and reported once for the file (M10) with the warning of
+>   `layout.proofing.speller-keys`
 > - `\s{…}` tokens unchanged; a desktop `\u{0}` stays `\u{0}`, which means
 >   no key, and a touch `\u{0}` becomes `\s{gap}` (M14)
 >

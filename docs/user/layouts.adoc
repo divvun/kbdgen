@@ -891,19 +891,41 @@ With only one of the keys, or with a package named by the language tag
 (`main/proofing-se`), kbdgen stops with an error. It does not check that the
 package exists or holds the bundle.
 
-Older layouts name a speller with `spellerPackageKey` and `spellerPath`
-instead. kbdgen refuses to load them, for every target:
+Older versions of kbdgen read `spellerPackageKey` and `spellerPath` instead,
+and ignore the two new keys. The old keys are deprecated: this version accepts
+them, whatever their values, and never uses them. So a layout that older
+versions still build has both pairs, here in format 3 (<<layouts-v3>>):
+
+[source,yaml]
+----
+iOS:
+  config:
+    spellerPackageKey: https://pahkat.uit.no/main/packages/speller-sme?platform=mobile
+    spellerPath: se.bhfst
+    proofingPackage: main/proofing-sme
+    proofingTag: se
+----
+
+`kbdgen target ios` and `kbdgen target android` warn once for each layout that
+has the old keys. With the new keys beside them, they can be deleted once no
+older kbdgen builds the layout:
 
 ....
-Error: …/layouts/se.yaml: iOS.config.spellerPackageKey: write `proofingPackage: main/proofing-<language>`, named as the language's lang-* repository, and `proofingTag: <tag>`, named as the bundle in that package, in place of spellerPackageKey and spellerPath, such as main/proofing-sme and se for North Sámi
+WARN kbdgen: se: spellerPackageKey and spellerPath are deprecated and ignored; delete them once no older kbdgen reads this layout
 ....
 
-Replace the two lines with the two new ones, in both `iOS` and `android`. The
-old keys usually give the names: `…/speller-sme?platform=mobile` and
-`se.bhfst` become `main/proofing-sme` and `se`. When the file is one that
-`kbdgen fetch` copied from another bundle, change it there, then delete the
-copy before fetching again: `kbdgen fetch` loads the bundle first, so an old
-copy stops it.
+Without the new keys the layout still builds, but its keyboard has no
+spelling, and the warning says what to add:
+
+....
+WARN kbdgen: se: spellerPackageKey and spellerPath are deprecated and ignored; without a proofingPackage in iOS.config, the keyboard gets no speller there: write `proofingPackage: main/proofing-<language>`, named as the language's lang-* repository, and `proofingTag: <tag>`, named as the bundle in that package, such as main/proofing-sme and se for North Sámi
+....
+
+kbdgen does not work the new names out from the old ones, because they are not
+always alike. Usually they are: `…/speller-sme?platform=mobile` and `se.bhfst`
+become `main/proofing-sme` and `se`. A format 4 layout with the old keys warns
+whenever it is loaded, and `kbdgen ldml migrate` leaves them out of the layout
+it writes.
 
 ==== Windows keyboard options
 The Windows keyboard options look like this:

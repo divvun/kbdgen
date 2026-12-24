@@ -6,7 +6,7 @@ use indexmap::IndexMap;
 use language_tags::LanguageTag;
 
 use layout::Layout;
-use layout::proofing::{SPELLER_KEY_FIX, speller_key};
+use layout::proofing::{SpellerSection, speller_keys_warning};
 use project::Project;
 use serde::de::IgnoredAny;
 use serde_json::Value;
@@ -123,6 +123,28 @@ impl KbdgenBundle {
             }
             _ => Ok(()),
         }
+    }
+
+    // [spec:kbdgen:req:layout.proofing.speller-keys+3]
+    /// A warning for each layout with deprecated speller keys in the section
+    /// that `target` builds; none unless `target` is `ios` or `android`.
+    pub fn speller_keys_warnings(&self, target: &str) -> Vec<String> {
+        self.layouts
+            .iter()
+            .filter_map(|(tag, layout)| {
+                let (path, config) = match target {
+                    "ios" => ("iOS.config", &layout.i_os.as_ref()?.config),
+                    "android" => ("android.config", layout.android.as_ref()?.config.as_ref()?),
+                    _ => return None,
+                };
+                let sections = config.has_speller_keys.then_some(SpellerSection {
+                    path,
+                    has_proofing_package: config.proofing.is_some(),
+                });
+                let warning = speller_keys_warning(sections.as_slice())?;
+                Some(format!("{tag}: {warning}"))
+            })
+            .collect()
     }
 
     // [spec:kbdgen:def:bundle.structure+1]
@@ -269,14 +291,6 @@ fn load_layout(path: &Path) -> Result<Loaded, Error> {
             path: path.to_path_buf(),
         })?
         .insert("languageTag".to_owned(), Value::String(tag.to_string()));
-
-    // [spec:kbdgen:req:layout.proofing.speller-keys+2]
-    if let Some(key) = speller_key(&tree) {
-        return Err(Error::SpellerKey {
-            path: path.to_path_buf(),
-            key,
-        });
-    }
 
     let mut layout: Layout =
         yaml::from_tree(tree).map_err(|e| Error::Yaml(path.to_path_buf(), e))?;
@@ -508,9 +522,6 @@ pub enum Error {
         path.display()
     )]
     WindowsTargetOption { path: PathBuf, field: &'static str },
-
-    #[error("{}: {key}: {SPELLER_KEY_FIX}", path.display())]
-    SpellerKey { path: PathBuf, key: String },
 
     #[error(
         "layout {tag} is a v4 layout (`format: 4`); the {target} target cannot build v4 layouts yet"

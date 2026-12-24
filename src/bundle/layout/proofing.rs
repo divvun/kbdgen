@@ -1,14 +1,41 @@
 use language_tags::LanguageTag;
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
+use serde::de::IgnoredAny;
+use serde::{Deserialize, Deserializer, Serialize};
 
 const PACKAGE_PREFIX: &str = "main/proofing-";
 
-/// The `config` keys that named a speller before `proofingPackage`.
+/// The deprecated `config` keys that name a speller. Only older versions of
+/// kbdgen use them.
+// [spec:kbdgen:req:layout.proofing.speller-keys+3]
 pub const SPELLER_KEYS: [&str; 2] = ["spellerPackageKey", "spellerPath"];
 
-/// The advice every error about a [`SPELLER_KEYS`] key gives.
-pub const SPELLER_KEY_FIX: &str = "write `proofingPackage: main/proofing-<language>`, named as the language's lang-* repository, and `proofingTag: <tag>`, named as the bundle in that package, in place of spellerPackageKey and spellerPath, such as main/proofing-sme and se for North Sámi";
+/// A section of a layout file that has a [`SPELLER_KEYS`] key.
+pub struct SpellerSection<'a> {
+    /// Its path, such as `iOS.config`.
+    pub path: &'a str,
+    pub has_proofing_package: bool,
+}
+
+/// The one warning about the [`SPELLER_KEYS`] of a layout file, given all
+/// its sections that have them; none when none has.
+// [spec:kbdgen:req:layout.proofing.speller-keys+3]
+pub fn speller_keys_warning(sections: &[SpellerSection]) -> Option<String> {
+    let without_package: Vec<&str> = sections
+        .iter()
+        .filter(|section| !section.has_proofing_package)
+        .map(|section| section.path)
+        .collect();
+    if sections.is_empty() {
+        None
+    } else if without_package.is_empty() {
+        Some("spellerPackageKey and spellerPath are deprecated and ignored; delete them once no older kbdgen reads this layout".to_owned())
+    } else {
+        Some(format!(
+            "spellerPackageKey and spellerPath are deprecated and ignored; without a proofingPackage in {}, the keyboard gets no speller there: write `proofingPackage: main/proofing-<language>`, named as the language's lang-* repository, and `proofingTag: <tag>`, named as the bundle in that package, such as main/proofing-sme and se for North Sámi",
+            without_package.join(" and ")
+        ))
+    }
+}
 
 pub const PACKAGE_WITHOUT_TAG: &str = "proofingPackage needs a proofingTag, the bundle in that package, such as se in main/proofing-sme";
 
@@ -102,6 +129,16 @@ impl Proofing {
 struct MobileConfigKeys {
     proofing_package: Option<ProofingPackage>,
     proofing_tag: Option<ProofingTag>,
+    #[serde(default, deserialize_with = "is_present", skip_serializing)]
+    speller_package_key: bool,
+    #[serde(default, deserialize_with = "is_present", skip_serializing)]
+    speller_path: bool,
+}
+
+/// Reads a key as `true`, whatever its value.
+// [spec:kbdgen:req:layout.proofing.speller-keys+3]
+fn is_present<'de, D: Deserializer<'de>>(value: D) -> Result<bool, D::Error> {
+    IgnoredAny::deserialize(value).map(|_| true)
 }
 
 /// The `config` of a layout's `iOS` or `android` section.
@@ -110,6 +147,7 @@ struct MobileConfigKeys {
 #[serde(try_from = "MobileConfigKeys", into = "MobileConfigKeys")]
 pub struct MobileConfig {
     pub proofing: Option<Proofing>,
+    pub has_speller_keys: bool,
 }
 
 // [spec:kbdgen:req:layout.proofing.tag+1]
@@ -123,7 +161,10 @@ impl TryFrom<MobileConfigKeys> for MobileConfig {
             (None, Some(_)) => return Err(TAG_WITHOUT_PACKAGE),
             (None, None) => None,
         };
-        Ok(MobileConfig { proofing })
+        Ok(MobileConfig {
+            proofing,
+            has_speller_keys: keys.speller_package_key || keys.speller_path,
+        })
     }
 }
 
@@ -136,21 +177,10 @@ impl From<MobileConfig> for MobileConfigKeys {
         MobileConfigKeys {
             proofing_package,
             proofing_tag,
+            speller_package_key: false,
+            speller_path: false,
         }
     }
-}
-
-/// The first [`SPELLER_KEYS`] key in the `config` of a v3 layout's `iOS` or
-/// `android` section, by its path.
-// [spec:kbdgen:req:layout.proofing.speller-keys+2]
-pub fn speller_key(layout: &Value) -> Option<String> {
-    ["iOS", "android"].into_iter().find_map(|section| {
-        let config = layout.get(section)?.get("config")?;
-        SPELLER_KEYS
-            .into_iter()
-            .find(|key| config.get(key).is_some())
-            .map(|key| format!("{section}.config.{key}"))
-    })
 }
 
 #[cfg(test)]

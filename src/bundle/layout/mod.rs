@@ -499,7 +499,10 @@ mod tests {
                 "    proofingPackage: main/proofing-sme\n    proofingTag: se\n",
             );
             let both = layout(&(ios + &android));
-            let commented_out = layout(&touch_config("iOS", "#    spellerPath: se.bhfst\n"));
+            let commented_out = layout(&touch_config(
+                "iOS",
+                "#    proofingPackage: main/proofing-sme\n",
+            ));
 
             let path_in = |config: MobileConfig| Some(config.proofing?.bundle_path());
             Paths {
@@ -568,49 +571,97 @@ mod tests {
         check(errors())
     }
 
-    // [spec:kbdgen:req:layout.proofing.speller-keys+2/test]
+    const SPELLER: &str = "    spellerPackageKey: https://example.com/speller-smj?platform=mobile\n    spellerPath: smj.bhfst\n";
+    const PROOFING: &str = "    proofingPackage: main/proofing-sme\n    proofingTag: se\n";
+
+    // [spec:kbdgen:req:layout.proofing.speller-keys+3/test]
     #[test]
-    fn speller_keys_fail_and_say_what_to_write() -> anyhow::Result<()> {
-        fn errors() -> Vec<String> {
+    fn speller_keys_are_accepted_and_never_used() -> anyhow::Result<()> {
+        fn bundle_paths() -> Vec<Option<String>> {
             [
-                ("iOS", "spellerPackageKey: https://example.com/speller-sme"),
-                ("iOS", "spellerPath:"),
-                (
-                    "android",
-                    "spellerPackageKey: https://example.com/speller-sme",
-                ),
-                ("android", "spellerPath: se.bhfst"),
+                &format!("{SPELLER}{PROOFING}"),
+                &format!("{PROOFING}{SPELLER}"),
+                SPELLER,
+                "    spellerPackageKey: https://example.com/speller-sme\n",
+                "    spellerPath: se.bhfst\n",
+                "    spellerPackageKey:\n    spellerPath:\n",
+                "    spellerPackageKey: 1\n    spellerPath: [{a: 1.5}, true]\n",
             ]
-            .map(|(section, line)| {
-                let config = format!(
-                    "    {line}\n    proofingPackage: main/proofing-sme\n    proofingTag: se\n"
-                );
-                match load(&touch_config(section, &config)) {
-                    Err(error @ Error::SpellerKey { .. }) => error.to_string(),
-                    other => panic!("{section}, {line}: expected SpellerKey, got {other:?}"),
-                }
+            .iter()
+            .flat_map(|config| {
+                let ios = layout(&touch_config("iOS", config)).i_os.unwrap().config;
+                let android = layout(&touch_config("android", config)).android.unwrap();
+                [ios, android.config.unwrap()]
             })
-            .into()
+            .map(|config| Some(config.proofing?.bundle_path()))
+            .collect()
         }
-        fn check(errors: Vec<String>) -> anyhow::Result<()> {
-            let keys = [
-                "iOS.config.spellerPackageKey",
-                "iOS.config.spellerPath",
-                "android.config.spellerPackageKey",
-                "android.config.spellerPath",
-            ];
-            ensure!(errors.len() == keys.len(), "{errors:#?}");
-            for (error, key) in errors.iter().zip(keys) {
-                ensure!(
-                    error.ends_with(&format!(
-                        "layouts/se.yaml: {key}: write `proofingPackage: main/proofing-<language>`, named as the language's lang-* repository, and `proofingTag: <tag>`, named as the bundle in that package, in place of spellerPackageKey and spellerPath, such as main/proofing-sme and se for North Sámi"
-                    )),
-                    "{error}"
-                );
-            }
+        fn check(paths: Vec<Option<String>>) -> anyhow::Result<()> {
+            let (both_pairs, speller_only) = paths.split_at(4);
+            ensure!(
+                both_pairs
+                    .iter()
+                    .all(|path| path.as_deref() == Some("share/divvun/proofing/se.drb")),
+                "{both_pairs:?}"
+            );
+            ensure!(speller_only.iter().all(Option::is_none), "{speller_only:?}");
+            ensure!(speller_only.len() == 10, "{speller_only:?}");
             Ok(())
         }
-        check(errors())
+        check(bundle_paths())
+    }
+
+    // [spec:kbdgen:req:layout.proofing.speller-keys+3/test]
+    #[test]
+    fn phone_targets_warn_once_about_speller_keys() -> anyhow::Result<()> {
+        fn warnings() -> Vec<(&'static str, Vec<String>)> {
+            let root = tempfile::tempdir().unwrap();
+            let layouts = [
+                ("se", format!("{SPELLER}{PROOFING}"), SPELLER.to_owned()),
+                ("sma", PROOFING.to_owned(), PROOFING.to_owned()),
+                ("smj", "    spellerPath:\n".to_owned(), String::new()),
+            ]
+            .map(|(tag, ios, android)| {
+                let yaml = touch_config("iOS", &ios) + &touch_config("android", &android);
+                (tag, format!("displayNames:\n  {tag}: x\n{yaml}"))
+            });
+            let layouts = layouts.each_ref().map(|(tag, yaml)| (*tag, yaml.as_str()));
+            let path = fixture::write_bundle(root.path(), "phones", &layouts, &[], &[]);
+            let bundle = read_kbdgen_bundle(&path).unwrap();
+            ["ios", "android", "windows", "macos", "chromeos", "linux"]
+                .map(|target| (target, bundle.speller_keys_warnings(target)))
+                .into()
+        }
+        fn check(warnings: Vec<(&'static str, Vec<String>)>) -> anyhow::Result<()> {
+            let ignored = "spellerPackageKey and spellerPath are deprecated and ignored";
+            let no_speller = |section: &str| {
+                format!(
+                    "{ignored}; without a proofingPackage in {section}, the keyboard gets no speller there: write `proofingPackage: main/proofing-<language>`, named as the language's lang-* repository, and `proofingTag: <tag>`, named as the bundle in that package, such as main/proofing-sme and se for North Sámi"
+                )
+            };
+            let expected = [
+                (
+                    "ios",
+                    vec![
+                        format!(
+                            "se: {ignored}; delete them once no older kbdgen reads this layout"
+                        ),
+                        format!("smj: {}", no_speller("iOS.config")),
+                    ],
+                ),
+                (
+                    "android",
+                    vec![format!("se: {}", no_speller("android.config"))],
+                ),
+                ("windows", vec![]),
+                ("macos", vec![]),
+                ("chromeos", vec![]),
+                ("linux", vec![]),
+            ];
+            ensure!(warnings == expected, "{warnings:#?}");
+            Ok(())
+        }
+        check(warnings())
     }
 
     // [spec:kbdgen:req:layout.schema.targets+2/test]

@@ -1,8 +1,6 @@
 //! `ldml.migrate.platforms`, `ldml.migrate.dead-keys` and
 //! `ldml.migrate.fields` on small v3 layouts.
 
-use anyhow::Context as _;
-
 use super::*;
 
 fn layer_rows(m: &Migration, variant: &str, key: &str) -> Vec<Vec<String>> {
@@ -326,7 +324,7 @@ fn dead_keys_follow_each_platform_rule() {
     assert_eq!(touch["tablet"]["layers"]["base"].as_str(), Some("\\d{´}\n"));
 }
 
-// [spec:kbdgen:sem:ldml.migrate.fields+3/test]
+// [spec:kbdgen:sem:ldml.migrate.fields+4/test]
 #[test]
 fn fields_carry_over_with_escapes_decoded() {
     let m = migrate(&format!(
@@ -348,7 +346,7 @@ fn fields_carry_over_with_escapes_decoded() {
     assert!(v.get("impliedLayers").is_none() && v.get("normalization").is_none());
 }
 
-// [spec:kbdgen:sem:ldml.migrate.fields+3/test]
+// [spec:kbdgen:sem:ldml.migrate.fields+4/test]
 #[test]
 fn windows_keyboard_options_v3_never_read_are_dropped() {
     let m = migrate(&format!(
@@ -374,37 +372,61 @@ fn windows_keyboard_options_v3_never_read_are_dropped() {
     );
 }
 
-// [spec:kbdgen:req:layout.proofing.speller-keys+2/test]
-// [spec:kbdgen:sem:ldml.migrate.fields+3/test]
+const ANDROID_WITH_SPELLER: &str = "android:\n  config:\n    spellerPackageKey: https://example.com/speller-smj\n    spellerPath:\n  primary:\n    layers:\n      default: a\n  tablet-600:\n    layers:\n      default: a\n";
+
+// [spec:kbdgen:req:layout.proofing.speller-keys+3/test]
+// [spec:kbdgen:sem:ldml.migrate.fields+4/test]
 #[test]
-fn speller_keys_stop_the_migration() -> anyhow::Result<()> {
-    fn migration_error() -> Option<String> {
-        let yaml = IOS.replace(
-            "proofingPackage: main/proofing-crk",
-            "spellerPath: crk.bhfst",
-        );
-        migrate_text(
-            Path::new("layouts/se.yaml"),
-            "se",
-            &format!("displayNames:\n  se: Davvisámegiella\n{yaml}"),
-        )
-        .err()
-        .map(|error| error.to_string())
+fn speller_keys_are_dropped_with_one_warning() -> anyhow::Result<()> {
+    struct Migrated {
+        blocked: bool,
+        targets: serde_json::Value,
+        dropped: Vec<(String, String)>,
     }
-    fn check(migration_error: Option<String>) -> anyhow::Result<()> {
-        let error = migration_error.context("the layout migrated")?;
-        anyhow::ensure!(
-            error.contains(
-                "iOS.config.spellerPath: write `proofingPackage: main/proofing-<language>`"
-            ),
-            "{error}"
-        );
+    fn migrated() -> [Migrated; 2] {
+        let speller =
+            "    spellerPackageKey: https://example.com/speller-crk\n    spellerPath: crk.bhfst\n";
+        let ios = IOS.replace("  config:\n", &format!("  config:\n{speller}"));
+        let without_package = format!("{ios}{ANDROID_WITH_SPELLER}");
+        [ios, without_package].map(|yaml| {
+            let m = migrate(&yaml);
+            Migrated {
+                blocked: m.blocked(),
+                targets: value(&m)["targets"].clone(),
+                dropped: with_code(&m, Code::M10)
+                    .iter()
+                    .map(|d| (d.path.clone(), d.message.clone()))
+                    .collect(),
+            }
+        })
+    }
+    fn check(migrated: [Migrated; 2]) -> anyhow::Result<()> {
+        let warnings = [
+            "spellerPackageKey and spellerPath are deprecated and ignored; delete them once no older kbdgen reads this layout",
+            "spellerPackageKey and spellerPath are deprecated and ignored; without a proofingPackage in android.config, the keyboard gets no speller there: write `proofingPackage: main/proofing-<language>`",
+        ];
+        for (migrated, warning) in migrated.iter().zip(warnings) {
+            anyhow::ensure!(!migrated.blocked, "{:?}", migrated.dropped);
+            anyhow::ensure!(
+                migrated.targets
+                    == serde_json::json!({
+                        "iOS": {"proofingPackage": "main/proofing-crk", "proofingTag": "crk-Cans"}
+                    }),
+                "{}",
+                migrated.targets
+            );
+            let [(path, message)] = migrated.dropped.as_slice() else {
+                anyhow::bail!("{:?}", migrated.dropped);
+            };
+            anyhow::ensure!(path.is_empty(), "{path}");
+            anyhow::ensure!(message.starts_with(warning), "{message}");
+        }
         Ok(())
     }
-    check(migration_error())
+    check(migrated())
 }
 
-// [spec:kbdgen:sem:ldml.migrate.fields+3/test]
+// [spec:kbdgen:sem:ldml.migrate.fields+4/test]
 #[test]
 fn null_config_is_omitted_silently() {
     let m = migrate(&format!(
@@ -419,7 +441,7 @@ fn null_config_is_omitted_silently() {
     );
 }
 
-// [spec:kbdgen:sem:ldml.migrate.fields+3/test]
+// [spec:kbdgen:sem:ldml.migrate.fields+4/test]
 #[test]
 fn no_key_tokens_stay_no_key() {
     let keys = KEYS.replacen("§", "\\u{0}", 1);

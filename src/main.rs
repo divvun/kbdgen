@@ -101,6 +101,11 @@ async fn main() -> anyhow::Result<()> {
             let bundle = read_kbdgen_bundle(bundle_path)?;
             // [spec:kbdgen:req:ldml.yaml.coexistence+3]
             bundle.reject_v4_layouts(target_command_struct.target_command.name())?;
+            // [spec:kbdgen:req:layout.proofing.speller-keys+3]
+            for warning in bundle.speller_keys_warnings(target_command_struct.target_command.name())
+            {
+                tracing::warn!("{warning}");
+            }
 
             let output_path = &target_command_struct.output_path;
             std::fs::create_dir_all(output_path)
