@@ -1264,6 +1264,43 @@ children (
                             }
                         )
                     }
+
+                    {
+                        id targets.android.spellchecker-locale
+                        title "Android's spell checker finds the speller of a layout whose tag has a region or a script"
+                        kind @fix
+                        deps (targets.template-branch)
+                        sealed true
+                        log (
+                            {
+                                at 2026-12-24T01:06:46.569665Z
+                                author "brendan@necessary.nu"
+                                kind @status
+                                text "Todo → Doing (nplan start)"
+                            }
+
+                            {
+                                at 2026-12-24T01:06:56.920149Z
+                                author "brendan@necessary.nu"
+                                kind @decision
+                                text "subtypeLocale carries the tag, and languageTag is not written: TextServicesManager compares the Locale's toString() with subtypeLocale in Android 8 to 16, and with a languageTag that is crk__#Cans, which the app cannot read. Lowercase tags already passed and keep their string, so nobody's chosen spell checker is lost. Checked by reading the XML kbdgen generates with Android's own SpellCheckerInfo and TextServicesManager under Robolectric, API 26 to 36: the old strings open none for smj-NO, smj-SE, crk-Cans and nn-Runr, the new ones open each its own. method.xml stays as it is: Android only uses a keyboard's locale to pick default keyboards by language, and changing the string would turn enabled keyboards off, as they are kept by its hash. Not solved: on Android 8 and 9, with the spell checker's language on automatic, Android compares method.xml's crk_Cans, crk_x_macron and nn_Runr with these strings and falls back to crk and nn. Only the app can tell them apart there."
+                            }
+
+                            {
+                                at 2026-12-24T01:06:57.048233Z
+                                author "brendan@necessary.nu"
+                                kind @note
+                                text "sealed — decomposition asserted complete (nplan seal)"
+                            }
+
+                            {
+                                at 2026-12-24T01:06:57.139546Z
+                                author "brendan@necessary.nu"
+                                kind @status
+                                text "Doing → Done (nplan complete)"
+                            }
+                        )
+                    }
                 )
             }
 

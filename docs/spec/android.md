@@ -136,21 +136,37 @@ bundle are removed (`[spec:kbdgen:req:android.metadata]`,
 
 ## Metadata
 
-> [spec:kbdgen:req:android.metadata+2]
+> [spec:kbdgen:req:android.metadata+3]
 > `res/xml/method.xml` and `res/xml/spellchecker.xml` MUST already exist;
 > otherwise generation fails with `open {path}`. `{sub}` is the language
 > tag with `-`→`_`, lowercased. kbdgen writes these subtypes:
 > - `method.xml`:
 >   `<subtype android:icon="@drawable/ic_ime_switcher_dark" android:imeSubtypeMode="keyboard" android:label="@string/subtype_{sub}" android:imeSubtypeLocale="{tag, -→_}" android:imeSubtypeExtraValue="KeyboardLayoutSet={name},AsciiCapable,EmojiCapable" android:isAsciiCapable="true"/>`
 > - `spellchecker.xml`:
->   `<subtype android:label="@string/subtype_{sub}" android:subtypeLocale="{tag}"/>`
+>   `<subtype android:label="@string/subtype_{sub}" android:subtypeLocale="{locale}"/>`
+>
+> `{locale}` is a tag in lowercase as it is (`se`, `crk-x-macron`), and any
+> other, which has a script or a region, with its second subtag in uppercase
+> and `-`→`_` (`smj_NO`, `crk_CANS`). A text field splits the
+> `subtypeLocale` of the subtype it is to use at `_` into the language,
+> country and variant of a `java.util.Locale`, and gets a spell checker for
+> the subtype whose `subtypeLocale` is that `Locale`'s `toString()`: the
+> language in lowercase and the country in uppercase. Without one it gets the
+> last subtype with that language before the `_`, another layout's speller,
+> or none. Of the forms that pass this, `{locale}` is the one that the app,
+> which is given the string, reads as the tag again, and that leaves the
+> lowercase tags alone: Android keeps the user's choice of spell checker as a
+> hash of the string. kbdgen writes no `android:languageTag`: the text field
+> would make its `Locale` from that, whose `toString()` (`crk__#Cans`) the
+> app could not read.
 >
 > A `<subtype>` child of the root is kbdgen's when its attributes, in any
 > order, are exactly the ones above for the tag it carries in
-> `imeSubtypeLocale` (with `_`→`-`) or `subtypeLocale` and, in `method.xml`,
-> the `{name}` in its `imeSubtypeExtraValue`. The template's subtypes are
-> not: the `method.xml` one has a `subtypeId`, and the `spellchecker.xml`
-> one is labelled `subtype_generic`.
+> `imeSubtypeLocale` or `subtypeLocale` (with `_`→`-`, and its case
+> normalised) and, in `method.xml`, the `{name}` in its
+> `imeSubtypeExtraValue`. The template's subtypes are not: the `method.xml`
+> one has a `subtypeId`, and the `spellchecker.xml` one is labelled
+> `subtype_generic`.
 >
 > Each file is processed the same way:
 > 1. Every kbdgen subtype is removed. Its tag, and in `method.xml` its

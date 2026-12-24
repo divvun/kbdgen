@@ -1,6 +1,6 @@
 schema_version 8
 
-last_sync_at 2026-12-24T00:40:59.798434Z
+last_sync_at 2026-12-24T01:06:57.277683Z
 
 rule_versions (
     {id kbdgen:def:android.layout-xml, version 0}
@@ -96,7 +96,7 @@ rule_versions (
     {id kbdgen:req:android.keys, version 1}
     {id kbdgen:req:android.keys.number-row, version 0}
     {id kbdgen:req:android.layout-xml.rows, version 1}
-    {id kbdgen:req:android.metadata, version 2}
+    {id kbdgen:req:android.metadata, version 3}
     {id kbdgen:req:android.metadata.icons, version 2}
     {id kbdgen:req:android.metadata.strings, version 1}
     {id kbdgen:req:android.transforms, version 4}
@@ -441,6 +441,7 @@ derived_priorities (
     {id quality.robustness, priority 3, derived_at 2026-10-05T12:48:15.670259Z}
     {id targets.android.icon-resize, priority 3, derived_at 2026-10-05T12:48:15.670259Z}
     {id targets.android.layout, priority 2, derived_at 2026-10-05T12:48:15.670259Z}
+    {id targets.android.spellchecker-locale, priority 11, derived_at 2026-12-24T01:06:57.277683Z}
     {id targets.android.test-golden, priority 3, derived_at 2026-10-05T12:48:15.670259Z}
     {id targets.android.toolchain, priority 2, derived_at 2026-10-05T12:48:15.670259Z}
     {id targets.chromeos.ime, priority 2, derived_at 2026-10-05T12:48:15.670259Z}
@@ -548,6 +549,7 @@ assertions (
     {id targets.proofing-names, kind @complete, author "brendan@necessary.nu", at 2026-12-22T00:19:52.624823Z}
     {id targets.proofing-speller-keys, kind @complete, author "brendan@necessary.nu", at 2026-12-24T00:22:02.138538Z}
     {id targets.template-branch, kind @complete, author "brendan@necessary.nu", at 2026-12-24T00:40:49.87665Z}
+    {id targets.android.spellchecker-locale, kind @complete, author "brendan@necessary.nu", at 2026-12-24T01:06:57.139546Z}
 )
 
 impl_evidence (

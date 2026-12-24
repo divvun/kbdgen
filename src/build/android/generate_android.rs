@@ -204,7 +204,7 @@ impl BuildStep for GenerateAndroid {
                     .insert(subtype_name.clone(), display_name.clone());
             }
 
-            // [spec:kbdgen:req:android.metadata+2]
+            // [spec:kbdgen:req:android.metadata+3]
             method_doc.root().append_new_element(
                 &mut method_doc,
                 method_subtype(language_tag.as_str(), &keyboard_name),
@@ -218,7 +218,7 @@ impl BuildStep for GenerateAndroid {
             generated_keyboards.insert(keyboard_name);
         }
 
-        // [spec:kbdgen:req:android.metadata+2]
+        // [spec:kbdgen:req:android.metadata+3]
         for &tag in &previous_tags {
             if !generated_tags.contains(tag) {
                 tracing::info!(
@@ -390,7 +390,7 @@ fn read_or_new_resources(path: &Path) -> Result<Document> {
 /// first subtype is a placeholder for kbdgen's: an earlier run that
 /// generated any subtype has already removed it, and with no layouts to
 /// replace it (`replace_placeholder` false) it stays.
-// [spec:kbdgen:req:android.metadata+2]
+// [spec:kbdgen:req:android.metadata+3]
 fn strip_subtypes<T>(
     doc: &mut Document,
     replace_placeholder: bool,
@@ -432,7 +432,7 @@ fn subtype_name(language_tag: &str) -> String {
 const METHOD_SUBTYPE_EXTRA_PREFIX: &str = "KeyboardLayoutSet=";
 const METHOD_SUBTYPE_EXTRA_SUFFIX: &str = ",AsciiCapable,EmojiCapable";
 
-// [spec:kbdgen:req:android.metadata+2]
+// [spec:kbdgen:req:android.metadata+3]
 fn method_subtype(language_tag: &str, keyboard_name: &str) -> NewElement {
     (
         "subtype",
@@ -456,7 +456,7 @@ fn method_subtype(language_tag: &str, keyboard_name: &str) -> NewElement {
         .into()
 }
 
-// [spec:kbdgen:req:android.metadata+2]
+// [spec:kbdgen:req:android.metadata+3]
 fn spellchecker_subtype(language_tag: &str) -> NewElement {
     (
         "subtype",
@@ -465,16 +465,33 @@ fn spellchecker_subtype(language_tag: &str) -> NewElement {
                 "android:label",
                 format!("@string/{}", subtype_name(language_tag)),
             ),
-            ("android:subtypeLocale", language_tag.to_owned()),
+            ("android:subtypeLocale", spellchecker_locale(language_tag)),
         ],
     )
         .into()
 }
 
+/// The `subtypeLocale` of a layout in `spellchecker.xml`. Android opens a
+/// spell checker only for a subtype whose string survives being split at `_`
+/// into a `java.util.Locale` and printed again, which puts what follows the
+/// language in uppercase. The app reads the string as a language tag, in any
+/// case.
+// [spec:kbdgen:req:android.metadata+3]
+fn spellchecker_locale(language_tag: &str) -> String {
+    if !language_tag.contains(|c: char| c.is_ascii_uppercase()) {
+        return language_tag.to_owned();
+    }
+    let mut subtags: Vec<String> = language_tag.split('-').map(str::to_owned).collect();
+    if let Some(script_or_region) = subtags.get_mut(1) {
+        script_or_region.make_ascii_uppercase();
+    }
+    subtags.join("_")
+}
+
 /// The language tag and keyboard name of a `method.xml` subtype that
 /// `method_subtype` wrote: one whose attributes are exactly what it writes
 /// for the tag and name the subtype carries.
-// [spec:kbdgen:req:android.metadata+2]
+// [spec:kbdgen:req:android.metadata+3]
 fn generated_method_subtype(doc: &Document, subtype: Element) -> Option<(String, String)> {
     // BCP 47 tags never contain `_`, so this undoes the `-`→`_` exactly.
     let language_tag = subtype
@@ -491,9 +508,11 @@ fn generated_method_subtype(doc: &Document, subtype: Element) -> Option<(String,
 /// The language tag of a `spellchecker.xml` subtype that
 /// `spellchecker_subtype` wrote. The template's placeholder has the same
 /// attributes, but its label is not the one derived from its locale.
-// [spec:kbdgen:req:android.metadata+2]
+// [spec:kbdgen:req:android.metadata+3]
 fn generated_spellchecker_subtype(doc: &Document, subtype: Element) -> Option<String> {
-    let language_tag = subtype.attribute(doc, "android:subtypeLocale")?;
+    let locale = subtype.attribute(doc, "android:subtypeLocale")?;
+    let language_tag = LanguageTag::parse(&locale.replace('_', "-")).ok()?;
+    let language_tag = language_tag.as_str();
     (subtype.attributes(doc) == &spellchecker_subtype(language_tag).attrs)
         .then(|| language_tag.to_owned())
 }
@@ -618,7 +637,7 @@ fn write_subtype_strings(
 }
 
 /// Deletes the layout XML an earlier run wrote for `keyboard_name`.
-// [spec:kbdgen:req:android.metadata+2]
+// [spec:kbdgen:req:android.metadata+3]
 fn remove_keyboard_files(
     main_xml_path: &Path,
     tablet_600_xml_path: &Path,
@@ -1327,7 +1346,7 @@ mod tests {
             .collect()
     }
 
-    // [spec:kbdgen:req:android.metadata+2/test]
+    // [spec:kbdgen:req:android.metadata+3/test]
     #[test]
     fn only_the_first_run_removes_the_template_placeholder_subtype() {
         let method = include_str!("fixtures/res/xml/method.xml");
@@ -1362,11 +1381,14 @@ mod tests {
 
         let mut doc =
             Document::from_str(include_str!("fixtures/res/xml/spellchecker.xml")).unwrap();
-        doc.root()
-            .append_new_element(&mut doc, spellchecker_subtype("smj-SE"));
+        let tags = ["crk-Cans", "crk-x-macron", "se", "smj-SE"];
+        for tag in tags {
+            doc.root()
+                .append_new_element(&mut doc, spellchecker_subtype(tag));
+        }
         assert_eq!(
             strip_subtypes(&mut doc, true, generated_spellchecker_subtype),
-            ["smj-SE"]
+            tags
         );
         assert_eq!(subtype_labels(&doc), ["@string/subtype_generic"]);
 
@@ -1374,7 +1396,7 @@ mod tests {
         assert!(strip_subtypes(&mut doc, true, generated_method_subtype).is_empty());
     }
 
-    // [spec:kbdgen:req:android.metadata+2/test]
+    // [spec:kbdgen:req:android.metadata+3/test]
     #[test]
     fn a_subtype_is_kbdgens_only_if_it_has_exactly_the_attributes_kbdgen_writes() {
         let generated = |xml: &str| {
@@ -1522,7 +1544,123 @@ mod tests {
     const THREE_ROWS: &str = "á š e r t y\na s d f g h\n\\s{shift} ž z č \\s{backspace}\n";
     const TWO_ROWS: &str = "á š e r t y\n\\s{shift} ž z č \\s{backspace}\n";
 
-    // [spec:kbdgen:req:android.metadata+2/test]
+    /// The `subtypeLocale` that a text field's spell checker is opened with
+    /// when the user has chosen `chosen` of `locales`: what Android 8 to 16 do
+    /// in `SpellCheckerSubtype.getLocaleObject` and
+    /// `TextServicesManager.newSpellCheckerSession`.
+    fn opened_spellchecker<'a>(locales: &'a [String], chosen: &str) -> Option<&'a String> {
+        let mut parts = chosen.splitn(3, '_');
+        let language = parts.next()?.to_lowercase();
+        let country = parts.next().map(str::to_uppercase);
+        let printed = [
+            Some(language.clone()),
+            country,
+            parts.next().map(str::to_owned),
+        ]
+        .into_iter()
+        .flatten()
+        .collect::<Vec<_>>()
+        .join("_");
+        locales
+            .iter()
+            .find(|locale| **locale == printed)
+            .or_else(|| {
+                locales
+                    .iter()
+                    .rfind(|locale| locale.split('_').next() == Some(&language))
+            })
+    }
+
+    // [spec:kbdgen:req:android.metadata+3/test]
+    #[tokio::test]
+    async fn android_opens_each_layouts_own_spellchecker() -> Result<()> {
+        struct Subtypes {
+            spellchecker_locales: Vec<String>,
+            /// The tag that the app reads in the string Android gives it when
+            /// the user has chosen each layout.
+            opened: Vec<Option<String>>,
+            assets: Vec<String>,
+        }
+        async fn generated() -> Result<Subtypes> {
+            let root = tempfile::tempdir()?;
+            let tags = [
+                "crk",
+                "crk-Cans",
+                "crk-x-macron",
+                "fkv-x-Jok",
+                "nn",
+                "nn-Runr",
+                "se",
+                "smj-NO",
+                "smj-SE",
+            ];
+            let layouts = tags.map(|tag| {
+                let language = tag.split('-').next().unwrap_or(tag);
+                (
+                    tag,
+                    android_layout(&[("en", tag), (language, tag)], TWO_ROWS),
+                )
+            });
+            let layouts = layouts.each_ref().map(|(tag, yaml)| (*tag, yaml.as_str()));
+            let bundle_path =
+                crate::bundle::fixture::write_bundle(root.path(), "t", &layouts, &[], &[]);
+            let output_path = root.path().join("out");
+            let resources_path = fixture_checkout(&output_path);
+            generate(&bundle_path, &output_path).await;
+
+            let doc = read_xml(&resources_path.join("xml/spellchecker.xml"))?;
+            let spellchecker_locales: Vec<String> = doc
+                .root()
+                .children(&doc)
+                .into_iter()
+                .filter_map(|subtype| subtype.attribute(&doc, "android:subtypeLocale"))
+                .map(str::to_owned)
+                .collect();
+            let opened = spellchecker_locales
+                .iter()
+                .map(|chosen| {
+                    let locale = opened_spellchecker(&spellchecker_locales, chosen)?;
+                    Some(tag(&locale.replace('_', "-")).to_string())
+                })
+                .collect();
+            let mut assets = Vec::new();
+            for entry in std::fs::read_dir(resources_path.with_file_name(ASSETS_LAYOUTS_PART))? {
+                let name = entry?.file_name().to_string_lossy().into_owned();
+                assets.extend(name.strip_suffix(".json").map(str::to_owned));
+            }
+            assets.sort();
+            Ok(Subtypes {
+                spellchecker_locales,
+                opened,
+                assets,
+            })
+        }
+        fn check(subtypes: Result<Subtypes>) -> Result<()> {
+            let Subtypes {
+                spellchecker_locales,
+                opened,
+                assets,
+            } = subtypes.context("the bundle was not generated")?;
+            let expected = [
+                "crk",
+                "crk_CANS",
+                "crk-x-macron",
+                "fkv-x-jok",
+                "nn",
+                "nn_RUNR",
+                "se",
+                "smj_NO",
+                "smj_SE",
+            ];
+            anyhow::ensure!(spellchecker_locales == expected, "{spellchecker_locales:?}");
+            let expected: Vec<Option<String>> = assets.into_iter().map(Some).collect();
+            anyhow::ensure!(opened == expected, "{opened:?}");
+            Ok(())
+        }
+        check(generated().await)
+    }
+
+    // [spec:kbdgen:req:android.metadata+3/test]
     // [spec:kbdgen:req:android.metadata.strings+1/test]
     #[tokio::test]
     async fn generating_again_leaves_the_checkout_that_generating_once_does() {
@@ -1598,7 +1736,7 @@ mod tests {
         );
     }
 
-    // [spec:kbdgen:req:android.metadata+2/test]
+    // [spec:kbdgen:req:android.metadata+3/test]
     // [spec:kbdgen:req:android.metadata.strings+1/test]
     // [spec:kbdgen:req:android.layout-xml.rows+1/test]
     #[tokio::test]
@@ -1679,7 +1817,7 @@ mod tests {
         assert!(regenerated_files.contains_key(&main.join("res/xml/rowkeys_northxsami2.xml")));
     }
 
-    // [spec:kbdgen:req:android.metadata+2/test]
+    // [spec:kbdgen:req:android.metadata+3/test]
     #[tokio::test]
     async fn generating_without_a_checkout_fails_on_method_xml() {
         let root = tempfile::tempdir().unwrap();

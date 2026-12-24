@@ -121,7 +121,9 @@ dependency, native ones included, and its `minSdk` and ABIs
    `res/values/strings.xml` and, where `+res/values-{lang}+` exists, in
    `+res/values-{lang}/strings.xml+`; `+{sub}+` is the tag lowercased with
    `-` as `_` (`subtype_name`).
-.. Appends its `<subtype>` to `method.xml` and to `spellchecker.xml`.
+.. Appends its `<subtype>` to `method.xml` and to `spellchecker.xml`. The
+   latter's `subtypeLocale` has the form that Android's text fields find
+   again (`spellchecker_locale`, `android.metadata`).
 . Deletes `+assets/layouts/{tag}.json+` for each tag the last run generated
   and this one did not, and the layout XML of each keyboard name likewise
   (`remove_keyboard_files`).
