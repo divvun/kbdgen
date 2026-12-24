@@ -3043,8 +3043,9 @@ target&#8217;s <code>productName</code>.</p>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p><code>CloneGiellaKbd</code>: <code>git clone <a href="https://github.com/divvun/giellakbd-ios.git" class="bare">https://github.com/divvun/giellakbd-ios.git</a>
-repo</code> in the output directory. It fails when <code>repo</code> exists.</p>
+<p><code>CloneGiellaKbd</code>: <code>git clone --branch proofing-bundles
+<a href="https://github.com/divvun/giellakbd-ios.git" class="bare">https://github.com/divvun/giellakbd-ios.git</a> repo</code> in the output directory
+(<code>build::clone_template</code>). It fails when <code>repo</code> exists.</p>
 </li>
 <li>
 <p><code>GenerateIos</code>, then <code>GenerateXcode</code>, as above. Neither checks for
@@ -3247,8 +3248,9 @@ The checkout is <code>{out}/repo</code> (<code>REPOSITORY_FOLDER</code>), and mo
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>clone_giellakbd.rs</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Runs <code>git clone <a href="https://github.com/divvun/giellakbd-android" class="bare">https://github.com/divvun/giellakbd-android</a> repo</code> in
-<code>{out}</code>. A failed clone is not an error when <code>{out}/repo</code> is already a
+<td class="tableblock halign-left valign-top"><p class="tableblock">Runs <code>git clone --branch proofing-bundles
+<a href="https://github.com/divvun/giellakbd-android" class="bare">https://github.com/divvun/giellakbd-android</a> repo</code> in <code>{out}</code>
+(<code>build::clone_template</code>). A failed clone is not an error when <code>{out}/repo</code> is already a
 directory: later steps use that checkout as it is.</p></td>
 </tr>
 <tr>

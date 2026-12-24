@@ -1,9 +1,12 @@
-use std::{path::Path, process::Command};
+use std::path::Path;
 
 use anyhow::{Context, Result, bail};
 use async_trait::async_trait;
 
-use crate::{build::BuildStep, bundle::KbdgenBundle};
+use crate::{
+    build::{BuildStep, TEMPLATE_BRANCH, clone_template},
+    bundle::KbdgenBundle,
+};
 
 use super::REPOSITORY_FOLDER;
 
@@ -11,16 +14,17 @@ const REPOSITORY_URL: &str = "https://github.com/divvun/giellakbd-android";
 
 pub struct CloneGiellaKbd;
 
-// [spec:kbdgen:req:android.dependencies+2]
+// [spec:kbdgen:req:android.dependencies+3]
 #[async_trait(?Send)]
 impl BuildStep for CloneGiellaKbd {
     async fn build(&self, _bundle: &KbdgenBundle, output_path: &Path) -> Result<()> {
         let repo_path = output_path.join(REPOSITORY_FOLDER);
-        tracing::info!("Cloning {REPOSITORY_URL} into {}", repo_path.display());
+        tracing::info!(
+            "Cloning {REPOSITORY_URL} at {TEMPLATE_BRANCH} into {}",
+            repo_path.display()
+        );
 
-        let output = Command::new("git")
-            .args(["clone", REPOSITORY_URL, REPOSITORY_FOLDER])
-            .current_dir(output_path)
+        let output = clone_template(REPOSITORY_URL, output_path, REPOSITORY_FOLDER)
             .output()
             .context("`git` could not be started")?;
 
@@ -48,7 +52,7 @@ mod tests {
     use super::*;
     use crate::bundle::{fixture, read_kbdgen_bundle};
 
-    // [spec:kbdgen:req:android.dependencies+2/test]
+    // [spec:kbdgen:req:android.dependencies+3/test]
     #[tokio::test]
     async fn a_failed_clone_over_an_existing_checkout_reuses_it() {
         let root = tempfile::tempdir().unwrap();

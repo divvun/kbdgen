@@ -78,9 +78,11 @@ signing material with fastlane, and archives the app with `xcodebuild`.
 
 ## Build chain
 
-> [spec:kbdgen:req:ios.build-chain+5]
+> [spec:kbdgen:req:ios.build-chain+6]
 > `ios build` MUST run, per `[spec:kbdgen:sem:pipeline.steps]`: `git clone
-> https://github.com/divvun/giellakbd-ios.git repo` in `<out>`;
+> --branch proofing-bundles https://github.com/divvun/giellakbd-ios.git repo`
+> in `<out>`, whose branch holds the app that spells with proofing packages,
+> as `android.dependencies` says of Android's;
 > `ios.keyboard-json`; Xcode generation (`xcode.targets`); provisioning;
 > `pod install --repo-update --project-directory=<out>/repo` (the refresh
 > lets a stale spec index resolve the locked versions), skipped when

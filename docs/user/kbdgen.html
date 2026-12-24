@@ -6696,8 +6696,9 @@ associate_group -a &lt;id&gt; group.&lt;packageId&gt;</code>.</p>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p><strong>Clone</strong>: <code>git clone <a href="https://github.com/divvun/giellakbd-ios.git" class="bare">https://github.com/divvun/giellakbd-ios.git</a> repo</code>
-in the output directory. Use an empty output directory: the clone fails
+<p><strong>Clone</strong>: <code>git clone --branch proofing-bundles
+<a href="https://github.com/divvun/giellakbd-ios.git" class="bare">https://github.com/divvun/giellakbd-ios.git</a> repo</code> in the output directory.
+That branch holds the app that spells with proofing packages. Use an empty output directory: the clone fails
 when <code>repo</code> already exists.</p>
 </li>
 <li>
@@ -7025,8 +7026,9 @@ this.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>android clone</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Clones <code><a href="https://github.com/divvun/giellakbd-android" class="bare">https://github.com/divvun/giellakbd-android</a></code> into
-<code>&lt;output&gt;/repo</code>. If <code>&lt;output&gt;/repo</code> already exists, the clone fails and
+<td class="tableblock halign-left valign-top"><p class="tableblock">Clones the <code>proofing-bundles</code> branch of
+<code><a href="https://github.com/divvun/giellakbd-android" class="bare">https://github.com/divvun/giellakbd-android</a></code>, the app that spells with
+proofing packages, into <code>&lt;output&gt;/repo</code>. If <code>&lt;output&gt;/repo</code> already exists, the clone fails and
 kbdgen uses the existing checkout as it is: <code>Using the existing checkout
 at &lt;output&gt;/repo</code>.</p></td>
 </tr>

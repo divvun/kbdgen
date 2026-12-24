@@ -165,8 +165,9 @@ target's `productName`.
 
 `IosBuild::new` lists the steps:
 
-. `CloneGiellaKbd`: `git clone https://github.com/divvun/giellakbd-ios.git
-  repo` in the output directory. It fails when `repo` exists.
+. `CloneGiellaKbd`: `git clone --branch proofing-bundles
+  https://github.com/divvun/giellakbd-ios.git repo` in the output directory
+  (`build::clone_template`). It fails when `repo` exists.
 . `GenerateIos`, then `GenerateXcode`, as above. Neither checks for
   `targets/ios.yaml` up front; without it `GenerateXcode` only renders the
   icons, and the next step fails.

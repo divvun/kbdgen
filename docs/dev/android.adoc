@@ -45,8 +45,9 @@ The checkout is `+{out}/repo+` (`REPOSITORY_FOLDER`), and most files go under
 |`AndroidBuild` and its step list.
 
 |`clone_giellakbd.rs`
-|Runs `git clone https://github.com/divvun/giellakbd-android repo` in
-`+{out}+`. A failed clone is not an error when `+{out}/repo+` is already a
+|Runs `git clone --branch proofing-bundles
+https://github.com/divvun/giellakbd-android repo` in `+{out}+`
+(`build::clone_template`). A failed clone is not an error when `+{out}/repo+` is already a
 directory: later steps use that checkout as it is.
 
 |`generate_android.rs`

@@ -28,7 +28,7 @@ pub struct BuildXcarchive;
 /// What `xcodebuild` builds: the workspace, which `pod install` writes, or
 /// the project itself when the app takes every dependency as a Swift
 /// package.
-// [spec:kbdgen:req:ios.build-chain+5]
+// [spec:kbdgen:req:ios.build-chain+6]
 fn build_container(repository_path: &Path) -> [&'static str; 2] {
     if repository_path.join("GiellaKeyboard.xcworkspace").exists() {
         ["-workspace", "GiellaKeyboard.xcworkspace"]
@@ -105,7 +105,7 @@ fn xcodebuild_export_ipa(
     Ok(())
 }
 
-// [spec:kbdgen:req:ios.build-chain+5]
+// [spec:kbdgen:req:ios.build-chain+6]
 #[async_trait(?Send)]
 impl BuildStep for BuildXcarchive {
     async fn build(&self, bundle: &KbdgenBundle, output_path: &Path) -> Result<()> {
@@ -199,7 +199,7 @@ async fn load_provisioning_profile(
 /// to be set here, on each target: as an `xcodebuild` argument it would also
 /// apply to the targets of Swift packages, which are signed automatically,
 /// and Xcode refuses to archive a package's resource bundle given both.
-// [spec:kbdgen:req:ios.build-chain+5]
+// [spec:kbdgen:req:ios.build-chain+6]
 fn set_signing(
     pbxproj: &mut Pbxproj,
     target_name: &str,
@@ -217,7 +217,7 @@ fn set_signing(
     Ok(())
 }
 
-// [spec:kbdgen:req:ios.build-chain+5]
+// [spec:kbdgen:req:ios.build-chain+6]
 async fn embed_profiles(
     bundle: &KbdgenBundle,
     target: &iOS,
@@ -255,7 +255,7 @@ async fn embed_profiles(
     plist::to_file_xml(&opts_path, &plist).with_context(|| format!("write {}", opts_path.display()))
 }
 
-// [spec:kbdgen:req:ios.build-chain+5]
+// [spec:kbdgen:req:ios.build-chain+6]
 #[async_trait(?Send)]
 impl BuildStep for FastlaneProvisioning {
     async fn build(&self, bundle: &KbdgenBundle, output_path: &Path) -> Result<()> {
@@ -294,7 +294,7 @@ impl BuildStep for FastlaneProvisioning {
     }
 }
 
-// [spec:kbdgen:req:ios.build-chain+5]
+// [spec:kbdgen:req:ios.build-chain+6]
 async fn download_profiles(
     repository_path: &Path,
     env: &HashMap<&'static str, String>,
@@ -402,7 +402,7 @@ esac
         (dir, env)
     }
 
-    // [spec:kbdgen:req:ios.build-chain+5/test]
+    // [spec:kbdgen:req:ios.build-chain+6/test]
     #[test]
     fn the_project_is_archived_without_a_workspace() -> Result<()> {
         struct Containers {
@@ -437,7 +437,7 @@ esac
         check(choose())
     }
 
-    // [spec:kbdgen:req:ios.build-chain+5/test]
+    // [spec:kbdgen:req:ios.build-chain+6/test]
     #[test]
     fn signing_is_set_on_the_target() -> Result<()> {
         fn signed_settings() -> Vec<(String, String)> {
@@ -508,7 +508,7 @@ esac
         check(signed_settings())
     }
 
-    // [spec:kbdgen:req:ios.build-chain+5/test]
+    // [spec:kbdgen:req:ios.build-chain+6/test]
     #[tokio::test]
     async fn match_fetches_all_ids_once_before_profile_downloads() {
         let (dir, env) = fake_fastlane();
@@ -540,7 +540,7 @@ esac
         }
     }
 
-    // [spec:kbdgen:req:ios.build-chain+5/test]
+    // [spec:kbdgen:req:ios.build-chain+6/test]
     #[tokio::test]
     async fn failed_match_reports_both_streams_and_starts_no_profile_downloads() {
         let (dir, mut env) = fake_fastlane();
@@ -567,7 +567,7 @@ esac
         }
     }
 
-    // [spec:kbdgen:req:ios.build-chain+5/test]
+    // [spec:kbdgen:req:ios.build-chain+6/test]
     #[tokio::test]
     async fn failed_profile_download_fails_provisioning() {
         let (dir, mut env) = fake_fastlane();

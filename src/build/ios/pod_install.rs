@@ -9,7 +9,7 @@ use super::REPOSITORY_FOLDER;
 
 pub struct PodInstall;
 
-// [spec:kbdgen:req:ios.build-chain+5]
+// [spec:kbdgen:req:ios.build-chain+6]
 #[async_trait(?Send)]
 impl BuildStep for PodInstall {
     async fn build(&self, _bundle: &KbdgenBundle, output_path: &Path) -> Result<()> {
@@ -40,7 +40,7 @@ impl BuildStep for PodInstall {
 mod tests {
     use super::*;
 
-    // [spec:kbdgen:req:ios.build-chain+5/test]
+    // [spec:kbdgen:req:ios.build-chain+6/test]
     #[tokio::test]
     async fn a_template_without_pods_needs_no_install() -> Result<()> {
         async fn install() -> Result<()> {

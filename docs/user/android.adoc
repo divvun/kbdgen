@@ -36,8 +36,9 @@ the example above.
 this.
 
 |`android clone`
-|Clones `https://github.com/divvun/giellakbd-android` into
-`<output>/repo`. If `<output>/repo` already exists, the clone fails and
+|Clones the `proofing-bundles` branch of
+`https://github.com/divvun/giellakbd-android`, the app that spells with
+proofing packages, into `<output>/repo`. If `<output>/repo` already exists, the clone fails and
 kbdgen uses the existing checkout as it is: `Using the existing checkout
 at <output>/repo`.
 

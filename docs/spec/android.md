@@ -16,11 +16,14 @@ bundle are removed (`[spec:kbdgen:req:android.metadata]`,
 
 ## Toolchain
 
-> [spec:kbdgen:req:android.dependencies+2]
+> [spec:kbdgen:req:android.dependencies+3]
 > The `target android build` steps are listed in
 > `[spec:kbdgen:sem:pipeline.steps]`. The clone step MUST run
-> `git clone https://github.com/divvun/giellakbd-android repo` with `{out}`
-> as the working directory. If `git` cannot be started, the step fails. A
+> `git clone --branch proofing-bundles
+> https://github.com/divvun/giellakbd-android repo` with `{out}` as the
+> working directory: that branch holds the app that spells with proofing
+> packages, while the `main` that older versions of kbdgen clone holds the one
+> that reads `.bhfst` spellers. If `git` cannot be started, the step fails. A
 > non-zero exit is not an error when `{out}/repo` is a directory, for
 > example a checkout left by an earlier run, and later steps reuse whatever
 > checkout is there. Otherwise a non-zero exit is an error naming the

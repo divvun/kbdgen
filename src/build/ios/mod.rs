@@ -88,7 +88,7 @@ pub struct IosBuild {
 
 #[async_trait(?Send)]
 impl BuildSteps for IosBuild {
-    // [spec:kbdgen:req:ios.build-chain+5]
+    // [spec:kbdgen:req:ios.build-chain+6]
     fn new(bundle: KbdgenBundle, output_path: PathBuf) -> Self {
         let steps: Vec<Box<dyn BuildStep>> = vec![
             Box::new(CloneGiellaKbd),
@@ -505,7 +505,7 @@ mod tests {
         );
     }
 
-    // [spec:kbdgen:req:ios.build-chain+5/test]
+    // [spec:kbdgen:req:ios.build-chain+6/test]
     // [spec:kbdgen:req:ios.build-chain.init+2/test]
     #[cfg(unix)]
     #[test]

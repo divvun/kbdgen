@@ -1803,6 +1803,29 @@ children (
                     }
                 )
             }
+
+            {
+                id targets.template-branch
+                title "Build the phone apps from their proofing-bundles branch until it is in main"
+                kind @feat
+                deps (targets.proofing-speller-keys)
+                sealed true
+                log (
+                    {
+                        at 2026-12-24T00:33:36.734017Z
+                        author "brendan@necessary.nu"
+                        kind @status
+                        text "Todo → Doing (nplan start)"
+                    }
+
+                    {
+                        at 2026-12-24T00:40:49.87665Z
+                        author "brendan@necessary.nu"
+                        kind @status
+                        text "Doing → Done (nplan complete)"
+                    }
+                )
+            }
         )
     }
 

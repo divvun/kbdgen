@@ -20,7 +20,7 @@ pub struct AndroidBuild {
     pub steps: Vec<Box<dyn BuildStep>>,
 }
 
-// [spec:kbdgen:req:android.dependencies+2]
+// [spec:kbdgen:req:android.dependencies+3]
 #[async_trait(?Send)]
 impl BuildSteps for AndroidBuild {
     fn new(bundle: KbdgenBundle, output_path: PathBuf) -> Self {

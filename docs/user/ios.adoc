@@ -322,8 +322,9 @@ The per-identifier commands run in parallel. A failing command stops
 
 Runs these steps, stopping at the first that fails:
 
-. *Clone*: `git clone https://github.com/divvun/giellakbd-ios.git repo`
-  in the output directory. Use an empty output directory: the clone fails
+. *Clone*: `git clone --branch proofing-bundles
+  https://github.com/divvun/giellakbd-ios.git repo` in the output directory.
+  That branch holds the app that spells with proofing packages. Use an empty output directory: the clone fails
   when `repo` already exists.
 . *Keyboard definitions*: writes `repo/Keyboard/Models/KeyboardDefinitions.json`.
 . *Xcode project*: adds a keyboard target per layout, and writes the
